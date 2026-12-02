@@ -1064,7 +1064,7 @@ async function downloadPhotos() {
     const w = 400;
     const h = 500;
     const gap = 12;
-    const pad = 22;
+    const pad = 20;
     const titleH = 72;
 
     out.width = w*2 + gap + pad*2;
@@ -1078,7 +1078,7 @@ async function downloadPhotos() {
     c.fillStyle = "#493b35";
     c.textAlign = "center";
     c.font = "bold 28px Georgia";
-    c.fillText("Two of Us ♡",out.width/2,48);
+    c.fillText("OnBooth ♡",out.width/2,48);
 
     orderedImages.forEach((img,index) => {
       const col = index%2;
