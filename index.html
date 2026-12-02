@@ -1,1 +1,214 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two of Us | Online Photobooth</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f9f4ee;
+  color: #493b35;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+main {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #8a7770;
+  line-height: 1.5;
+}
+
+.booth {
+  background: white;
+  padding: 16px;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px #493b3515;
+  margin-top: 24px;
+}
+
+.camera {
+  position: relative;
+  background: #eee5df;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+video, canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+video {
+  transform: scaleX(-1);
+}
+
+#preview {
+  display: none;
+}
+
+#message {
+  padding: 20px;
+  font-size: 14px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 22px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 6px 3px;
+}
+
+.primary {
+  background: #493b35;
+  color: white;
+}
+
+.secondary {
+  background: #f1e8e1;
+  color: #493b35;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#status {
+  font-size: 13px;
+  min-height: 20px;
+}
+
+footer {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #a08f85;
+}
+</style>
+</head>
+
+<body>
+<main>
+  <h1>Two of Us</h1>
+  <p>A little photobooth for two people,<br>even when you're far apart.</p>
+
+  <section class="booth">
+    <div class="camera">
+      <video id="camera" autoplay playsinline></video>
+      <canvas id="preview"></canvas>
+      <div id="message">
+        Your camera preview will appear here.
+      </div>
+    </div>
+
+    <p id="status">Allow camera access to get started.</p>
+
+    <button class="primary" id="start">Open Camera</button>
+    <button class="primary" id="capture" disabled>Take Photo</button>
+    <button class="secondary" id="retake" hidden>Retake</button>
+    <button class="secondary" id="download" hidden>Download Photo</button>
+  </section>
+
+  <footer>Made for two, wherever you are ♡</footer>
+</main>
+
+<script>
+const camera = document.getElementById("camera");
+const preview = document.getElementById("preview");
+const message = document.getElementById("message");
+const status = document.getElementById("status");
+
+const start = document.getElementById("start");
+const capture = document.getElementById("capture");
+const retake = document.getElementById("retake");
+const download = document.getElementById("download");
+
+let stream = null;
+
+start.onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
+
+    camera.srcObject = stream;
+    camera.style.display = "block";
+    preview.style.display = "none";
+    message.style.display = "none";
+
+    capture.disabled = false;
+    start.hidden = true;
+    status.textContent = "Ready? Take your photo!";
+  } catch (error) {
+    status.textContent =
+      "Camera access failed. Please allow camera permission and try again.";
+  }
+};
+
+capture.onclick = () => {
+  preview.width = camera.videoWidth;
+  preview.height = camera.videoHeight;
+
+  const context = preview.getContext("2d");
+  context.translate(preview.width, 0);
+  context.scale(-1, 1);
+  context.drawImage(camera, 0, 0);
+
+  camera.style.display = "none";
+  preview.style.display = "block";
+
+  capture.hidden = true;
+  retake.hidden = false;
+  download.hidden = false;
+
+  status.textContent = "Your photo is ready!";
+};
+
+retake.onclick = () => {
+  preview.style.display = "none";
+  camera.style.display = "block";
+
+  capture.hidden = false;
+  retake.hidden = true;
+  download.hidden = true;
+
+  status.textContent = "Try again!";
+};
+
+download.onclick = () => {
+  const link = document.createElement("a");
+  link.download = "two-of-us-photo.png";
+  link.href = preview.toDataURL("image/png");
+  link.click();
+};
+</script>
+</body>
+</html>
