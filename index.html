@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,487 +14,172 @@
   --pink:#e9c9c7;
   --line:#eadfd7;
 }
-
 * { box-sizing:border-box; }
-
 body {
-  margin:0;
-  min-height:100vh;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Arial,sans-serif;
+  margin:0; min-height:100vh; background:var(--cream);
+  color:var(--ink); font-family:Arial,sans-serif;
   padding:24px 16px 32px;
 }
-
 main { max-width:1000px; margin:auto; }
-
-header {
-  text-align:center;
-  margin:0 auto 22px;
-}
-
-h1 {
-  font:clamp(32px,5vw,48px) Georgia,serif;
-  margin:4px 0 8px;
-}
-
-header p {
-  color:var(--muted);
-  line-height:1.5;
-  margin:0;
-}
-
+header { text-align:center; margin:0 auto 22px; }
+h1 { font:clamp(32px,5vw,48px) Georgia,serif; margin:4px 0 8px; }
+header p { color:var(--muted); line-height:1.5; margin:0; }
 .booth {
-  display:grid;
-  grid-template-columns:minmax(150px,220px) minmax(0,1fr);
-  gap:18px;
-  align-items:start;
-  background:var(--paper);
-  padding:18px;
-  border:1px solid #c68f8c;
-  border-radius:24px;
+  display:grid; grid-template-columns:minmax(150px,220px) minmax(0,1fr);
+  gap:18px; align-items:start; background:var(--paper);
+  padding:18px; border:1px solid #c68f8c; border-radius:24px;
   box-shadow:0 12px 36px #493b3512;
 }
-
-.strip-panel { min-width:0; }
-
-.strip-title {
-  font:20px Georgia,serif;
-  margin:4px 0 6px;
-}
-
-.strip-help {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.4;
-  margin:0 0 12px;
-}
-
-.strip {
-  display:grid;
-  grid-template-columns:1fr;
-  gap:9px;
-}
-
+.strip-panel,.work-area { min-width:0; }
+.strip-title { font:20px Georgia,serif; margin:4px 0 6px; }
+.strip-help { font-size:12px; color:var(--muted); line-height:1.4; margin:0 0 12px; }
+.strip { display:grid; grid-template-columns:1fr; gap:9px; }
 .slot {
-  position:relative;
-  aspect-ratio:4/5;
-  background:#f2e8e2;
-  border:2px dashed #d9c8be;
-  border-radius:9px;
-  overflow:hidden;
-  display:grid;
-  place-items:center;
-  color:#a28f84;
-  font-size:12px;
-  text-align:center;
+  position:relative; aspect-ratio:4/5; background:#f2e8e2;
+  border:2px dashed #d9c8be; border-radius:9px; overflow:hidden;
+  display:grid; place-items:center; color:#a28f84;
+  font-size:12px; text-align:center;
 }
-
-.slot img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
+.slot img { width:100%; height:100%; object-fit:cover; display:block; }
 .slot .slot-label {
-  position:absolute;
-  left:5px;
-  bottom:5px;
-  background:#fffdf0df;
-  border-radius:5px;
-  padding:3px 5px;
-  font-size:10px;
-  color:var(--ink);
+  position:absolute; left:5px; bottom:5px; background:#fffdf0df;
+  border-radius:5px; padding:3px 5px; font-size:10px; color:var(--ink);
 }
-
-.slot.filled {
-  border-style:solid;
-  border-color:var(--pink);
-}
-
-.work-area { min-width:0; }
-
-.camera-frame {
-  background:#f7eae6;
-  padding:12px;
-  border:1px solid #e6cfca;
-  border-radius:18px;
-}
-
+.slot.filled { border-style:solid; border-color:var(--pink); }
+.camera-frame { background:#f7eae6; padding:12px; border:1px solid #e6cfca; border-radius:18px; }
 .camera-window {
-  position:relative;
-  aspect-ratio:4/5;
-  max-height:68vh;
-  margin:auto;
-  overflow:hidden;
-  background:#e8ddd6;
-  border:8px solid #fffdfb;
-  border-radius:12px;
-  box-shadow:0 2px 8px #493b3515;
+  position:relative; aspect-ratio:4/5; max-height:68vh; margin:auto;
+  overflow:hidden; background:#e8ddd6; border:8px solid #fffdfb;
+  border-radius:12px; box-shadow:0 2px 8px #493b3515;
 }
-
-video,canvas {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
+video,canvas { width:100%; height:100%; object-fit:cover; display:block; }
 video { transform:scaleX(-1); }
-canvas { display:none; }
-
+#canvas { display:none; }
 #placeholder {
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:24px;
-  color:var(--muted);
-  line-height:1.5;
+  position:absolute; inset:0; display:grid; place-items:center;
+  text-align:center; padding:24px; color:var(--muted); line-height:1.5;
 }
-
-.frame-caption {
-  text-align:center;
-  font:italic 14px Georgia,serif;
-  color:#9b7e77;
-  margin:10px 0 0;
-}
-
-.progress {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  align-items:center;
-  margin:14px 2px 8px;
-  font-size:13px;
-  color:var(--muted);
-}
-
+.frame-caption { text-align:center; font:italic 14px Georgia,serif; color:#9b7e77; margin:10px 0 0; }
+.progress { display:flex; justify-content:space-between; gap:8px; align-items:center; margin:14px 2px 8px; font-size:13px; color:var(--muted); }
 .progress strong { color:var(--ink); }
-
-.progress-track {
-  height:5px;
-  background:#f0e5df;
-  border-radius:20px;
-  overflow:hidden;
-  margin:0 2px 12px;
-}
-
-.progress-fill {
-  height:100%;
-  width:0;
-  background:#c68f8c;
-  transition:width .2s;
-}
-
-#status {
-  font-size:13px;
-  line-height:1.45;
-  min-height:20px;
-  color:var(--muted);
-  margin:10px 2px;
-  text-align:center;
-}
-
-.controls {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:7px;
-}
-
+.progress-track { height:5px; background:#f0e5df; border-radius:20px; overflow:hidden; margin:0 2px 12px; }
+.progress-fill { height:100%; width:0; background:#c68f8c; transition:width .2s; }
+#status { font-size:13px; line-height:1.45; min-height:20px; color:var(--muted); margin:10px 2px; text-align:center; }
+.controls { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
 button {
-  border:0;
-  border-radius:30px;
-  padding:12px 17px;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-  min-height:42px;
+  border:0; border-radius:30px; padding:12px 17px;
+  font-size:14px; font-weight:700; cursor:pointer; min-height:42px;
   transition:transform .12s,opacity .12s;
 }
-
 button:active { transform:scale(.98); }
 button:disabled { opacity:.42; cursor:not-allowed; }
-
 .primary { background:var(--ink); color:white; }
 .secondary { background:#f1e8e1; color:var(--ink); }
-
 [hidden] { display:none!important; }
-
 #shareBox {
-  display:none;
-  margin-top:16px;
-  padding:14px;
-  background:var(--cream);
-  border-radius:12px;
-  overflow-wrap:anywhere;
-  text-align:center;
+  display:none; margin-top:16px; padding:14px;
+  background:var(--cream); border-radius:12px;
+  overflow-wrap:anywhere; text-align:center;
 }
-
 #shareLink { font-size:12px; }
-
-/* FINAL PREVIEW: TWO COLUMNS, THREE ROWS */
 #finalPhotos {
-  display:none;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-  margin-top:16px;
+  display:none; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px; margin-top:16px;
 }
-
-#finalPhotos img,
+#finalPhotos img,#finalPhotos .empty-photo {
+  width:100%; aspect-ratio:4/5; object-fit:cover;
+  border:5px solid white; border-radius:8px;
+}
 #finalPhotos .empty-photo {
-  width:100%;
-  aspect-ratio:4/5;
-  object-fit:cover;
-  border:5px solid white;
-  border-radius:8px;
+  background:#f2e8e2; display:grid; place-items:center;
+  color:#a28f84; font-size:13px;
 }
+footer { text-align:center; margin:20px 0 0; font-size:12px; color:#a08f85; }
 
-#finalPhotos .empty-photo {
-  background:#f2e8e2;
-  display:grid;
-  place-items:center;
-  color:#a28f84;
-  font-size:13px;
-}
-
-footer {
-  text-align:center;
-  margin:20px 0 0;
-  font-size:12px;
-  color:#a08f85;
-}
-
-@media(max-width:700px) {
-  body { padding:16px 10px 24px; }
-
-  .booth {
-    grid-template-columns:1fr;
-    gap:16px;
-    padding:12px;
-    border-radius:18px;
-  }
-
-  .work-area { grid-row:1; }
-  .strip-panel { grid-row:2; }
-
-  .strip {
-    grid-template-columns:repeat(6,minmax(0,1fr));
-    gap:6px;
-  }
-
-  .slot { font-size:10px; border-radius:6px; }
-
-  .slot .slot-label {
-    font-size:8px;
-    left:2px;
-    bottom:2px;
-    padding:2px 3px;
-  }
-
-  .strip-title,.strip-help { text-align:center; }
-  .strip-help { margin-bottom:8px; }
-  .camera-window { max-height:none; }
-}
-
-@media(min-width:701px) and (max-width:900px) {
-  .booth {
-    grid-template-columns:minmax(145px,190px) minmax(0,1fr);
-    gap:14px;
-    padding:14px;
-  }
-
-  .strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-
-/* PHOTO STRIP CUSTOMIZER */
+/* CUSTOMIZER */
 .customizer {
-  display:none;
-  margin-top:18px;
-  padding:18px;
-  background:#fffaf7;
-  border:1px solid #eadfd7;
-  border-radius:20px;
-  box-shadow:0 8px 24px #493b350d;
+  display:none; margin-top:18px; padding:18px;
+  background:#fffaf7; border:1px solid #eadfd7;
+  border-radius:20px; box-shadow:0 8px 24px #493b350d;
 }
 .customizer-heading { margin-bottom:14px; }
-.customizer-heading h3 {
-  margin:0 0 5px;
-  font:22px Georgia,serif;
-  color:var(--ink);
-}
-.customizer-heading p {
-  margin:0;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-}
+.customizer-heading h3 { margin:0 0 5px; font:22px Georgia,serif; color:var(--ink); }
+.customizer-heading p { margin:0; color:var(--muted); font-size:12px; line-height:1.5; }
 .customizer-layout {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);
-  gap:18px;
-  align-items:start;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);
+  gap:18px; align-items:start;
 }
-.customizer-controls {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
+.customizer-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .custom-control {
-  min-width:0;
-  padding:11px;
-  background:#fff;
-  border:1px solid #eee3dc;
-  border-radius:13px;
+  min-width:0; padding:11px; background:#fff;
+  border:1px solid #eee3dc; border-radius:13px;
 }
 .custom-control.full { grid-column:1/-1; }
 .custom-control label {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  margin-bottom:8px;
-  color:#65534b;
-  font-size:12px;
-  font-weight:700;
+  display:flex; justify-content:space-between; gap:8px;
+  margin-bottom:8px; color:#65534b; font-size:12px; font-weight:700;
 }
+.custom-control input,.custom-control select { width:100%; min-width:0; }
 .custom-control input[type="color"] {
-  display:block;
-  width:100%;
-  height:34px;
-  padding:3px;
-  border:1px solid #e8ddd6;
-  border-radius:8px;
-  background:#fff;
-  cursor:pointer;
+  display:block; height:34px; padding:3px;
+  border:1px solid #e8ddd6; border-radius:8px; background:#fff; cursor:pointer;
 }
-.custom-control input[type="text"] {
-  width:100%;
-  min-width:0;
-  padding:9px 10px;
-  border:1px solid #e8ddd6;
-  border-radius:8px;
-  color:var(--ink);
-  background:#fffdfb;
-  font:14px Arial,sans-serif;
-  outline:none;
+.custom-control input[type="text"],.custom-control select {
+  padding:9px 10px; border:1px solid #e8ddd6;
+  border-radius:8px; color:var(--ink); background:#fffdfb;
+  font:13px Arial,sans-serif;
 }
-.custom-control input[type="range"] {
-  width:100%;
-  accent-color:#b77e83;
-  cursor:pointer;
-}
-.range-value {
-  color:#9b7e77;
-  font-variant-numeric:tabular-nums;
-  font-weight:400;
-}
-.theme-row {
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-}
+.custom-control input[type="range"] { accent-color:#b77e83; cursor:pointer; }
+.range-value { color:#9b7e77; font-weight:400; }
+.theme-row { display:flex; flex-wrap:wrap; gap:7px; }
 .theme-btn {
-  min-height:34px;
-  padding:8px 11px;
-  border:1px solid #eadfd7;
-  background:#fff;
-  color:#65534b;
-  font-size:11px;
-  border-radius:20px;
+  min-height:34px; padding:8px 11px; border:1px solid #eadfd7;
+  background:#fff; color:#65534b; font-size:11px; border-radius:20px;
 }
 .theme-btn:hover { background:#f8eee9; }
-.preview-wrap {
-  padding:12px;
-  background:#f4ece7;
-  border:1px solid #eadfd7;
-  border-radius:15px;
-}
+.preview-wrap { padding:12px; background:#f4ece7; border:1px solid #eadfd7; border-radius:15px; }
 .preview-label {
-  margin:0 0 9px;
-  color:#8a7770;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
+  margin:0 0 9px; color:#8a7770; font-size:11px;
+  font-weight:700; letter-spacing:.08em; text-transform:uppercase;
 }
-#stripPreview {
-  display:block;
-  width:100%;
-  height:auto;
-  border-radius:8px;
-}
-.customizer-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:13px;
-}
+#stripPreview { display:block; width:100%; height:auto; border-radius:8px; }
+.customizer-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:13px; }
 .customizer-actions button { flex:1; }
+
 @media(max-width:700px) {
+  body { padding:16px 10px 24px; }
+  .booth { grid-template-columns:1fr; gap:16px; padding:12px; border-radius:18px; }
+  .work-area { grid-row:1; }
+  .strip-panel { grid-row:2; }
+  .strip { grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+  .slot { font-size:10px; border-radius:6px; }
+  .slot .slot-label { font-size:8px; left:2px; bottom:2px; padding:2px 3px; }
+  .strip-title,.strip-help { text-align:center; }
+  .strip-help { margin-bottom:8px; }
+  .camera-window { max-height:none; }
   .customizer { padding:14px; }
   .customizer-layout { grid-template-columns:1fr; }
   .customizer-controls { gap:8px; }
   .preview-wrap { max-width:360px; margin:auto; width:100%; }
 }
-
-
-/* ADVANCED EDITOR */
-.editor-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 12px}
-.editor-tab{background:#f2e9e4;color:#6d5951;border:1px solid #eadfd7;padding:10px 14px;min-height:40px}
-.editor-tab.active{background:var(--ink);color:#fff}
-.editor-panel{display:none}
-.editor-panel.active{display:block}
-.editor-group-title{font:17px Georgia,serif;margin:3px 0 10px;color:var(--ink)}
-.editor-field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.editor-field label{font-size:12px;font-weight:700;color:#65534b}
-.editor-field input[type=text],.editor-field select,.editor-field textarea{width:100%;min-width:0;border:1px solid #e8ddd6;border-radius:9px;padding:10px;background:#fffdfb;color:var(--ink);font:14px Arial,sans-serif}
-.editor-field textarea{min-height:68px;resize:vertical}
-.editor-field input[type=color]{width:100%;height:38px;border:1px solid #e8ddd6;border-radius:9px;background:#fff;padding:3px}
-.editor-field input[type=range]{width:100%;accent-color:#b77e83}
-.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.editor-grid .wide{grid-column:1/-1}
-.editor-help{font-size:11px;color:#907e76;line-height:1.45;margin:8px 0 0}
-.text-actions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
-.text-actions button{font-size:12px;padding:9px 12px;min-height:38px}
-.preview-wrap{position:sticky;top:12px;min-width:0}
-#stripPreview{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#stripPreview.dragging{cursor:grabbing}
-.layer-row{display:flex;gap:8px;align-items:center}
-.layer-row>*{min-width:0;flex:1}
-@media(max-width:700px){
-  .editor-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .editor-tab{padding:10px 5px;font-size:12px}
-  .customizer-layout{grid-template-columns:1fr}
-  .preview-wrap{position:static;order:-1;max-width:100%;padding:10px}
-  #stripPreview{max-height:65vh;width:auto;max-width:100%;height:auto;margin:auto}
-  .customizer-controls{grid-template-columns:1fr}
-  .custom-control.full{grid-column:auto}
-  .editor-grid{grid-template-columns:1fr 1fr}
-  .editor-grid .wide{grid-column:1/-1}
-  .customizer-actions{position:sticky;bottom:8px;background:#fffaf7;padding:8px;border-radius:14px;z-index:3;box-shadow:0 3px 14px #493b3518}
-  .customizer-actions button{font-size:12px;padding:11px 8px}
+@media(min-width:701px) and (max-width:900px) {
+  .booth { grid-template-columns:minmax(145px,190px) minmax(0,1fr); gap:14px; padding:14px; }
+  .strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-
 </style>
 </head>
 
 <body>
 <main>
-
 <header>
   <h1>OnBooth</h1>
   <p>A little photobooth for two people,<br>even when you're far apart.</p>
 </header>
 
 <section class="booth">
-
   <aside class="strip-panel">
     <h2 class="strip-title">Your photo strip ♡</h2>
     <p class="strip-help">Three shots each. Your photos appear here as you take them.</p>
-
     <div class="strip" id="strip" aria-live="polite">
       <div class="slot" data-slot="0">Shot 1<div class="slot-label">You · 1</div></div>
       <div class="slot" data-slot="1">Shot 2<div class="slot-label">You · 2</div></div>
@@ -507,14 +191,11 @@ footer {
   </aside>
 
   <div class="work-area">
-
     <div class="camera-frame">
       <div class="camera-window">
         <video id="camera" autoplay playsinline muted></video>
         <canvas id="canvas"></canvas>
-        <div id="placeholder">
-          Open the camera to start your<br>three-photo photobooth.
-        </div>
+        <div id="placeholder">Open the camera to start your<br>three-photo photobooth.</div>
       </div>
       <p class="frame-caption">A little moment, kept forever</p>
     </div>
@@ -523,11 +204,7 @@ footer {
       <span id="roleLabel">Your turn</span>
       <strong id="countLabel">0 of 3 photos</strong>
     </div>
-
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <p id="status">Ready to make a memory?</p>
 
     <div class="controls">
@@ -547,90 +224,219 @@ footer {
 
     <div id="finalPhotos"></div>
 
-    <section class="customizer" id="customizer" aria-label="Photo strip customizer">
+    <section class="customizer" id="customizer">
       <div class="customizer-heading">
-        <h3>Design your photo strip ♡</h3>
-        <p>Customize the frame, edit photo effects, and move text around the preview. Tap an item to select it, then drag it into place.</p>
-      </div>
-
-      <div class="editor-tabs" role="tablist" aria-label="Editor tools">
-        <button type="button" class="editor-tab active" data-panel="designPanel">Design</button>
-        <button type="button" class="editor-tab" data-panel="photosPanel">Photos</button>
-        <button type="button" class="editor-tab" data-panel="textPanel">Text</button>
+        <h3>Make it yours ♡</h3>
+        <p>Customize your photo strip and see your changes instantly.</p>
       </div>
 
       <div class="customizer-layout">
-        <div>
-          <section class="editor-panel active" id="designPanel">
-            <h4 class="editor-group-title">Frame design</h4>
-            <div class="editor-grid">
-              <div class="editor-field wide"><label for="frameStyle">Border design</label>
-                <select id="frameStyle"><option value="solid">Classic solid</option><option value="double">Double line</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option><option value="film-negative" selected>35mm film negative</option><option value="film">Simple film perforation</option><option value="none">No outline</option></select>
-              </div>
-              <div class="editor-field"><label for="stripBg">Strip background</label><input type="color" id="stripBg" value="#c3b1e1"></div>
-              <div class="editor-field"><label for="frameColor">Frame color</label><input type="color" id="frameColor" value="#493b35"></div>
-              <div class="editor-field"><label for="photoBorder">Photo border</label><input type="color" id="photoBorder" value="#fffdfb"></div>
-              <div class="editor-field"><label for="photoRadius">Photo corners <span class="range-value" id="photoRadiusValue">20px</span></label><input type="range" id="photoRadius" min="0" max="70" value="20"></div>
-              <div class="editor-field"><label for="stripRadius">Strip corners <span class="range-value" id="stripRadiusValue">30px</span></label><input type="range" id="stripRadius" min="0" max="90" value="30"></div>
-              <div class="editor-field"><label for="borderWidth">Border thickness <span class="range-value" id="borderWidthValue">8px</span></label><input type="range" id="borderWidth" min="0" max="24" value="8"></div>
-              <div class="editor-field"><label for="photoSpacing">Photo spacing <span class="range-value" id="photoSpacingValue">12px</span></label><input type="range" id="photoSpacing" min="2" max="30" value="12"></div>
-              <div class="editor-field"><label for="photoWidth">Photo width <span class="range-value" id="photoWidthValue">400px</span></label><input type="range" id="photoWidth" min="220" max="600" value="400"></div>
-              <div class="editor-field"><label for="photoHeight">Photo height <span class="range-value" id="photoHeightValue">500px</span></label><input type="range" id="photoHeight" min="220" max="700" value="500"></div>
-              <div class="editor-field wide"><label>Quick styles</label><div class="theme-row"><button type="button" class="theme-btn" data-theme="blush">Blush</button><button type="button" class="theme-btn" data-theme="lavender">Lavender</button><button type="button" class="theme-btn" data-theme="classic">Classic</button></div></div>
-            </div>
-          </section>
+        <div class="customizer-controls">
 
-          <section class="editor-panel" id="photosPanel">
-            <h4 class="editor-group-title">Photo effects</h4>
-            <div class="editor-grid">
-              <div class="editor-field wide"><label for="effectTarget">Apply effect to</label><select id="effectTarget"><option value="all">All six photos</option><option value="0">Photo 1</option><option value="1">Photo 2</option><option value="2">Photo 3</option><option value="3">Photo 4</option><option value="4">Photo 5</option><option value="5">Photo 6</option></select></div>
-              <div class="editor-field wide"><label for="photoEffect">Filter</label><select id="photoEffect"><option value="none">Original</option><option value="mono">Black & white</option><option value="sepia">Sepia vintage</option><option value="warm">Warm film</option><option value="cool">Cool tone</option><option value="fade">Faded film</option><option value="dreamy">Dreamy soft</option></select></div>
-              <div class="editor-field"><label for="effectIntensity">Effect strength <span class="range-value" id="effectIntensityValue">100%</span></label><input type="range" id="effectIntensity" min="0" max="100" value="100"></div>
-              <div class="editor-field"><label for="photoBrightness">Brightness <span class="range-value" id="photoBrightnessValue">100%</span></label><input type="range" id="photoBrightness" min="50" max="150" value="100"></div>
-              <div class="editor-field"><label for="photoContrast">Contrast <span class="range-value" id="photoContrastValue">100%</span></label><input type="range" id="photoContrast" min="50" max="160" value="100"></div>
-              <div class="editor-field"><label for="photoSaturation">Saturation <span class="range-value" id="photoSaturationValue">100%</span></label><input type="range" id="photoSaturation" min="0" max="180" value="100"></div>
-              <div class="editor-field wide"><button type="button" class="secondary" id="resetPhotoEffects">Reset photo effects</button></div>
+          <div class="custom-control full">
+            <label>Quick styles</label>
+            <div class="theme-row">
+              <button type="button" class="theme-btn" data-theme="blush">Blush</button>
+              <button type="button" class="theme-btn" data-theme="lavender">Lavender</button>
+              <button type="button" class="theme-btn" data-theme="classic">Classic</button>
             </div>
-            <p class="editor-help">Choose one photo to style it separately, or apply the same effect to all six. Effects are included in the downloaded PNG.</p>
-          </section>
+          </div>
 
-          <section class="editor-panel" id="textPanel">
-            <h4 class="editor-group-title">Text and captions</h4>
-            <div class="text-actions">
-              <button type="button" class="secondary" id="addTitle">+ Title</button>
-              <button type="button" class="secondary" id="addBody">+ Body</button>
-              <button type="button" class="secondary" id="addFooter">+ Footer</button>
-              <button type="button" class="secondary" id="addCustomText">+ Text</button>
-            </div>
-            <div class="editor-grid">
-              <div class="editor-field wide"><label for="textSelect">Selected text layer</label><div class="layer-row"><select id="textSelect"></select><button type="button" class="secondary" id="deleteText" style="flex:0 0 auto">Delete</button></div></div>
-              <div class="editor-field wide"><label for="textContent">Text</label><textarea id="textContent" maxlength="180" placeholder="Type your text here"></textarea></div>
-              <div class="editor-field"><label for="textFont">Font</label><select id="textFont"><option value="Georgia">Georgia</option><option value="Arial">Arial</option><option value="Trebuchet MS">Trebuchet</option><option value="Courier New">Typewriter</option><option value="Impact">Impact</option><option value="cursive">Handwritten</option></select></div>
-              <div class="editor-field"><label for="textAlign">Alignment</label><select id="textAlign"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select></div>
-              <div class="editor-field"><label for="textSize">Font size <span class="range-value" id="textSizeValue">28px</span></label><input type="range" id="textSize" min="12" max="64" value="28"></div>
-              <div class="editor-field"><label for="textColor">Text color</label><input type="color" id="textColor" value="#493b35"></div>
-              <div class="editor-field"><label for="textWeight">Style</label><select id="textWeight"><option value="normal">Regular</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="bold italic">Bold italic</option></select></div>
-              <div class="editor-field"><label for="textSpacing">Letter spacing <span class="range-value" id="textSpacingValue">0px</span></label><input type="range" id="textSpacing" min="0" max="8" value="0"></div>
-              <div class="editor-field"><label for="textShadow">Text shadow</label><select id="textShadow"><option value="none">None</option><option value="soft">Soft</option><option value="strong">Strong</option></select></div>
-              <div class="editor-field"><label for="textBackground">Text background</label><select id="textBackground"><option value="none">None</option><option value="light">Soft light</option><option value="dark">Soft dark</option></select></div>
-            </div>
-            <p class="editor-help">Drag the selected text directly on the preview to position it. On phones, touch and drag the text with your finger.</p>
-          </section>
+          <div class="custom-control">
+            <label for="stripBg">Background color</label>
+            <input type="color" id="stripBg" value="#c3b1e1">
+          </div>
+          <div class="custom-control">
+            <label for="backgroundType">Background style</label>
+            <select id="backgroundType">
+              <option value="solid">Solid</option>
+              <option value="gradient">Gradient</option>
+              <option value="stripes">Stripes</option>
+              <option value="dots">Polka dots</option>
+              <option value="grid">Grid</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="gradientColor">Second background color</label>
+            <input type="color" id="gradientColor" value="#f0cfd2">
+          </div>
+          <div class="custom-control">
+            <label for="photoBorder">Photo border color</label>
+            <input type="color" id="photoBorder" value="#fffdfb">
+          </div>
+          <div class="custom-control">
+            <label for="borderStyle">Border style</label>
+            <select id="borderStyle">
+              <option value="solid">Solid</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+              <option value="double">Double</option>
+              <option value="decorative">Decorative</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="borderWidth">Border thickness <span class="range-value" id="borderWidthValue">8px</span></label>
+            <input type="range" id="borderWidth" min="0" max="24" value="8">
+          </div>
+          <div class="custom-control">
+            <label for="photoRadius">Photo corners <span class="range-value" id="photoRadiusValue">20px</span></label>
+            <input type="range" id="photoRadius" min="0" max="70" value="20">
+          </div>
+          <div class="custom-control">
+            <label for="stripRadius">Strip corners <span class="range-value" id="stripRadiusValue">30px</span></label>
+            <input type="range" id="stripRadius" min="0" max="90" value="30">
+          </div>
+          <div class="custom-control">
+            <label for="photoSpacing">Photo spacing <span class="range-value" id="photoSpacingValue">12px</span></label>
+            <input type="range" id="photoSpacing" min="2" max="30" value="12">
+          </div>
+          <div class="custom-control">
+            <label for="photoWidth">Photo width <span class="range-value" id="photoWidthValue">400px</span></label>
+            <input type="range" id="photoWidth" min="250" max="500" value="400">
+          </div>
+          <div class="custom-control">
+            <label for="photoHeight">Photo height <span class="range-value" id="photoHeightValue">500px</span></label>
+            <input type="range" id="photoHeight" min="250" max="650" value="500">
+          </div>
+          <div class="custom-control">
+            <label for="photoEffect">Photo effect</label>
+            <select id="photoEffect">
+              <option value="none">Original</option>
+              <option value="grayscale">Grayscale</option>
+              <option value="vintage">Vintage</option>
+              <option value="warm">Warm</option>
+              <option value="cool">Cool</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="brightness">Brightness <span class="range-value" id="brightnessValue">100%</span></label>
+            <input type="range" id="brightness" min="50" max="150" value="100">
+          </div>
 
-          <div class="customizer-actions">
-            <button type="button" class="primary" id="downloadCustom">Download Photo Strip</button>
-            <button type="button" class="secondary" id="resetCustom">Reset</button>
+          <div class="custom-control full">
+            <label for="stripHeadline">Title</label>
+            <input type="text" id="stripHeadline" maxlength="40" value="OnBooth ♡">
+          </div>
+          <div class="custom-control full">
+            <label for="stripSubtitle">Subtitle</label>
+            <input type="text" id="stripSubtitle" maxlength="60" value="A little moment, kept forever">
+          </div>
+
+          <div class="custom-control">
+            <label for="headlineColor">Title color</label>
+            <input type="color" id="headlineColor" value="#493b35">
+          </div>
+          <div class="custom-control">
+            <label for="subtitleColor">Subtitle color</label>
+            <input type="color" id="subtitleColor" value="#8a7770">
+          </div>
+
+          <!-- SEPARATE FONT CONTROLS -->
+          <div class="custom-control">
+            <label for="titleFont">Title font</label>
+            <select id="titleFont">
+              <option value="Georgia">Georgia</option>
+              <option value="Arial">Arial</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Courier New">Courier New</option>
+              <option value="Trebuchet MS">Trebuchet MS</option>
+              <option value="Verdana">Verdana</option>
+              <option value="Tahoma">Tahoma</option>
+              <option value="Palatino Linotype">Palatino</option>
+              <option value="Garamond">Garamond</option>
+              <option value="Impact">Impact</option>
+              <option value="Comic Sans MS">Comic Sans</option>
+              <option value="Brush Script MT">Brush Script</option>
+              <option value="Lucida Console">Lucida Console</option>
+            </select>
+          </div>
+
+          <div class="custom-control">
+            <label for="subtitleFont">Subtitle font</label>
+            <select id="subtitleFont">
+              <option value="Georgia">Georgia</option>
+              <option value="Arial">Arial</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Courier New">Courier New</option>
+              <option value="Trebuchet MS">Trebuchet MS</option>
+              <option value="Verdana">Verdana</option>
+              <option value="Tahoma">Tahoma</option>
+              <option value="Palatino Linotype">Palatino</option>
+              <option value="Garamond">Garamond</option>
+              <option value="Impact">Impact</option>
+              <option value="Comic Sans MS">Comic Sans</option>
+              <option value="Brush Script MT">Brush Script</option>
+              <option value="Lucida Console">Lucida Console</option>
+            </select>
+          </div>
+
+          <div class="custom-control">
+            <label for="titleStyle">Title style</label>
+            <select id="titleStyle">
+              <option value="bold">Bold</option>
+              <option value="normal">Regular</option>
+              <option value="italic">Italic</option>
+              <option value="bold italic">Bold italic</option>
+            </select>
+          </div>
+
+          <div class="custom-control">
+            <label for="subtitleStyle">Subtitle style</label>
+            <select id="subtitleStyle">
+              <option value="normal">Regular</option>
+              <option value="bold">Bold</option>
+              <option value="italic">Italic</option>
+              <option value="bold italic">Bold italic</option>
+            </select>
+          </div>
+
+          <div class="custom-control">
+            <label for="titleSize">Title size <span class="range-value" id="titleSizeValue">28px</span></label>
+            <input type="range" id="titleSize" min="16" max="48" value="28">
+          </div>
+          <div class="custom-control">
+            <label for="subtitleSize">Subtitle size <span class="range-value" id="subtitleSizeValue">14px</span></label>
+            <input type="range" id="subtitleSize" min="8" max="26" value="14">
+          </div>
+
+          <div class="custom-control">
+            <label for="titlePosition">Title placement</label>
+            <select id="titlePosition">
+              <option value="top">Top</option>
+              <option value="middle">Middle</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="subtitlePosition">Subtitle placement</label>
+            <select id="subtitlePosition">
+              <option value="top">Top</option>
+              <option value="middle">Middle</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </div>
+
+          <div class="custom-control full">
+            <label for="textAlign">Text alignment</label>
+            <select id="textAlign">
+              <option value="center">Center</option>
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </select>
           </div>
         </div>
 
         <div class="preview-wrap">
-          <p class="preview-label">Live preview · drag text to move</p>
-          <canvas id="stripPreview" aria-label="Interactive preview of your customized photo strip"></canvas>
+          <p class="preview-label">Live preview</p>
+          <canvas id="stripPreview"></canvas>
         </div>
       </div>
+
+      <div class="customizer-actions">
+        <button type="button" class="primary" id="downloadCustom">Download Photo Strip</button>
+        <button type="button" class="secondary" id="resetCustom">Reset</button>
+      </div>
     </section>
-
-
   </div>
 </section>
 
@@ -638,43 +444,31 @@ footer {
 </main>
 
 <script>
-/* =====================================================
-   SUPABASE CONFIGURATION
-===================================================== */
-
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://ecalcvfgzkqlhoprtvmm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_1GUTucQ728BY3ZhL2N-Cyw_JEu6_Mna";
 const BUCKET = "photobooth-photos";
 
-/* =====================================================
-   ELEMENTS
-===================================================== */
-
+/* ELEMENTS */
 const $ = id => document.getElementById(id);
-
 const camera = $("camera");
 const canvas = $("canvas");
 const ctx = canvas.getContext("2d");
 const placeholder = $("placeholder");
 const status = $("status");
-
 const startBtn = $("start");
 const captureBtn = $("capture");
 const useBtn = $("usePhoto");
 const createBtn = $("create");
 const retakeBtn = $("retake");
 const downloadBtn = $("download");
-
 const shareBox = $("shareBox");
 const shareLink = $("shareLink");
 const finalPhotos = $("finalPhotos");
-
 const customizer = $("customizer");
 const stripPreview = $("stripPreview");
 const downloadCustomBtn = $("downloadCustom");
 const customizerImages = [];
-
-
 const countLabel = $("countLabel");
 const roleLabel = $("roleLabel");
 const progressFill = $("progressFill");
@@ -682,924 +476,811 @@ const progressFill = $("progressFill");
 const sessionId = new URLSearchParams(location.search).get("id");
 const role = sessionId ? "partner" : "creator";
 
-/* =====================================================
-   STATE
-===================================================== */
-
+/* STATE */
 let stream = null;
 let pendingBlob = null;
-
 let shotIndex = 0;
-
 let creatorPaths = [null,null,null];
 let partnerPaths = [null,null,null];
-
 let currentSessionId = sessionId || null;
-
 let busy = false;
 let creatorComplete = false;
 let partnerComplete = false;
-
 let pollTimer = null;
 
-/* =====================================================
-   SUPABASE API
-===================================================== */
-
-async function api(path, options = {}) {
-  const response = await fetch(SUPABASE_URL + path, {
+/* SUPABASE API */
+async function api(path,options={}) {
+  const response = await fetch(SUPABASE_URL+path,{
     ...options,
-    headers: {
-      apikey: SUPABASE_KEY,
-      Authorization: "Bearer " + SUPABASE_KEY,
+    headers:{
+      apikey:SUPABASE_KEY,
+      Authorization:"Bearer "+SUPABASE_KEY,
       ...options.headers
     }
   });
-
   if (!response.ok) {
-    throw new Error(
-      `Supabase error (${response.status}): ${await response.text()}`
-    );
+    throw new Error(`Supabase error (${response.status}): ${await response.text()}`);
   }
-
-  if (response.status === 204) return null;
-
+  if (response.status===204) return null;
   const text = await response.text();
   return text ? JSON.parse(text) : null;
 }
-
-async function rpc(name, body = {}) {
-  return api("/rest/v1/rpc/" + name, {
+async function rpc(name,body={}) {
+  return api("/rest/v1/rpc/"+name,{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(body)
   });
 }
-
 function extractId(result) {
-  if (typeof result === "string") return result;
-
-  if (Array.isArray(result) && result.length === 1) {
-    return extractId(result[0]);
+  if (typeof result==="string") return result;
+  if (Array.isArray(result)&&result.length===1) return extractId(result[0]);
+  if (result&&typeof result==="object") {
+    return result.id||result.create_photobooth_session||result.session_id||result.uuid||null;
   }
-
-  if (result && typeof result === "object") {
-    return result.id ||
-      result.create_photobooth_session ||
-      result.session_id ||
-      result.uuid ||
-      null;
-  }
-
   return null;
 }
 
-/* =====================================================
-   STORAGE UPLOAD
-===================================================== */
-
+/* STORAGE UPLOAD */
 function publicPhotoUrl(path) {
-  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/` +
+  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/`+
     path.split("/").map(encodeURIComponent).join("/");
 }
-
-async function uploadBlob(id, roleName, index, blob) {
+async function uploadBlob(id,roleName,index,blob) {
   if (!id) throw new Error("Missing photobooth session ID.");
-
-  const path = `${id}/${roleName}-${index + 1}.jpg`;
-
+  const path = `${id}/${roleName}-${index+1}.jpg`;
   const response = await fetch(
-    `${SUPABASE_URL}/storage/v1/object/${BUCKET}/` +
+    `${SUPABASE_URL}/storage/v1/object/${BUCKET}/`+
     path.split("/").map(encodeURIComponent).join("/"),
     {
       method:"POST",
       headers:{
         apikey:SUPABASE_KEY,
-        Authorization:"Bearer " + SUPABASE_KEY,
+        Authorization:"Bearer "+SUPABASE_KEY,
         "Content-Type":"image/jpeg",
         "x-upsert":"true"
       },
       body:blob
     }
   );
-
   if (!response.ok) {
-    throw new Error(
-      `Photo upload failed (${response.status}): ${await response.text()}`
-    );
+    throw new Error(`Photo upload failed (${response.status}): ${await response.text()}`);
   }
-
   return path;
 }
 
-/* =====================================================
-   CAMERA
-===================================================== */
-
+/* CAMERA */
 async function openCamera() {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error("Camera access is not supported in this browser.");
   }
-
-  if (role === "partner" && !creatorComplete) {
+  if (role==="partner"&&!creatorComplete) {
     throw new Error("Wait until the first person finishes all three photos.");
   }
-
   stream = await navigator.mediaDevices.getUserMedia({
-    video:{facingMode:"user"},
-    audio:false
+    video:{facingMode:"user"},audio:false
   });
-
   camera.srcObject = stream;
   await camera.play();
-
   camera.style.display = "block";
   canvas.style.display = "none";
   placeholder.style.display = "none";
-
   captureBtn.disabled = false;
 }
-
 function capturePhoto() {
-  if (busy || shotIndex >= 3) return;
-
-  if (!camera.videoWidth || !camera.videoHeight) {
+  if (busy||shotIndex>=3) return;
+  if (!camera.videoWidth||!camera.videoHeight) {
     status.textContent = "Camera is still starting. Try again in a moment.";
     return;
   }
-
-  const width = camera.videoWidth;
-  const height = camera.videoHeight;
-
-  const targetRatio = 4/5;
-  const sourceRatio = width/height;
-
-  let cropWidth = width;
-  let cropHeight = height;
-
-  if (sourceRatio > targetRatio) {
-    cropWidth = height * targetRatio;
-  } else {
-    cropHeight = width / targetRatio;
-  }
-
-  const zoom = 1.15;
-
-  cropWidth /= zoom;
-  cropHeight /= zoom;
-
-  const cropX = (width-cropWidth)/2;
-  const cropY = (height-cropHeight)/2;
-
-  canvas.width = 600;
-  canvas.height = 750;
-
+  const width=camera.videoWidth,height=camera.videoHeight;
+  const targetRatio=4/5,sourceRatio=width/height;
+  let cropWidth=width,cropHeight=height;
+  if (sourceRatio>targetRatio) cropWidth=height*targetRatio;
+  else cropHeight=width/targetRatio;
+  const zoom=1.15;
+  cropWidth/=zoom; cropHeight/=zoom;
+  const cropX=(width-cropWidth)/2,cropY=(height-cropHeight)/2;
+  canvas.width=600; canvas.height=750;
   ctx.save();
   ctx.translate(canvas.width,0);
   ctx.scale(-1,1);
-
-  ctx.drawImage(
-    camera,
-    cropX,cropY,cropWidth,cropHeight,
-    0,0,canvas.width,canvas.height
-  );
-
+  ctx.drawImage(camera,cropX,cropY,cropWidth,cropHeight,0,0,canvas.width,canvas.height);
   ctx.restore();
-
-  canvas.toBlob(blob => {
+  canvas.toBlob(blob=>{
     if (!blob) {
-      status.textContent = "Could not prepare this photo. Please try again.";
+      status.textContent="Could not prepare this photo. Please try again.";
       return;
     }
-
-    pendingBlob = blob;
-
-    camera.style.display = "none";
-    canvas.style.display = "block";
-
-    captureBtn.hidden = true;
-    useBtn.hidden = false;
-    retakeBtn.hidden = false;
-
-    status.textContent =
-      `Shot ${shotIndex+1} is ready. Use it or retake it.`;
-
+    pendingBlob=blob;
+    camera.style.display="none";
+    canvas.style.display="block";
+    captureBtn.hidden=true;
+    useBtn.hidden=false;
+    retakeBtn.hidden=false;
+    status.textContent=`Shot ${shotIndex+1} is ready. Use it or retake it.`;
   },"image/jpeg",0.9);
 }
-
 function retakePhoto() {
   if (busy) return;
-
-  pendingBlob = null;
-
-  canvas.style.display = "none";
-  camera.style.display = "block";
-
-  useBtn.hidden = true;
-  retakeBtn.hidden = true;
-
-  captureBtn.hidden = false;
-  captureBtn.disabled = false;
-
-  status.textContent = `Retake shot ${shotIndex+1}.`;
+  pendingBlob=null;
+  canvas.style.display="none";
+  camera.style.display="block";
+  useBtn.hidden=true;
+  retakeBtn.hidden=true;
+  captureBtn.hidden=false;
+  captureBtn.disabled=false;
+  status.textContent=`Retake shot ${shotIndex+1}.`;
 }
 
-/* =====================================================
-   PROGRESS
-===================================================== */
-
+/* PROGRESS */
 function updateProgress() {
-  countLabel.textContent = `${shotIndex} of 3 photos`;
-
-  progressFill.style.width =
-    `${shotIndex/3*100}%`;
-
-  roleLabel.textContent =
-    role === "creator" ? "Your turn" : "Partner's turn";
+  countLabel.textContent=`${shotIndex} of 3 photos`;
+  progressFill.style.width=`${shotIndex/3*100}%`;
+  roleLabel.textContent=role==="creator"?"Your turn":"Partner's turn";
 }
 
-/* =====================================================
-   LEFT PHOTO STRIP
-===================================================== */
-
+/* LEFT PHOTO STRIP */
 function setSlot(index,path,label) {
-  const slot = document.querySelector(`[data-slot="${index}"]`);
+  const slot=document.querySelector(`[data-slot="${index}"]`);
   if (!slot) return;
-
-  slot.innerHTML = "";
-
+  slot.innerHTML="";
   if (path) {
-    const img = document.createElement("img");
-    img.src = publicPhotoUrl(path);
-    img.alt = label;
+    const img=document.createElement("img");
+    img.src=publicPhotoUrl(path);
+    img.alt=label;
     slot.appendChild(img);
   } else {
-    slot.textContent = `Shot ${index+1}`;
+    slot.textContent=`Shot ${index+1}`;
   }
-
-  const tag = document.createElement("span");
-  tag.className = "slot-label";
-  tag.textContent = label;
-
+  const tag=document.createElement("span");
+  tag.className="slot-label";
+  tag.textContent=label;
   slot.appendChild(tag);
-
-  if (path) {
-    slot.classList.add("filled");
-  } else {
-    slot.classList.remove("filled");
-  }
+  slot.classList.toggle("filled",!!path);
 }
-
 function renderSlots() {
-  creatorPaths.forEach((path,i) => {
-    setSlot(i,path,`You · ${i+1}`);
-  });
-
-  partnerPaths.forEach((path,i) => {
-    setSlot(i+3,path,`Partner · ${i+1}`);
-  });
+  creatorPaths.forEach((path,i)=>setSlot(i,path,`You · ${i+1}`));
+  partnerPaths.forEach((path,i)=>setSlot(i+3,path,`Partner · ${i+1}`));
 }
 
-/* =====================================================
-   FINAL PREVIEW
-   ORDER:
-   1 | 4
-   2 | 5
-   3 | 6
-===================================================== */
-
+/* FINAL PREVIEW: 1 4 / 2 5 / 3 6 */
 function showFinalPhotos() {
-  finalPhotos.innerHTML = "";
-
-  const orderedPaths = [
+  finalPhotos.innerHTML="";
+  const orderedPaths=[
     creatorPaths[0],partnerPaths[0],
     creatorPaths[1],partnerPaths[1],
     creatorPaths[2],partnerPaths[2]
   ];
-
-  orderedPaths.forEach((path,index) => {
+  orderedPaths.forEach((path,index)=>{
     if (path) {
-      const img = document.createElement("img");
-      img.src = publicPhotoUrl(path);
-      img.alt = `Photo ${index+1}`;
+      const img=document.createElement("img");
+      img.src=publicPhotoUrl(path);
+      img.alt=`Photo ${index+1}`;
       finalPhotos.appendChild(img);
     } else {
-      const empty = document.createElement("div");
-      empty.className = "empty-photo";
-      empty.textContent = `Photo ${index+1}`;
+      const empty=document.createElement("div");
+      empty.className="empty-photo";
+      empty.textContent=`Photo ${index+1}`;
       finalPhotos.appendChild(empty);
     }
   });
-
-  finalPhotos.style.display = "grid";
+  finalPhotos.style.display="grid";
 }
 
-/* =====================================================
-   SAVE PHOTO
-===================================================== */
-
+/* SAVE PHOTO */
 async function usePhoto() {
-  if (!pendingBlob || busy || shotIndex >= 3) return;
-
-  busy = true;
-
-  useBtn.disabled = true;
-  captureBtn.disabled = true;
-  retakeBtn.disabled = true;
-
-  status.textContent = `Saving shot ${shotIndex+1}…`;
-
+  if (!pendingBlob||busy||shotIndex>=3) return;
+  busy=true;
+  useBtn.disabled=true;
+  captureBtn.disabled=true;
+  retakeBtn.disabled=true;
+  status.textContent=`Saving shot ${shotIndex+1}…`;
   try {
-    if (role === "creator" && !currentSessionId) {
-      const result = await rpc("create_photobooth_session");
-
-      currentSessionId = extractId(result);
-
+    if (role==="creator"&&!currentSessionId) {
+      const result=await rpc("create_photobooth_session");
+      currentSessionId=extractId(result);
       if (!currentSessionId) {
-        throw new Error(
-          "Session creation returned no ID. Check your create_photobooth_session SQL function."
-        );
+        throw new Error("Session creation returned no ID. Check your create_photobooth_session SQL function.");
       }
     }
-
-    if (!currentSessionId) {
-      throw new Error("Photobooth session ID is missing.");
-    }
-
-    const savingIndex = shotIndex;
-
-    const path = await uploadBlob(
-      currentSessionId,
-      role,
-      savingIndex,
-      pendingBlob
-    );
-
+    if (!currentSessionId) throw new Error("Photobooth session ID is missing.");
+    const savingIndex=shotIndex;
+    const path=await uploadBlob(currentSessionId,role,savingIndex,pendingBlob);
     let saved;
-
-    if (role === "creator") {
-      saved = await rpc("save_creator_shot",{
-        p_id:currentSessionId,
-        p_index:savingIndex+1,
-        p_path:path
+    if (role==="creator") {
+      saved=await rpc("save_creator_shot",{
+        p_id:currentSessionId,p_index:savingIndex+1,p_path:path
       });
     } else {
-      saved = await rpc("save_partner_shot",{
-        p_id:currentSessionId,
-        p_index:savingIndex+1,
-        p_path:path
+      saved=await rpc("save_partner_shot",{
+        p_id:currentSessionId,p_index:savingIndex+1,p_path:path
       });
     }
-
-    if (saved === false) {
-      throw new Error(
-        "The database rejected this shot. Check your save function."
-      );
-    }
-
-    if (role === "creator") {
-      creatorPaths[savingIndex] = path;
-    } else {
-      partnerPaths[savingIndex] = path;
-    }
-
-    setSlot(
-      role === "creator" ? savingIndex : savingIndex+3,
-      path,
-      `${role === "creator" ? "You" : "Partner"} · ${savingIndex+1}`
-    );
-
-    pendingBlob = null;
-    shotIndex = savingIndex+1;
-
+    if (saved===false) throw new Error("The database rejected this shot. Check your save function.");
+    if (role==="creator") creatorPaths[savingIndex]=path;
+    else partnerPaths[savingIndex]=path;
+    setSlot(role==="creator"?savingIndex:savingIndex+3,path,
+      `${role==="creator"?"You":"Partner"} · ${savingIndex+1}`);
+    pendingBlob=null;
+    shotIndex=savingIndex+1;
     updateProgress();
     showFinalPhotos();
-
-    canvas.style.display = "none";
-    camera.style.display = "block";
-
-    useBtn.hidden = true;
-    retakeBtn.hidden = true;
-    retakeBtn.disabled = false;
-
-    if (shotIndex < 3) {
-      captureBtn.hidden = false;
-      captureBtn.disabled = false;
-
-      status.textContent =
-        `Shot ${shotIndex} saved. Get ready for shot ${shotIndex+1}!`;
-
+    canvas.style.display="none";
+    camera.style.display="block";
+    useBtn.hidden=true;
+    retakeBtn.hidden=true;
+    retakeBtn.disabled=false;
+    if (shotIndex<3) {
+      captureBtn.hidden=false;
+      captureBtn.disabled=false;
+      status.textContent=`Shot ${shotIndex} saved. Get ready for shot ${shotIndex+1}!`;
     } else {
-      captureBtn.hidden = true;
-
-      if (role === "creator") {
-        creatorComplete = true;
-        createBtn.hidden = false;
-
-        status.textContent =
-          "All three of your photos are saved! Create a sharing link for your person.";
-
+      captureBtn.hidden=true;
+      if (role==="creator") {
+        creatorComplete=true;
+        createBtn.hidden=false;
+        status.textContent="All three of your photos are saved! Create a sharing link for your person.";
       } else {
-        partnerComplete = true;
-        downloadBtn.hidden = true;
-
-        status.textContent =
-          "All six photos are saved. Customize your photo strip below! ♡";
-
+        partnerComplete=true;
+        downloadBtn.hidden=true;
+        status.textContent="All six photos are saved. Customize your photo strip below! ♡";
         showFinalPhotos();
         showCustomizer();
       }
     }
-
   } catch(error) {
     console.error("Photo save error:",error);
-
-    status.textContent =
-      "Could not save this shot: " + error.message;
-
-    /*
-      Keep the captured photo and current shot number.
-      Press Use Photo again to retry.
-    */
-    useBtn.hidden = false;
-    useBtn.disabled = false;
-
-    retakeBtn.hidden = false;
-    retakeBtn.disabled = false;
-
-    captureBtn.hidden = true;
-
+    status.textContent="Could not save this shot: "+error.message;
+    useBtn.hidden=false;
+    useBtn.disabled=false;
+    retakeBtn.hidden=false;
+    retakeBtn.disabled=false;
+    captureBtn.hidden=true;
   } finally {
-    busy = false;
-    useBtn.disabled = false;
+    busy=false;
+    useBtn.disabled=false;
   }
 }
 
-/* =====================================================
-   CREATE SHARING LINK
-===================================================== */
-
+/* CREATE SHARING LINK */
 function createShareLink() {
-  if (!currentSessionId || !creatorComplete) {
-    status.textContent =
-      "Save all three photos before creating your sharing link.";
+  if (!currentSessionId||!creatorComplete) {
+    status.textContent="Save all three photos before creating your sharing link.";
     return;
   }
-
-  const link =
-    `${location.origin}${location.pathname}?id=${encodeURIComponent(currentSessionId)}`;
-
-  shareLink.textContent = link;
-  shareBox.style.display = "block";
-
-  createBtn.hidden = true;
-
-  status.textContent =
-    "Send this link to your person. They can take their matching three photos!";
+  const link=`${location.origin}${location.pathname}?id=${encodeURIComponent(currentSessionId)}`;
+  shareLink.textContent=link;
+  shareBox.style.display="block";
+  createBtn.hidden=true;
+  status.textContent="Send this link to your person. They can take their matching three photos!";
 }
 
-/* =====================================================
-   LOAD PARTNER SESSION
-===================================================== */
-
+/* LOAD PARTNER SESSION */
 async function refreshSession() {
-  if (!sessionId || role !== "partner") return;
-
-  const result = await rpc("get_photobooth_session",{
-    p_id:sessionId
-  });
-
-  const data = Array.isArray(result) ? result[0] : result;
-
-  if (!data || !data.creator_photo) {
+  if (!sessionId||role!=="partner") return;
+  const result=await rpc("get_photobooth_session",{p_id:sessionId});
+  const data=Array.isArray(result)?result[0]:result;
+  if (!data||!data.creator_photo) {
     throw new Error("This photobooth link is invalid or expired.");
   }
-
-  creatorPaths = [
-    data.creator_photo || null,
-    data.creator_photo_2 || null,
-    data.creator_photo_3 || null
+  creatorPaths=[
+    data.creator_photo||null,
+    data.creator_photo_2||null,
+    data.creator_photo_3||null
   ];
-
-  partnerPaths = [
-    data.partner_photo || null,
-    data.partner_photo_2 || null,
-    data.partner_photo_3 || null
+  partnerPaths=[
+    data.partner_photo||null,
+    data.partner_photo_2||null,
+    data.partner_photo_3||null
   ];
-
-  creatorComplete = creatorPaths.every(Boolean);
-  partnerComplete = partnerPaths.every(Boolean);
-
+  creatorComplete=creatorPaths.every(Boolean);
+  partnerComplete=partnerPaths.every(Boolean);
   renderSlots();
   showFinalPhotos();
-
   if (partnerComplete) {
-    shotIndex = 3;
+    shotIndex=3;
     updateProgress();
-
-    startBtn.hidden = true;
-    captureBtn.hidden = true;
-    useBtn.hidden = true;
-    retakeBtn.hidden = true;
-
-    downloadBtn.hidden = true;
-
-    status.textContent =
-      "All six photos are saved. Customize your photo strip below! ♡";
-
+    startBtn.hidden=true;
+    captureBtn.hidden=true;
+    useBtn.hidden=true;
+    retakeBtn.hidden=true;
+    downloadBtn.hidden=true;
+    status.textContent="All six photos are saved. Customize your photo strip below! ♡";
     showCustomizer();
     stopPolling();
     return;
   }
-
-  shotIndex = partnerPaths.filter(Boolean).length;
+  shotIndex=partnerPaths.filter(Boolean).length;
   updateProgress();
-
   if (!creatorComplete) {
-    startBtn.hidden = false;
-    startBtn.disabled = true;
-
-    status.textContent =
-      "Waiting for the first person to finish their three photos…";
-
+    startBtn.hidden=false;
+    startBtn.disabled=true;
+    status.textContent="Waiting for the first person to finish their three photos…";
   } else {
-    startBtn.disabled = false;
-
-    if (!stream && !busy) {
-      status.textContent =
-        "Your person has finished their three photos. Open the camera to take yours!";
+    startBtn.disabled=false;
+    if (!stream&&!busy) {
+      status.textContent="Your person has finished their three photos. Open the camera to take yours!";
     }
   }
 }
 
-/* =====================================================
-   AUTOMATIC PARTNER REFRESH
-===================================================== */
-
+/* AUTOMATIC PARTNER REFRESH */
 function startPolling() {
   if (pollTimer) return;
-
-  pollTimer = setInterval(async () => {
+  pollTimer=setInterval(async()=>{
     if (busy) return;
-
-    try {
-      await refreshSession();
-    } catch(error) {
-      console.error("Session refresh error:",error);
-    }
+    try { await refreshSession(); }
+    catch(error) { console.error("Session refresh error:",error); }
   },2500);
 }
-
 function stopPolling() {
   if (pollTimer) {
     clearInterval(pollTimer);
-    pollTimer = null;
+    pollTimer=null;
   }
 }
 
 /* =====================================================
-   DOWNLOAD: TWO COLUMNS, THREE ROWS
-   1 | 4
-   2 | 5
-   3 | 6
+   CUSTOM PHOTO STRIP GENERATOR
 ===================================================== */
 
-const defaultStripSettings = {
-  background:"#c3b1e1", photoBorder:"#fffdfb", frameColor:"#493b35",
-  headlineColor:"#493b35", headline:"OnBooth ♡", photoRadius:20,
-  stripRadius:8, borderWidth:8, spacing:12, frameStyle:"film-negative", photoWidth:400, photoHeight:500
+const defaultStripSettings={
+  background:"#c3b1e1",gradientColor:"#f0cfd2",
+  photoBorder:"#fffdfb",headlineColor:"#493b35",
+  subtitleColor:"#8a7770",headline:"OnBooth ♡",
+  subtitle:"A little moment, kept forever",
+  backgroundType:"solid",borderStyle:"solid",
+  photoEffect:"none",brightness:100,
+  photoRadius:20,stripRadius:30,borderWidth:8,
+  spacing:12,photoWidth:400,photoHeight:500,
+  titleFont:"Georgia",subtitleFont:"Georgia",
+  titleStyle:"bold",subtitleStyle:"normal",
+  titleSize:28,subtitleSize:14,
+  titlePosition:"top",subtitlePosition:"bottom",
+  textAlign:"center"
 };
-
-let photoEffects = Array.from({length:6},()=>({filter:"none",intensity:100,brightness:100,contrast:100,saturation:100}));
-let textItems = [
-  {id:1,type:"Title",text:"OnBooth ♡",x:.5,y:.038,font:"Georgia",size:30,color:"#f4f0ed",align:"center",weight:"bold",spacing:1,shadow:"soft",background:"none"},
-  {id:2,type:"Body",text:"A little moment together",x:.5,y:.055,font:"Arial",size:17,color:"#e2dcda",align:"center",weight:"normal",spacing:0,shadow:"none",background:"none"},
-  {id:3,type:"Footer",text:"Made for two ♡",x:.5,y:.974,font:"Georgia",size:18,color:"#f4f0ed",align:"center",weight:"italic",spacing:1,shadow:"soft",background:"none"}
-];
-let selectedTextId = 1;
-let nextTextId = 4;
-let draggingTextId = null;
-let dragOffset = {x:0,y:0};
 
 function readStripSettings() {
   return {
-    photoWidth:Number($("photoWidth").value), photoHeight:Number($("photoHeight").value),
-    background:$("stripBg").value, photoBorder:$ ("photoBorder").value,
-    frameColor:$ ("frameColor").value, headlineColor:$ ("headlineColor").value,
-    headline:$ ("stripHeadline")?.value || "", photoRadius:Number($("photoRadius").value),
-    stripRadius:Number($("stripRadius").value), borderWidth:Number($("borderWidth").value),
-    spacing:Number($("photoSpacing").value), frameStyle:$("frameStyle").value
+    background:$("stripBg").value,
+    gradientColor:$("gradientColor").value,
+    photoBorder:$("photoBorder").value,
+    headlineColor:$("headlineColor").value,
+    subtitleColor:$("subtitleColor").value,
+    headline:$("stripHeadline").value,
+    subtitle:$("stripSubtitle").value,
+    backgroundType:$("backgroundType").value,
+    borderStyle:$("borderStyle").value,
+    photoEffect:$("photoEffect").value,
+    brightness:Number($("brightness").value),
+    photoRadius:Number($("photoRadius").value),
+    stripRadius:Number($("stripRadius").value),
+    borderWidth:Number($("borderWidth").value),
+    spacing:Number($("photoSpacing").value),
+    photoWidth:Number($("photoWidth").value),
+    photoHeight:Number($("photoHeight").value),
+    titleFont:$("titleFont").value,
+    subtitleFont:$("subtitleFont").value,
+    titleStyle:$("titleStyle").value,
+    subtitleStyle:$("subtitleStyle").value,
+    titleSize:Number($("titleSize").value),
+    subtitleSize:Number($("subtitleSize").value),
+    titlePosition:$("titlePosition").value,
+    subtitlePosition:$("subtitlePosition").value,
+    textAlign:$("textAlign").value
   };
 }
 
 function updateRangeLabels() {
-  const values={photoRadius:"px",stripRadius:"px",borderWidth:"px",photoSpacing:"px",photoWidth:"px",photoHeight:"px",effectIntensity:"%",photoBrightness:"%",photoContrast:"%",photoSaturation:"%",textSize:"px",textSpacing:"px"};
-  Object.entries(values).forEach(([id,suffix])=>{const el=$(id),out=$(id+"Value");if(el&&out)out.textContent=el.value+suffix;});
-}
-
-function drawRoundedRect(ctx,x,y,width,height,radius) {
-  const r=Math.max(0,Math.min(radius,width/2,height/2));
-  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+width,y,x+width,y+height,r);ctx.arcTo(x+width,y+height,x,y+height,r);ctx.arcTo(x,y+height,x,y,r);ctx.arcTo(x,y,x+width,y,r);ctx.closePath();
-}
-
-function cssFilter(effect) {
-  const intensity=effect.intensity/100;
-  const filters={
-    none:"",mono:`grayscale(${intensity})`,sepia:`sepia(${intensity})`,
-    warm:`sepia(${.38*intensity}) saturate(${100+35*intensity}%)`,
-    cool:`hue-rotate(${18*intensity}deg) saturate(${100+10*intensity}%)`,
-    fade:`contrast(${100-22*intensity}%) brightness(${100+9*intensity}%) saturate(${100-18*intensity}%)`,
-    dreamy:`brightness(${100+12*intensity}%) contrast(${100-15*intensity}%) saturate(${100+10*intensity}%) blur(${.35*intensity}px)`
+  const units={
+    photoRadius:"px",stripRadius:"px",borderWidth:"px",
+    photoSpacing:"px",photoWidth:"px",photoHeight:"px",
+    brightness:"%",titleSize:"px",subtitleSize:"px"
   };
-  return [filters[effect.filter]||"",`brightness(${effect.brightness}%)`,`contrast(${effect.contrast}%)`,`saturate(${effect.saturation}%)`].filter(Boolean).join(" ");
+  Object.entries(units).forEach(([id,unit])=>{
+    $(id+"Value").textContent=$(id).value+unit;
+  });
 }
 
-function drawFrameDesign(c,w,h,settings) {
+function drawRoundedRect(c,x,y,w,h,radius) {
+  const r=Math.max(0,Math.min(radius,w/2,h/2));
+  c.beginPath();
+  c.moveTo(x+r,y);
+  c.arcTo(x+w,y,x+w,y+h,r);
+  c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r);
+  c.arcTo(x,y,x+w,y,r);
+  c.closePath();
+}
+
+function drawBackground(c,w,h,s) {
+  if (s.backgroundType==="gradient") {
+    const gradient=c.createLinearGradient(0,0,w,h);
+    gradient.addColorStop(0,s.background);
+    gradient.addColorStop(1,s.gradientColor);
+    c.fillStyle=gradient;
+    c.fillRect(0,0,w,h);
+    return;
+  }
+  c.fillStyle=s.background;
+  c.fillRect(0,0,w,h);
   c.save();
-  if(settings.frameStyle==="film-negative") {
-    // Classic 35mm negative: dark rails, pale sprocket holes and tiny film markings.
-    const rail=46, holeW=18, holeH=11, step=58;
-    c.fillStyle="#171519";
-    c.fillRect(0,0,rail,h);c.fillRect(w-rail,0,rail,h);
-    c.fillStyle="#d9d9d5";
-    for(let y=18;y<h-10;y+=step) {
-      c.fillRect(12,y,holeW,holeH);
-      c.fillRect(w-rail+16,y,holeW,holeH);
+  if (s.backgroundType==="stripes") {
+    c.globalAlpha=.16;
+    c.fillStyle=s.gradientColor;
+    for (let x=-h;x<w;x+=35) {
+      c.save();
+      c.translate(x,0);
+      c.rotate(-Math.PI/4);
+      c.fillRect(0,0,12,h*2);
+      c.restore();
     }
-    c.fillStyle="#e6e3e2";
-    c.font="11px Arial";c.textAlign="center";c.textBaseline="middle";
-    c.save();c.translate(rail/2,h/2);c.rotate(-Math.PI/2);c.fillText("W:9999-1126  •  35mm",0,0);c.restore();
-    c.save();c.translate(w-rail/2,h/2);c.rotate(Math.PI/2);c.fillText("W:9999-1126  •  35mm",0,0);c.restore();
-    c.font="10px Arial";
-    for(let y=38,n=21;y<h-15;y+=step*3,n++) {
-      c.fillText(String(n),rail/2,y);
-      c.fillText(String(n),w-rail/2,y);
+  } else if (s.backgroundType==="dots") {
+    c.fillStyle=s.gradientColor;
+    c.globalAlpha=.35;
+    for (let x=15;x<w;x+=30) {
+      for (let y=15;y<h;y+=30) {
+        c.beginPath(); c.arc(x,y,3,0,Math.PI*2); c.fill();
+      }
     }
+  } else if (s.backgroundType==="grid") {
+    c.strokeStyle=s.gradientColor;
+    c.globalAlpha=.35;
+    c.lineWidth=1;
+    for (let x=0;x<w;x+=24) {
+      c.beginPath(); c.moveTo(x,0); c.lineTo(x,h); c.stroke();
+    }
+    for (let y=0;y<h;y+=24) {
+      c.beginPath(); c.moveTo(0,y); c.lineTo(w,y); c.stroke();
+    }
+  }
+  c.restore();
+}
+
+function drawCustomBorder(c,x,y,w,h,s) {
+  const b=s.borderWidth;
+  if (!b) return;
+  c.save();
+  c.strokeStyle=s.photoBorder;
+  c.lineWidth=b;
+  if (s.borderStyle==="dashed") c.setLineDash([12,7]);
+  else if (s.borderStyle==="dotted") {
+    c.setLineDash([2,6]); c.lineCap="round";
+  }
+  if (s.borderStyle==="double") {
+    c.lineWidth=Math.max(1,b/3);
+    c.strokeRect(x-b,y-b,w+b*2,h+b*2);
+    c.strokeRect(x-b/2,y-b/2,w+b,h+b);
   } else {
-    const inset=Math.max(5,settings.borderWidth/2+3);
-    c.strokeStyle=settings.frameColor;c.lineWidth=Math.max(1,settings.borderWidth||1);
-    if(settings.frameStyle==="dashed")c.setLineDash([18,10]);
-    if(settings.frameStyle==="dotted")c.setLineDash([2,10]);
-    if(settings.frameStyle==="double"){
-      c.lineWidth=Math.max(2,settings.borderWidth/3);drawRoundedRect(c,inset,inset,w-inset*2,h-inset*2,Math.max(0,settings.stripRadius-inset));c.stroke();
-      const inner=inset+settings.borderWidth+5;drawRoundedRect(c,inner,inner,w-inner*2,h-inner*2,Math.max(0,settings.stripRadius-inner));c.stroke();
-    } else if(settings.frameStyle==="film") {
-      c.setLineDash([]);c.lineWidth=Math.max(2,settings.borderWidth/2);drawRoundedRect(c,inset,inset,w-inset*2,h-inset*2,Math.max(0,settings.stripRadius-inset));c.stroke();
-      c.fillStyle=settings.frameColor;const hole=9,step=30;
-      for(let x=inset+16;x<w-inset-8;x+=step){c.fillRect(x,inset-2,hole,5);c.fillRect(x,h-inset-3,hole,5);}
-    } else if(settings.frameStyle!=="none") {drawRoundedRect(c,inset,inset,w-inset*2,h-inset*2,Math.max(0,settings.stripRadius-inset));c.stroke();}
+    drawRoundedRect(c,x-b,y-b,w+b*2,h+b*2,s.photoRadius+b);
+    c.stroke();
+  }
+  if (s.borderStyle==="decorative") {
+    c.setLineDash([]);
+    c.lineWidth=Math.max(1,b/3);
+    for (const [cx,cy] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]]) {
+      c.beginPath(); c.arc(cx,cy,Math.max(4,b),0,Math.PI*2); c.stroke();
+    }
   }
   c.restore();
 }
 
-function drawTextLayer(c,item,w,h,selected=false) {
-  const x=item.x*w,y=item.y*h;
-  c.save();c.textAlign=item.align;c.textBaseline="middle";c.fillStyle=item.color;
-  c.font=`${item.weight||"normal"} ${item.size}px "${item.font}"`;
-  if(item.shadow && item.shadow!=="none") {c.shadowColor=item.shadow==="strong"?"rgba(0,0,0,.55)":"rgba(0,0,0,.28)";c.shadowBlur=item.shadow==="strong"?7:3;c.shadowOffsetY=item.shadow==="strong"?3:1;}
-  const textLines=String(item.text||"").split("\n");
-  if(item.background && item.background!=="none") {
-    const maxLine=Math.max(0,...textLines.map(line=>c.measureText(line).width+Math.max(0,line.length-1)*(item.spacing||0)));
-    const boxW=Math.min(w*.9,maxLine+24),boxH=Math.max(item.size*1.55,textLines.length*item.size*1.25+14);
-    const left=x-(item.align==="center"?boxW/2:item.align==="right"?boxW:0);
-    c.shadowColor="transparent";c.shadowBlur=0;c.shadowOffsetY=0;c.fillStyle=item.background==="dark"?"rgba(20,18,20,.68)":"rgba(255,255,255,.78)";
-    drawRoundedRect(c,left,y-boxH/2,boxW,boxH,9);c.fill();c.fillStyle=item.color;
-    if(item.shadow && item.shadow!=="none"){c.shadowColor=item.shadow==="strong"?"rgba(0,0,0,.55)":"rgba(0,0,0,.28)";c.shadowBlur=item.shadow==="strong"?7:3;c.shadowOffsetY=item.shadow==="strong"?3:1;}
+function effectFilter(s) {
+  let filter=`brightness(${s.brightness}%)`;
+  if (s.photoEffect==="grayscale") filter+=" grayscale(100%)";
+  if (s.photoEffect==="vintage") filter+=" sepia(75%) contrast(90%)";
+  if (s.photoEffect==="warm") filter+=" sepia(30%) saturate(120%)";
+  if (s.photoEffect==="cool") filter+=" hue-rotate(15deg) saturate(90%)";
+  return filter;
+}
+
+/* NEW: SEPARATE TEXT POSITIONING */
+function getTextPositions(s,outerH,headerH,footerH) {
+  const titlePos=s.titlePosition;
+  const subtitlePos=s.subtitlePosition;
+
+  const lineGap=Math.max(s.titleSize,s.subtitleSize)+12;
+  const samePosition=titlePos===subtitlePos;
+
+  const anchors={
+    top:headerH/2,
+    middle:outerH/2,
+    bottom:outerH-footerH/2
+  };
+
+  let titleY=anchors[titlePos];
+  let subtitleY=anchors[subtitlePos];
+
+  /*
+    When both texts use the same placement,
+    automatically separate them into two lines.
+  */
+  if (samePosition) {
+    titleY-=lineGap/2;
+    subtitleY+=lineGap/2;
   }
-  const lines=textLines;
-  const lineHeight=item.size*1.22;
-  lines.forEach((line,i)=>{
-    if(item.spacing>0){let total=0;for(const ch of line)total+=c.measureText(ch).width+item.spacing;let start=x-(item.align==="center"?total/2:item.align==="right"?total:0);for(const ch of line){c.fillText(ch,start,y+(i-(lines.length-1)/2)*lineHeight);start+=c.measureText(ch).width+item.spacing;}}
-    else c.fillText(line,x,y+(i-(lines.length-1)/2)*lineHeight,w*.88);
-  });
-  if(selected){const metrics=c.measureText(lines[0]||" ");const boxW=Math.max(metrics.width+18,48),boxH=Math.max(item.size*1.6,32);let left=x-(item.align==="center"?boxW/2:item.align==="right"?boxW:0);c.strokeStyle="#ffffff";c.lineWidth=3;c.setLineDash([7,5]);c.strokeRect(left,y-boxH/2,boxW,boxH);c.strokeStyle="#8c6373";c.lineWidth=1;c.strokeRect(left,y-boxH/2,boxW,boxH);}
+
+  return {titleY,subtitleY};
+}
+
+function drawCustomText(c,text,x,y,maxWidth,s) {
+  if (!text.trim()) return;
+
+  c.save();
+  c.textAlign=s.textAlign;
+  c.textBaseline="middle";
+  c.fillText(text,x,y,maxWidth);
   c.restore();
 }
 
-function drawPhotoStrip(targetCanvas,settings,showSelection=false) {
-  if(customizerImages.length!==6)return;
-  const w=settings.photoWidth||400,h=settings.photoHeight||500,gap=settings.spacing,border=settings.borderWidth;
-  const negative=settings.frameStyle==="film-negative",rail=negative?46:0,pad=Math.max(25,border+14),titleH=116,footerH=66;
-  const outerW=w*2+gap+pad*2+border*2+rail*2,outerH=h*3+gap*2+pad*2+titleH+footerH+border*2;
-  targetCanvas.width=outerW;targetCanvas.height=outerH;
-  const c=targetCanvas.getContext("2d");c.clearRect(0,0,outerW,outerH);
-  c.save();drawRoundedRect(c,0,0,outerW,outerH,negative?0:settings.stripRadius);c.clip();c.fillStyle=negative?"#171519":settings.background;c.fillRect(0,0,outerW,outerH);
-  const ordered=[customizerImages[0],customizerImages[3],customizerImages[1],customizerImages[4],customizerImages[2],customizerImages[5]];
+function drawPhotoStrip(target,s) {
+  if (customizerImages.length!==6) return;
+
+  const w=s.photoWidth,h=s.photoHeight,gap=s.spacing,b=s.borderWidth;
+  const pad=Math.max(24,b+14);
+  const headerH=Math.max(100,s.titleSize+s.subtitleSize+40);
+  const footerH=Math.max(80,s.titleSize+s.subtitleSize+30);
+  const outerW=w*2+gap+pad*2+b*2;
+  const outerH=h*3+gap*2+pad*2+headerH+footerH+b*2;
+
+  target.width=outerW;
+  target.height=outerH;
+
+  const c=target.getContext("2d");
+  c.clearRect(0,0,outerW,outerH);
+
+  c.save();
+  drawRoundedRect(c,0,0,outerW,outerH,s.stripRadius);
+  c.clip();
+  drawBackground(c,outerW,outerH,s);
+
+  const textX=s.textAlign==="left"?pad:
+    s.textAlign==="right"?outerW-pad:outerW/2;
+
+  const maxTextWidth=outerW-pad*2;
+
+  /* Calculate separate title and subtitle coordinates */
+  const positions=getTextPositions(s,outerH,headerH,footerH);
+
+  /* TITLE */
+  c.fillStyle=s.headlineColor;
+  c.font=`${s.titleStyle} ${s.titleSize}px "${s.titleFont}"`;
+  drawCustomText(
+    c,s.headline,textX,positions.titleY,maxTextWidth,s
+  );
+
+  /* SUBTITLE */
+  c.fillStyle=s.subtitleColor;
+  c.font=`${s.subtitleStyle} ${s.subtitleSize}px "${s.subtitleFont}"`;
+  drawCustomText(
+    c,s.subtitle,textX,positions.subtitleY,maxTextWidth,s
+  );
+
+  /* PHOTO ORDER: 1 4 / 2 5 / 3 6 */
+  const ordered=[
+    customizerImages[0],customizerImages[3],
+    customizerImages[1],customizerImages[4],
+    customizerImages[2],customizerImages[5]
+  ];
+
   ordered.forEach((img,index)=>{
-    const col=index%2,row=Math.floor(index/2),x=rail+pad+border+col*(w+gap),y=titleH+pad+border+row*(h+gap);
-    if(border>0){c.fillStyle=settings.photoBorder;drawRoundedRect(c,x-border,y-border,w+border*2,h+border*2,settings.photoRadius+border);c.fill();}
-    c.save();drawRoundedRect(c,x,y,w,h,settings.photoRadius);c.clip();
-    const effect=photoEffects[index]||photoEffects[0];c.filter=cssFilter(effect);c.drawImage(img,x,y,w,h);c.filter="none";c.restore();
-  });
-  c.restore();drawFrameDesign(c,outerW,outerH,settings);
-  textItems.forEach(item=>drawTextLayer(c,item,outerW,outerH,showSelection&&item.id===selectedTextId));
-}
+    const col=index%2,row=Math.floor(index/2);
+    const x=pad+b+col*(w+gap);
+    const y=headerH+pad+b+row*(h+gap);
 
-function updateTextSelect() {
-  const select=$("textSelect");if(!select)return;
-  select.innerHTML="";
-  textItems.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.type+" · "+(item.text||"Untitled").slice(0,22);select.appendChild(option);});
-  if(!textItems.some(item=>item.id===selectedTextId))selectedTextId=textItems[0]?.id;
-  select.value=String(selectedTextId);
-  syncTextControls();
-}
-function selectedText(){return textItems.find(item=>item.id===selectedTextId);}
-function syncTextControls(){
-  const item=selectedText();if(!item)return;
-  $("textContent").value=item.text;$("textFont").value=item.font;$("textAlign").value=item.align;$("textSize").value=item.size;$("textColor").value=item.color;$("textWeight").value=item.weight;$("textSpacing").value=item.spacing;$("textShadow").value=item.shadow||"none";$("textBackground").value=item.background||"none";updateRangeLabels();
-}
-function updateSelectedText(){
-  const item=selectedText();if(!item)return;
-  item.text=$("textContent").value;item.font=$("textFont").value;item.align=$("textAlign").value;item.size=Number($("textSize").value);item.color=$("textColor").value;item.weight=$("textWeight").value;item.spacing=Number($("textSpacing").value);item.shadow=$("textShadow").value;item.background=$("textBackground").value;
-  const option=$("textSelect").selectedOptions[0];if(option)option.textContent=item.type+" · "+(item.text||"Untitled").slice(0,22);
-  refreshStripPreview();
-}
-function addTextLayer(type){
-  const presets={Title:{text:"Your title",size:30,y:.018,weight:"bold"},Body:{text:"Add a little message",size:18,y:.04,weight:"normal"},Footer:{text:"Your footer",size:18,y:.975,weight:"italic"},Text:{text:"New text",size:24,y:.5,weight:"normal"}};
-  const preset=presets[type],item={id:nextTextId++,type,...preset,x:.5,font:type==="Title"||type==="Footer"?"Georgia":"Arial",color:$("headlineColor").value,align:"center",spacing:0,shadow:"none",background:"none"};
-  textItems.push(item);selectedTextId=item.id;updateTextSelect();refreshStripPreview();
+    drawCustomBorder(c,x,y,w,h,s);
+
+    c.save();
+    drawRoundedRect(c,x,y,w,h,s.photoRadius);
+    c.clip();
+    c.filter=effectFilter(s);
+    c.drawImage(img,x,y,w,h);
+    c.filter="none";
+    c.restore();
+  });
+
+  c.restore();
 }
 
 async function loadStripImages() {
-  const paths = [...creatorPaths,...partnerPaths];
-  if (paths.some(path => !path)) {
+  const paths=[...creatorPaths,...partnerPaths];
+  if (paths.some(path=>!path)) {
     throw new Error("The strip is not complete yet. Wait until all six photos are saved.");
   }
-
-  const loaded = await Promise.all(paths.map(path => new Promise((resolve,reject) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(
-      "Could not load a photo. Check that your storage bucket is public."
-    ));
-    img.src = publicPhotoUrl(path);
+  const loaded=await Promise.all(paths.map(path=>new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.crossOrigin="anonymous";
+    img.onload=()=>resolve(img);
+    img.onerror=()=>reject(new Error("Could not load a photo. Check that your storage bucket is public."));
+    img.src=publicPhotoUrl(path);
   })));
-
   customizerImages.splice(0,customizerImages.length,...loaded);
 }
 
-function refreshStripPreview(){
+function refreshStripPreview() {
   updateRangeLabels();
-  if(customizerImages.length===6)drawPhotoStrip(stripPreview,readStripSettings(),true);
+  if (customizerImages.length===6) {
+    drawPhotoStrip(stripPreview,readStripSettings());
+  }
 }
-function showCustomizer(){
+
+function showCustomizer() {
   customizer.style.display="block";
-  loadStripImages().then(()=>{updateTextSelect();refreshStripPreview();}).catch(error=>{console.error("Customizer preview error:",error);status.textContent="Preview unavailable: "+error.message;});
+  loadStripImages().then(refreshStripPreview).catch(error=>{
+    console.error("Customizer preview error:",error);
+    status.textContent="Preview unavailable: "+error.message;
+  });
 }
-function applyStripTheme(theme){
-  const themes={blush:{background:"#f0cfd2",photoBorder:"#fffaf8",frameColor:"#704c55",headlineColor:"#704c55"},lavender:{background:"#c3b1e1",photoBorder:"#fffdfb",frameColor:"#493b6a",headlineColor:"#493b6a"},classic:{background:"#fff8f0",photoBorder:"#ffffff",frameColor:"#493b35",headlineColor:"#493b35"}};
-  const selected=themes[theme];if(!selected)return;
-  Object.entries(selected).forEach(([key,value])=>{const id={background:"stripBg",photoBorder:"photoBorder",frameColor:"frameColor",headlineColor:"headlineColor"}[key];$(id).value=value;});
-  textItems.forEach(item=>{if(item.color==="#493b35"||item.color==="#493b6a"||item.color==="#704c55")item.color=selected.headlineColor;});
+
+function applyStripTheme(theme) {
+  const themes={
+    blush:{
+      background:"#f0cfd2",gradientColor:"#fff0e9",
+      photoBorder:"#fffaf8",headlineColor:"#704c55",
+      subtitleColor:"#8b6670"
+    },
+    lavender:{
+      background:"#c3b1e1",gradientColor:"#eadcf5",
+      photoBorder:"#fffdfb",headlineColor:"#493b6a",
+      subtitleColor:"#786a8b"
+    },
+    classic:{
+      background:"#fff8f0",gradientColor:"#e9d9ca",
+      photoBorder:"#ffffff",headlineColor:"#493b35",
+      subtitleColor:"#8a7770"
+    }
+  };
+
+  const selected=themes[theme];
+  if (!selected) return;
+
+  $("stripBg").value=selected.background;
+  $("gradientColor").value=selected.gradientColor;
+  $("photoBorder").value=selected.photoBorder;
+  $("headlineColor").value=selected.headlineColor;
+  $("subtitleColor").value=selected.subtitleColor;
+
   refreshStripPreview();
 }
-function resetPhotoEffects(){photoEffects=Array.from({length:6},()=>({filter:"none",intensity:100,brightness:100,contrast:100,saturation:100}));$("effectTarget").value="all";loadEffectControls();refreshStripPreview();}
-function loadEffectControls(){
-  const index=$("effectTarget").value==="all"?0:Number($("effectTarget").value),effect=photoEffects[index];
-  $("photoEffect").value=effect.filter;$("effectIntensity").value=effect.intensity;$("photoBrightness").value=effect.brightness;$("photoContrast").value=effect.contrast;$("photoSaturation").value=effect.saturation;updateRangeLabels();
-}
-function updatePhotoEffect(){
-  const target=$("effectTarget").value,indices=target==="all"?[0,1,2,3,4,5]:[Number(target)];
-  const values={filter:$("photoEffect").value,intensity:Number($("effectIntensity").value),brightness:Number($("photoBrightness").value),contrast:Number($("photoContrast").value),saturation:Number($("photoSaturation").value)};
-  indices.forEach(i=>photoEffects[i]={...values});updateRangeLabels();refreshStripPreview();
-}
-function resetStripCustomizer(){
-  $("stripBg").value=defaultStripSettings.background;$("photoBorder").value=defaultStripSettings.photoBorder;$("frameColor").value=defaultStripSettings.frameColor;$("headlineColor").value=defaultStripSettings.headlineColor;$("frameStyle").value=defaultStripSettings.frameStyle;
-  $("photoRadius").value=defaultStripSettings.photoRadius;$("stripRadius").value=defaultStripSettings.stripRadius;$("borderWidth").value=defaultStripSettings.borderWidth;$("photoSpacing").value=defaultStripSettings.spacing;$("photoWidth").value=defaultStripSettings.photoWidth;$("photoHeight").value=defaultStripSettings.photoHeight;
-  textItems=[{id:1,type:"Title",text:"OnBooth ♡",x:.5,y:.038,font:"Georgia",size:30,color:"#f4f0ed",align:"center",weight:"bold",spacing:1,shadow:"soft",background:"none"},{id:2,type:"Body",text:"A little moment together",x:.5,y:.055,font:"Arial",size:17,color:"#e2dcda",align:"center",weight:"normal",spacing:0,shadow:"none",background:"none"},{id:3,type:"Footer",text:"Made for two ♡",x:.5,y:.974,font:"Georgia",size:18,color:"#f4f0ed",align:"center",weight:"italic",spacing:1,shadow:"soft",background:"none"}];selectedTextId=1;nextTextId=4;resetPhotoEffects();updateTextSelect();refreshStripPreview();
+
+function resetStripCustomizer() {
+  const ids={
+    background:"stripBg",
+    gradientColor:"gradientColor",
+    photoBorder:"photoBorder",
+    headlineColor:"headlineColor",
+    subtitleColor:"subtitleColor",
+    headline:"stripHeadline",
+    subtitle:"stripSubtitle",
+    backgroundType:"backgroundType",
+    borderStyle:"borderStyle",
+    photoEffect:"photoEffect",
+    brightness:"brightness",
+    photoRadius:"photoRadius",
+    stripRadius:"stripRadius",
+    borderWidth:"borderWidth",
+    spacing:"photoSpacing",
+    photoWidth:"photoWidth",
+    photoHeight:"photoHeight",
+    titleFont:"titleFont",
+    subtitleFont:"subtitleFont",
+    titleStyle:"titleStyle",
+    subtitleStyle:"subtitleStyle",
+    titleSize:"titleSize",
+    subtitleSize:"subtitleSize",
+    titlePosition:"titlePosition",
+    subtitlePosition:"subtitlePosition",
+    textAlign:"textAlign"
+  };
+
+  Object.entries(defaultStripSettings).forEach(([key,value])=>{
+    $(ids[key]).value=value;
+  });
+
+  refreshStripPreview();
 }
 
 async function downloadPhotos() {
   try {
-    status.textContent = "Preparing your photo strip…";
-
-    if (role === "partner") {
-      await refreshSession();
-    }
-
+    status.textContent="Preparing your photo strip…";
+    if (role==="partner") await refreshSession();
     await loadStripImages();
 
-    const output = document.createElement("canvas");
+    const output=document.createElement("canvas");
     drawPhotoStrip(output,readStripSettings());
 
-    output.toBlob(blob => {
+    output.toBlob(blob=>{
       if (!blob) {
-        status.textContent = "Could not create the download.";
+        status.textContent="Could not create the download.";
         return;
       }
 
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "onbooth-photo-strip.png";
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;
+      a.download="onbooth-photo-strip.png";
       a.click();
 
-      setTimeout(() => URL.revokeObjectURL(url),1500);
-      status.textContent = "Your customized photo strip is downloaded! ♡";
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      status.textContent="Your customized photo strip is downloaded! ♡";
     },"image/png");
 
   } catch(error) {
     console.error("Download error:",error);
-    status.textContent = "Download failed: " + error.message;
+    status.textContent="Download failed: "+error.message;
   }
 }
 
-/* =====================================================
-   BUTTON EVENTS
-===================================================== */
-
-startBtn.onclick = async () => {
+/* BUTTON EVENTS */
+startBtn.onclick=async()=>{
   try {
-    startBtn.disabled = true;
-    status.textContent = "Opening camera…";
-
+    startBtn.disabled=true;
+    status.textContent="Opening camera…";
     await openCamera();
-
-    startBtn.hidden = true;
-    status.textContent = "Ready? Take your first photo!";
-
+    startBtn.hidden=true;
+    status.textContent="Ready? Take your first photo!";
   } catch(error) {
     console.error(error);
-
-    startBtn.disabled = false;
-    status.textContent = error.message;
+    startBtn.disabled=false;
+    status.textContent=error.message;
   }
 };
 
-captureBtn.onclick = capturePhoto;
-useBtn.onclick = usePhoto;
-retakeBtn.onclick = retakePhoto;
-createBtn.onclick = createShareLink;
+captureBtn.onclick=capturePhoto;
+useBtn.onclick=usePhoto;
+retakeBtn.onclick=retakePhoto;
+createBtn.onclick=createShareLink;
+downloadBtn.onclick=downloadPhotos;
 
-downloadBtn.onclick = downloadPhotos;
-
-["stripBg","photoBorder","frameColor","headlineColor","frameStyle","photoRadius","stripRadius","borderWidth","photoSpacing","photoWidth","photoHeight"].forEach(id=>$(id).addEventListener("input",refreshStripPreview));
-document.querySelectorAll("[data-theme]").forEach(button=>button.addEventListener("click",()=>applyStripTheme(button.dataset.theme)));
-document.querySelectorAll("[data-panel]").forEach(button=>button.addEventListener("click",()=>{
-  document.querySelectorAll("[data-panel]").forEach(tab=>tab.classList.toggle("active",tab===button));
-  document.querySelectorAll(".editor-panel").forEach(panel=>panel.classList.toggle("active",panel.id===button.dataset.panel));
-}));
-["effectTarget"].forEach(id=>$(id).addEventListener("change",loadEffectControls));
-["photoEffect","effectIntensity","photoBrightness","photoContrast","photoSaturation"].forEach(id=>$(id).addEventListener("input",updatePhotoEffect));
-$("resetPhotoEffects").onclick=resetPhotoEffects;
-$("addTitle").onclick=()=>addTextLayer("Title");$("addBody").onclick=()=>addTextLayer("Body");$("addFooter").onclick=()=>addTextLayer("Footer");$("addCustomText").onclick=()=>addTextLayer("Text");
-$("textSelect").addEventListener("change",()=>{selectedTextId=Number($("textSelect").value);syncTextControls();refreshStripPreview();});
-["textContent","textFont","textAlign","textSize","textColor","textWeight","textSpacing","textShadow","textBackground"].forEach(id=>$(id).addEventListener("input",updateSelectedText));
-$("deleteText").onclick=()=>{if(textItems.length<=1){status.textContent="Keep at least one text layer on your design.";return;}textItems=textItems.filter(item=>item.id!==selectedTextId);selectedTextId=textItems[0].id;updateTextSelect();refreshStripPreview();};
-
-function pointerToCanvas(event){const rect=stripPreview.getBoundingClientRect();return{x:(event.clientX-rect.left)*stripPreview.width/rect.width,y:(event.clientY-rect.top)*stripPreview.height/rect.height};}
-function hitText(point){return [...textItems].reverse().find(item=>{const x=item.x*stripPreview.width,y=item.y*stripPreview.height;const width=Math.max(90,item.size*String(item.text).length*.55),height=item.size*1.8;return point.x>=x-width/2-12&&point.x<=x+width/2+12&&point.y>=y-height/2-12&&point.y<=y+height/2+12;});}
-stripPreview.addEventListener("pointerdown",event=>{
-  const point=pointerToCanvas(event),hit=hitText(point);if(!hit)return;
-  selectedTextId=hit.id;draggingTextId=hit.id;dragOffset={x:point.x-hit.x*stripPreview.width,y:point.y-hit.y*stripPreview.height};
-  stripPreview.setPointerCapture(event.pointerId);stripPreview.classList.add("dragging");updateTextSelect();refreshStripPreview();event.preventDefault();
+/* CUSTOMIZER INPUT EVENTS */
+[
+  "stripBg","gradientColor","photoBorder","headlineColor","subtitleColor",
+  "stripHeadline","stripSubtitle","backgroundType","borderStyle",
+  "photoEffect","brightness","photoRadius","stripRadius","borderWidth",
+  "photoSpacing","photoWidth","photoHeight",
+  "titleFont","subtitleFont","titleStyle","subtitleStyle",
+  "titleSize","subtitleSize","titlePosition","subtitlePosition","textAlign"
+].forEach(id=>{
+  $(id).addEventListener("input",refreshStripPreview);
+  $(id).addEventListener("change",refreshStripPreview);
 });
-stripPreview.addEventListener("pointermove",event=>{
-  if(draggingTextId===null)return;const item=selectedText();if(!item)return;
-  const point=pointerToCanvas(event);item.x=Math.max(.04,Math.min(.96,(point.x-dragOffset.x)/stripPreview.width));item.y=Math.max(.015,Math.min(.99,(point.y-dragOffset.y)/stripPreview.height));refreshStripPreview();
+
+document.querySelectorAll("[data-theme]").forEach(button=>{
+  button.addEventListener("click",()=>applyStripTheme(button.dataset.theme));
 });
-function stopTextDrag(){draggingTextId=null;stripPreview.classList.remove("dragging");}
-stripPreview.addEventListener("pointerup",stopTextDrag);stripPreview.addEventListener("pointercancel",stopTextDrag);
+
 $("resetCustom").onclick=resetStripCustomizer;
 downloadCustomBtn.onclick=downloadPhotos;
 
-
-$("copy").onclick = async () => {
+$("copy").onclick=async()=>{
   try {
     await navigator.clipboard.writeText(shareLink.textContent);
-    status.textContent = "Link copied!";
+    status.textContent="Link copied!";
   } catch {
-    status.textContent =
-      "Copy failed. Select and copy the link above.";
+    status.textContent="Copy failed. Select and copy the link above.";
   }
 };
 
-/* =====================================================
-   INITIALIZE
-===================================================== */
-
+/* INITIALIZE */
 async function initialize() {
   updateProgress();
 
-  if (role === "partner") {
-    startBtn.disabled = true;
-    status.textContent = "Loading your photobooth…";
+  if (role==="partner") {
+    startBtn.disabled=true;
+    status.textContent="Loading your photobooth…";
 
     try {
       await refreshSession();
       startPolling();
-
     } catch(error) {
       console.error(error);
-      status.textContent = error.message;
-      startBtn.disabled = true;
+      status.textContent=error.message;
+      startBtn.disabled=true;
     }
-
   } else {
-    currentSessionId = null;
-    status.textContent =
-      "Ready to make a memory? Open the camera to begin.";
+    currentSessionId=null;
+    status.textContent="Ready to make a memory? Open the camera to begin.";
   }
 }
 
