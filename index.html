@@ -251,16 +251,53 @@ async function openCamera() {
 }
 
 function capturePhoto() {
-  canvas.width = camera.videoWidth;
-  canvas.height = camera.videoHeight;
+  const width = camera.videoWidth;
+  const height = camera.videoHeight;
 
+  // Crop the camera image to a 4:5 portrait ratio.
+  const targetRatio = 4 / 5;
+  const sourceRatio = width / height;
+
+  let cropWidth = width;
+  let cropHeight = height;
+  let cropX = 0;
+  let cropY = 0;
+
+  if (sourceRatio > targetRatio) {
+    // Image is too wide: crop the sides.
+    cropWidth = height * targetRatio;
+    cropX = (width - cropWidth) / 2;
+  } else {
+    // Image is too tall: crop the top and bottom.
+    cropHeight = width / targetRatio;
+    cropY = (height - cropHeight) / 2;
+  }
+
+  // Create the cropped photo.
+  canvas.width = 600;
+  canvas.height = 750;
+
+  ctx.save();
   ctx.translate(canvas.width, 0);
   ctx.scale(-1, 1);
-  ctx.drawImage(camera, 0, 0);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+  ctx.drawImage(
+    camera,
+    cropX,
+    cropY,
+    cropWidth,
+    cropHeight,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  ctx.restore();
 
   canvas.toBlob(blob => {
     photoBlob = blob;
+
     camera.style.display = "none";
     canvas.style.display = "block";
 
@@ -273,7 +310,7 @@ function capturePhoto() {
       createBtn.hidden = false;
     }
 
-    status.textContent = "Your photo is ready!";
+    status.textContent = "Your cropped photo is ready!";
   }, "image/jpeg", 0.9);
 }
 
