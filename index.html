@@ -15,449 +15,171 @@
   --pink:#e9c9c7;
   --line:#eadfd7;
 }
-
 * { box-sizing:border-box; }
-
 body {
-  margin:0;
-  min-height:100vh;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Arial,sans-serif;
+  margin:0; min-height:100vh; background:var(--cream);
+  color:var(--ink); font-family:Arial,sans-serif;
   padding:24px 16px 32px;
 }
-
 main { max-width:1000px; margin:auto; }
-
-header {
-  text-align:center;
-  margin:0 auto 22px;
-}
-
-h1 {
-  font:clamp(32px,5vw,48px) Georgia,serif;
-  margin:4px 0 8px;
-}
-
-header p {
-  color:var(--muted);
-  line-height:1.5;
-  margin:0;
-}
-
+header { text-align:center; margin:0 auto 22px; }
+h1 { font:clamp(32px,5vw,48px) Georgia,serif; margin:4px 0 8px; }
+header p { color:var(--muted); line-height:1.5; margin:0; }
 .booth {
-  display:grid;
-  grid-template-columns:minmax(150px,220px) minmax(0,1fr);
-  gap:18px;
-  align-items:start;
-  background:var(--paper);
-  padding:18px;
-  border:1px solid #c68f8c;
-  border-radius:24px;
+  display:grid; grid-template-columns:minmax(150px,220px) minmax(0,1fr);
+  gap:18px; align-items:start; background:var(--paper);
+  padding:18px; border:1px solid #c68f8c; border-radius:24px;
   box-shadow:0 12px 36px #493b3512;
 }
-
-.strip-panel { min-width:0; }
-
-.strip-title {
-  font:20px Georgia,serif;
-  margin:4px 0 6px;
-}
-
-.strip-help {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.4;
-  margin:0 0 12px;
-}
-
-.strip {
-  display:grid;
-  grid-template-columns:1fr;
-  gap:9px;
-}
-
+.strip-panel,.work-area { min-width:0; }
+.strip-title { font:20px Georgia,serif; margin:4px 0 6px; }
+.strip-help { font-size:12px; color:var(--muted); line-height:1.4; margin:0 0 12px; }
+.strip { display:grid; grid-template-columns:1fr; gap:9px; }
 .slot {
-  position:relative;
-  aspect-ratio:4/5;
-  background:#f2e8e2;
-  border:2px dashed #d9c8be;
-  border-radius:9px;
-  overflow:hidden;
-  display:grid;
-  place-items:center;
-  color:#a28f84;
-  font-size:12px;
-  text-align:center;
+  position:relative; aspect-ratio:4/5; background:#f2e8e2;
+  border:2px dashed #d9c8be; border-radius:9px; overflow:hidden;
+  display:grid; place-items:center; color:#a28f84;
+  font-size:12px; text-align:center;
 }
-
-.slot img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
+.slot img { width:100%; height:100%; object-fit:cover; display:block; }
 .slot .slot-label {
-  position:absolute;
-  left:5px;
-  bottom:5px;
-  background:#fffdf0df;
-  border-radius:5px;
-  padding:3px 5px;
-  font-size:10px;
-  color:var(--ink);
+  position:absolute; left:5px; bottom:5px; background:#fffdf0df;
+  border-radius:5px; padding:3px 5px; font-size:10px; color:var(--ink);
 }
-
-.slot.filled {
-  border-style:solid;
-  border-color:var(--pink);
-}
-
-.work-area { min-width:0; }
-
-.camera-frame {
-  background:#f7eae6;
-  padding:12px;
-  border:1px solid #e6cfca;
-  border-radius:18px;
-}
-
+.slot.filled { border-style:solid; border-color:var(--pink); }
+.camera-frame { background:#f7eae6; padding:12px; border:1px solid #e6cfca; border-radius:18px; }
 .camera-window {
-  position:relative;
-  aspect-ratio:4/5;
-  max-height:68vh;
-  margin:auto;
-  overflow:hidden;
-  background:#e8ddd6;
-  border:8px solid #fffdfb;
-  border-radius:12px;
-  box-shadow:0 2px 8px #493b3515;
+  position:relative; aspect-ratio:4/5; max-height:68vh; margin:auto;
+  overflow:hidden; background:#e8ddd6; border:8px solid #fffdfb;
+  border-radius:12px; box-shadow:0 2px 8px #493b3515;
 }
-
-video,canvas {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
+video,canvas { width:100%; height:100%; object-fit:cover; display:block; }
 video { transform:scaleX(-1); }
-canvas { display:none; }
-
+#canvas { display:none; }
 #placeholder {
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:24px;
-  color:var(--muted);
-  line-height:1.5;
+  position:absolute; inset:0; display:grid; place-items:center;
+  text-align:center; padding:24px; color:var(--muted); line-height:1.5;
 }
-
-.frame-caption {
-  text-align:center;
-  font:italic 14px Georgia,serif;
-  color:#9b7e77;
-  margin:10px 0 0;
-}
-
-.progress {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  align-items:center;
-  margin:14px 2px 8px;
-  font-size:13px;
-  color:var(--muted);
-}
-
+.frame-caption { text-align:center; font:italic 14px Georgia,serif; color:#9b7e77; margin:10px 0 0; }
+.progress { display:flex; justify-content:space-between; gap:8px; align-items:center; margin:14px 2px 8px; font-size:13px; color:var(--muted); }
 .progress strong { color:var(--ink); }
-
-.progress-track {
-  height:5px;
-  background:#f0e5df;
-  border-radius:20px;
-  overflow:hidden;
-  margin:0 2px 12px;
-}
-
-.progress-fill {
-  height:100%;
-  width:0;
-  background:#c68f8c;
-  transition:width .2s;
-}
-
-#status {
-  font-size:13px;
-  line-height:1.45;
-  min-height:20px;
-  color:var(--muted);
-  margin:10px 2px;
-  text-align:center;
-}
-
-.controls {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:7px;
-}
-
+.progress-track { height:5px; background:#f0e5df; border-radius:20px; overflow:hidden; margin:0 2px 12px; }
+.progress-fill { height:100%; width:0; background:#c68f8c; transition:width .2s; }
+#status { font-size:13px; line-height:1.45; min-height:20px; color:var(--muted); margin:10px 2px; text-align:center; }
+.controls { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
 button {
-  border:0;
-  border-radius:30px;
-  padding:12px 17px;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-  min-height:42px;
+  border:0; border-radius:30px; padding:12px 17px;
+  font-size:14px; font-weight:700; cursor:pointer; min-height:42px;
   transition:transform .12s,opacity .12s;
 }
-
 button:active { transform:scale(.98); }
 button:disabled { opacity:.42; cursor:not-allowed; }
-
 .primary { background:var(--ink); color:white; }
 .secondary { background:#f1e8e1; color:var(--ink); }
-
 [hidden] { display:none!important; }
-
 #shareBox {
-  display:none;
-  margin-top:16px;
-  padding:14px;
-  background:var(--cream);
-  border-radius:12px;
-  overflow-wrap:anywhere;
-  text-align:center;
+  display:none; margin-top:16px; padding:14px;
+  background:var(--cream); border-radius:12px;
+  overflow-wrap:anywhere; text-align:center;
 }
-
 #shareLink { font-size:12px; }
-
-/* FINAL PREVIEW: TWO COLUMNS, THREE ROWS */
 #finalPhotos {
-  display:none;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-  margin-top:16px;
+  display:none; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px; margin-top:16px;
 }
-
-#finalPhotos img,
+#finalPhotos img,#finalPhotos .empty-photo {
+  width:100%; aspect-ratio:4/5; object-fit:cover;
+  border:5px solid white; border-radius:8px;
+}
 #finalPhotos .empty-photo {
-  width:100%;
-  aspect-ratio:4/5;
-  object-fit:cover;
-  border:5px solid white;
-  border-radius:8px;
+  background:#f2e8e2; display:grid; place-items:center;
+  color:#a28f84; font-size:13px;
 }
+footer { text-align:center; margin:20px 0 0; font-size:12px; color:#a08f85; }
 
-#finalPhotos .empty-photo {
-  background:#f2e8e2;
-  display:grid;
-  place-items:center;
-  color:#a28f84;
-  font-size:13px;
-}
-
-footer {
-  text-align:center;
-  margin:20px 0 0;
-  font-size:12px;
-  color:#a08f85;
-}
-
-@media(max-width:700px) {
-  body { padding:16px 10px 24px; }
-
-  .booth {
-    grid-template-columns:1fr;
-    gap:16px;
-    padding:12px;
-    border-radius:18px;
-  }
-
-  .work-area { grid-row:1; }
-  .strip-panel { grid-row:2; }
-
-  .strip {
-    grid-template-columns:repeat(6,minmax(0,1fr));
-    gap:6px;
-  }
-
-  .slot { font-size:10px; border-radius:6px; }
-
-  .slot .slot-label {
-    font-size:8px;
-    left:2px;
-    bottom:2px;
-    padding:2px 3px;
-  }
-
-  .strip-title,.strip-help { text-align:center; }
-  .strip-help { margin-bottom:8px; }
-  .camera-window { max-height:none; }
-}
-
-@media(min-width:701px) and (max-width:900px) {
-  .booth {
-    grid-template-columns:minmax(145px,190px) minmax(0,1fr);
-    gap:14px;
-    padding:14px;
-  }
-
-  .strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-
-/* PHOTO STRIP CUSTOMIZER */
+/* CUSTOMIZER */
 .customizer {
-  display:none;
-  margin-top:18px;
-  padding:18px;
-  background:#fffaf7;
-  border:1px solid #eadfd7;
-  border-radius:20px;
-  box-shadow:0 8px 24px #493b350d;
+  display:none; margin-top:18px; padding:18px;
+  background:#fffaf7; border:1px solid #eadfd7;
+  border-radius:20px; box-shadow:0 8px 24px #493b350d;
 }
 .customizer-heading { margin-bottom:14px; }
-.customizer-heading h3 {
-  margin:0 0 5px;
-  font:22px Georgia,serif;
-  color:var(--ink);
-}
-.customizer-heading p {
-  margin:0;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-}
+.customizer-heading h3 { margin:0 0 5px; font:22px Georgia,serif; color:var(--ink); }
+.customizer-heading p { margin:0; color:var(--muted); font-size:12px; line-height:1.5; }
 .customizer-layout {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);
-  gap:18px;
-  align-items:start;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);
+  gap:18px; align-items:start;
 }
-.customizer-controls {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
+.customizer-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .custom-control {
-  min-width:0;
-  padding:11px;
-  background:#fff;
-  border:1px solid #eee3dc;
-  border-radius:13px;
+  min-width:0; padding:11px; background:#fff;
+  border:1px solid #eee3dc; border-radius:13px;
 }
 .custom-control.full { grid-column:1/-1; }
 .custom-control label {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  margin-bottom:8px;
-  color:#65534b;
-  font-size:12px;
-  font-weight:700;
+  display:flex; justify-content:space-between; gap:8px;
+  margin-bottom:8px; color:#65534b; font-size:12px; font-weight:700;
 }
+.custom-control input,.custom-control select { width:100%; min-width:0; }
 .custom-control input[type="color"] {
-  display:block;
-  width:100%;
-  height:34px;
-  padding:3px;
-  border:1px solid #e8ddd6;
-  border-radius:8px;
-  background:#fff;
-  cursor:pointer;
+  display:block; height:34px; padding:3px;
+  border:1px solid #e8ddd6; border-radius:8px; background:#fff; cursor:pointer;
 }
-.custom-control input[type="text"] {
-  width:100%;
-  min-width:0;
-  padding:9px 10px;
-  border:1px solid #e8ddd6;
-  border-radius:8px;
-  color:var(--ink);
-  background:#fffdfb;
-  font:14px Arial,sans-serif;
-  outline:none;
+.custom-control input[type="text"],.custom-control select {
+  padding:9px 10px; border:1px solid #e8ddd6;
+  border-radius:8px; color:var(--ink); background:#fffdfb;
+  font:13px Arial,sans-serif;
 }
-.custom-control input[type="range"] {
-  width:100%;
-  accent-color:#b77e83;
-  cursor:pointer;
-}
-.range-value {
-  color:#9b7e77;
-  font-variant-numeric:tabular-nums;
-  font-weight:400;
-}
-.theme-row {
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-}
+.custom-control input[type="range"] { accent-color:#b77e83; cursor:pointer; }
+.range-value { color:#9b7e77; font-weight:400; }
+.theme-row { display:flex; flex-wrap:wrap; gap:7px; }
 .theme-btn {
-  min-height:34px;
-  padding:8px 11px;
-  border:1px solid #eadfd7;
-  background:#fff;
-  color:#65534b;
-  font-size:11px;
-  border-radius:20px;
+  min-height:34px; padding:8px 11px; border:1px solid #eadfd7;
+  background:#fff; color:#65534b; font-size:11px; border-radius:20px;
 }
 .theme-btn:hover { background:#f8eee9; }
-.preview-wrap {
-  padding:12px;
-  background:#f4ece7;
-  border:1px solid #eadfd7;
-  border-radius:15px;
-}
+.preview-wrap { padding:12px; background:#f4ece7; border:1px solid #eadfd7; border-radius:15px; }
 .preview-label {
-  margin:0 0 9px;
-  color:#8a7770;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
+  margin:0 0 9px; color:#8a7770; font-size:11px;
+  font-weight:700; letter-spacing:.08em; text-transform:uppercase;
 }
-#stripPreview {
-  display:block;
-  width:100%;
-  height:auto;
-  border-radius:8px;
-}
-.customizer-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:13px;
-}
+#stripPreview { display:block; width:100%; height:auto; border-radius:8px; }
+.customizer-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:13px; }
 .customizer-actions button { flex:1; }
 @media(max-width:700px) {
+  body { padding:16px 10px 24px; }
+  .booth { grid-template-columns:1fr; gap:16px; padding:12px; border-radius:18px; }
+  .work-area { grid-row:1; }
+  .strip-panel { grid-row:2; }
+  .strip { grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+  .slot { font-size:10px; border-radius:6px; }
+  .slot .slot-label { font-size:8px; left:2px; bottom:2px; padding:2px 3px; }
+  .strip-title,.strip-help { text-align:center; }
+  .strip-help { margin-bottom:8px; }
+  .camera-window { max-height:none; }
   .customizer { padding:14px; }
   .customizer-layout { grid-template-columns:1fr; }
   .customizer-controls { gap:8px; }
   .preview-wrap { max-width:360px; margin:auto; width:100%; }
 }
-
+@media(min-width:701px) and (max-width:900px) {
+  .booth { grid-template-columns:minmax(145px,190px) minmax(0,1fr); gap:14px; padding:14px; }
+  .strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 </style>
 </head>
 
 <body>
 <main>
-
 <header>
   <h1>OnBooth</h1>
   <p>A little photobooth for two people,<br>even when you're far apart.</p>
 </header>
 
 <section class="booth">
-
   <aside class="strip-panel">
     <h2 class="strip-title">Your photo strip ♡</h2>
     <p class="strip-help">Three shots each. Your photos appear here as you take them.</p>
-
     <div class="strip" id="strip" aria-live="polite">
       <div class="slot" data-slot="0">Shot 1<div class="slot-label">You · 1</div></div>
       <div class="slot" data-slot="1">Shot 2<div class="slot-label">You · 2</div></div>
@@ -469,14 +191,11 @@ footer {
   </aside>
 
   <div class="work-area">
-
     <div class="camera-frame">
       <div class="camera-window">
         <video id="camera" autoplay playsinline muted></video>
         <canvas id="canvas"></canvas>
-        <div id="placeholder">
-          Open the camera to start your<br>three-photo photobooth.
-        </div>
+        <div id="placeholder">Open the camera to start your<br>three-photo photobooth.</div>
       </div>
       <p class="frame-caption">A little moment, kept forever</p>
     </div>
@@ -485,11 +204,7 @@ footer {
       <span id="roleLabel">Your turn</span>
       <strong id="countLabel">0 of 3 photos</strong>
     </div>
-
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <p id="status">Ready to make a memory?</p>
 
     <div class="controls">
@@ -509,71 +224,164 @@ footer {
 
     <div id="finalPhotos"></div>
 
-    <section class="customizer" id="customizer" aria-label="Photo strip customizer">
+    <section class="customizer" id="customizer">
       <div class="customizer-heading">
         <h3>Make it yours ♡</h3>
-        <p>Choose your colors and corner styles. Your preview updates as you customize.</p>
+        <p>Customize your photo strip and see your changes instantly.</p>
       </div>
 
       <div class="customizer-layout">
-        <div>
-          <div class="customizer-controls">
-            <div class="custom-control full">
-              <label>Quick styles</label>
-              <div class="theme-row">
-                <button type="button" class="theme-btn" data-theme="blush">Blush</button>
-                <button type="button" class="theme-btn" data-theme="lavender">Lavender</button>
-                <button type="button" class="theme-btn" data-theme="classic">Classic</button>
-              </div>
-            </div>
-
-            <div class="custom-control">
-              <label for="stripBg">Strip background</label>
-              <input type="color" id="stripBg" value="#c3b1e1">
-            </div>
-            <div class="custom-control">
-              <label for="photoBorder">Photo border</label>
-              <input type="color" id="photoBorder" value="#fffdfb">
-            </div>
-            <div class="custom-control">
-              <label for="headlineColor">Headline color</label>
-              <input type="color" id="headlineColor" value="#493b35">
-            </div>
-            <div class="custom-control">
-              <label for="photoRadius">Photo corners <span class="range-value" id="photoRadiusValue">20px</span></label>
-              <input type="range" id="photoRadius" min="0" max="70" value="20">
-            </div>
-            <div class="custom-control">
-              <label for="stripRadius">Strip corners <span class="range-value" id="stripRadiusValue">30px</span></label>
-              <input type="range" id="stripRadius" min="0" max="90" value="30">
-            </div>
-            <div class="custom-control">
-              <label for="borderWidth">Border thickness <span class="range-value" id="borderWidthValue">8px</span></label>
-              <input type="range" id="borderWidth" min="0" max="24" value="8">
-            </div>
-            <div class="custom-control">
-              <label for="photoSpacing">Photo spacing <span class="range-value" id="photoSpacingValue">12px</span></label>
-              <input type="range" id="photoSpacing" min="2" max="30" value="12">
-            </div>
-            <div class="custom-control full">
-              <label for="stripHeadline">Headline</label>
-              <input type="text" id="stripHeadline" maxlength="32" value="OnBooth ♡" placeholder="Write your headline">
+        <div class="customizer-controls">
+          <div class="custom-control full">
+            <label>Quick styles</label>
+            <div class="theme-row">
+              <button type="button" class="theme-btn" data-theme="blush">Blush</button>
+              <button type="button" class="theme-btn" data-theme="lavender">Lavender</button>
+              <button type="button" class="theme-btn" data-theme="classic">Classic</button>
             </div>
           </div>
-          <div class="customizer-actions">
-            <button type="button" class="primary" id="downloadCustom">Download Photo Strip</button>
-            <button type="button" class="secondary" id="resetCustom">Reset</button>
+
+          <div class="custom-control">
+            <label for="stripBg">Background color</label>
+            <input type="color" id="stripBg" value="#c3b1e1">
+          </div>
+          <div class="custom-control">
+            <label for="backgroundType">Background style</label>
+            <select id="backgroundType">
+              <option value="solid">Solid</option>
+              <option value="gradient">Gradient</option>
+              <option value="stripes">Stripes</option>
+              <option value="dots">Polka dots</option>
+              <option value="grid">Grid</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="gradientColor">Second background color</label>
+            <input type="color" id="gradientColor" value="#f0cfd2">
+          </div>
+          <div class="custom-control">
+            <label for="photoBorder">Photo border color</label>
+            <input type="color" id="photoBorder" value="#fffdfb">
+          </div>
+          <div class="custom-control">
+            <label for="borderStyle">Border style</label>
+            <select id="borderStyle">
+              <option value="solid">Solid</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+              <option value="double">Double</option>
+              <option value="decorative">Decorative</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="borderWidth">Border thickness <span class="range-value" id="borderWidthValue">8px</span></label>
+            <input type="range" id="borderWidth" min="0" max="24" value="8">
+          </div>
+          <div class="custom-control">
+            <label for="photoRadius">Photo corners <span class="range-value" id="photoRadiusValue">20px</span></label>
+            <input type="range" id="photoRadius" min="0" max="70" value="20">
+          </div>
+          <div class="custom-control">
+            <label for="stripRadius">Strip corners <span class="range-value" id="stripRadiusValue">30px</span></label>
+            <input type="range" id="stripRadius" min="0" max="90" value="30">
+          </div>
+          <div class="custom-control">
+            <label for="photoSpacing">Photo spacing <span class="range-value" id="photoSpacingValue">12px</span></label>
+            <input type="range" id="photoSpacing" min="2" max="30" value="12">
+          </div>
+          <div class="custom-control">
+            <label for="photoWidth">Photo width <span class="range-value" id="photoWidthValue">400px</span></label>
+            <input type="range" id="photoWidth" min="250" max="500" value="400">
+          </div>
+          <div class="custom-control">
+            <label for="photoHeight">Photo height <span class="range-value" id="photoHeightValue">500px</span></label>
+            <input type="range" id="photoHeight" min="250" max="650" value="500">
+          </div>
+          <div class="custom-control">
+            <label for="photoEffect">Photo effect</label>
+            <select id="photoEffect">
+              <option value="none">Original</option>
+              <option value="grayscale">Grayscale</option>
+              <option value="vintage">Vintage</option>
+              <option value="warm">Warm</option>
+              <option value="cool">Cool</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="brightness">Brightness <span class="range-value" id="brightnessValue">100%</span></label>
+            <input type="range" id="brightness" min="50" max="150" value="100">
+          </div>
+          <div class="custom-control full">
+            <label for="stripHeadline">Title</label>
+            <input type="text" id="stripHeadline" maxlength="40" value="OnBooth ♡">
+          </div>
+          <div class="custom-control full">
+            <label for="stripSubtitle">Subtitle</label>
+            <input type="text" id="stripSubtitle" maxlength="60" value="A little moment, kept forever">
+          </div>
+          <div class="custom-control">
+            <label for="headlineColor">Title color</label>
+            <input type="color" id="headlineColor" value="#493b35">
+          </div>
+          <div class="custom-control">
+            <label for="subtitleColor">Subtitle color</label>
+            <input type="color" id="subtitleColor" value="#8a7770">
+          </div>
+          <div class="custom-control">
+            <label for="fontStyle">Font style</label>
+            <select id="fontStyle">
+              <option value="Georgia">Georgia</option>
+              <option value="Arial">Arial</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Courier New">Courier New</option>
+              <option value="Trebuchet MS">Trebuchet MS</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="titleSize">Title size <span class="range-value" id="titleSizeValue">28px</span></label>
+            <input type="range" id="titleSize" min="16" max="48" value="28">
+          </div>
+          <div class="custom-control">
+            <label for="subtitleSize">Subtitle size <span class="range-value" id="subtitleSizeValue">14px</span></label>
+            <input type="range" id="subtitleSize" min="8" max="26" value="14">
+          </div>
+          <div class="custom-control">
+            <label for="titlePosition">Title placement</label>
+            <select id="titlePosition">
+              <option value="top">Top</option>
+              <option value="middle">Middle</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="subtitlePosition">Subtitle placement</label>
+            <select id="subtitlePosition">
+              <option value="top">Top</option>
+              <option value="middle">Middle</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </div>
+          <div class="custom-control full">
+            <label for="textAlign">Text alignment</label>
+            <select id="textAlign">
+              <option value="center">Center</option>
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </select>
           </div>
         </div>
 
         <div class="preview-wrap">
           <p class="preview-label">Live preview</p>
-          <canvas id="stripPreview" aria-label="Preview of your customized photo strip"></canvas>
+          <canvas id="stripPreview"></canvas>
         </div>
       </div>
+
+      <div class="customizer-actions">
+        <button type="button" class="primary" id="downloadCustom">Download Photo Strip</button>
+        <button type="button" class="secondary" id="resetCustom">Reset</button>
+      </div>
     </section>
-
-
   </div>
 </section>
 
@@ -581,43 +389,31 @@ footer {
 </main>
 
 <script>
-/* =====================================================
-   SUPABASE CONFIGURATION
-===================================================== */
-
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://ecalcvfgzkqlhoprtvmm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_1GUTucQ728BY3ZhL2N-Cyw_JEu6_Mna";
 const BUCKET = "photobooth-photos";
 
-/* =====================================================
-   ELEMENTS
-===================================================== */
-
+/* ELEMENTS */
 const $ = id => document.getElementById(id);
-
 const camera = $("camera");
 const canvas = $("canvas");
 const ctx = canvas.getContext("2d");
 const placeholder = $("placeholder");
 const status = $("status");
-
 const startBtn = $("start");
 const captureBtn = $("capture");
 const useBtn = $("usePhoto");
 const createBtn = $("create");
 const retakeBtn = $("retake");
 const downloadBtn = $("download");
-
 const shareBox = $("shareBox");
 const shareLink = $("shareLink");
 const finalPhotos = $("finalPhotos");
-
 const customizer = $("customizer");
 const stripPreview = $("stripPreview");
 const downloadCustomBtn = $("downloadCustom");
 const customizerImages = [];
-
-
 const countLabel = $("countLabel");
 const roleLabel = $("roleLabel");
 const progressFill = $("progressFill");
@@ -625,871 +421,720 @@ const progressFill = $("progressFill");
 const sessionId = new URLSearchParams(location.search).get("id");
 const role = sessionId ? "partner" : "creator";
 
-/* =====================================================
-   STATE
-===================================================== */
-
+/* STATE */
 let stream = null;
 let pendingBlob = null;
-
 let shotIndex = 0;
-
 let creatorPaths = [null,null,null];
 let partnerPaths = [null,null,null];
-
 let currentSessionId = sessionId || null;
-
 let busy = false;
 let creatorComplete = false;
 let partnerComplete = false;
-
 let pollTimer = null;
 
-/* =====================================================
-   SUPABASE API
-===================================================== */
-
-async function api(path, options = {}) {
-  const response = await fetch(SUPABASE_URL + path, {
+/* SUPABASE API */
+async function api(path,options={}) {
+  const response = await fetch(SUPABASE_URL+path,{
     ...options,
-    headers: {
-      apikey: SUPABASE_KEY,
-      Authorization: "Bearer " + SUPABASE_KEY,
+    headers:{
+      apikey:SUPABASE_KEY,
+      Authorization:"Bearer "+SUPABASE_KEY,
       ...options.headers
     }
   });
-
   if (!response.ok) {
-    throw new Error(
-      `Supabase error (${response.status}): ${await response.text()}`
-    );
+    throw new Error(`Supabase error (${response.status}): ${await response.text()}`);
   }
-
-  if (response.status === 204) return null;
-
+  if (response.status===204) return null;
   const text = await response.text();
   return text ? JSON.parse(text) : null;
 }
-
-async function rpc(name, body = {}) {
-  return api("/rest/v1/rpc/" + name, {
+async function rpc(name,body={}) {
+  return api("/rest/v1/rpc/"+name,{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(body)
   });
 }
-
 function extractId(result) {
-  if (typeof result === "string") return result;
-
-  if (Array.isArray(result) && result.length === 1) {
-    return extractId(result[0]);
+  if (typeof result==="string") return result;
+  if (Array.isArray(result)&&result.length===1) return extractId(result[0]);
+  if (result&&typeof result==="object") {
+    return result.id||result.create_photobooth_session||result.session_id||result.uuid||null;
   }
-
-  if (result && typeof result === "object") {
-    return result.id ||
-      result.create_photobooth_session ||
-      result.session_id ||
-      result.uuid ||
-      null;
-  }
-
   return null;
 }
 
-/* =====================================================
-   STORAGE UPLOAD
-===================================================== */
-
+/* STORAGE UPLOAD */
 function publicPhotoUrl(path) {
-  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/` +
+  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/`+
     path.split("/").map(encodeURIComponent).join("/");
 }
-
-async function uploadBlob(id, roleName, index, blob) {
+async function uploadBlob(id,roleName,index,blob) {
   if (!id) throw new Error("Missing photobooth session ID.");
-
-  const path = `${id}/${roleName}-${index + 1}.jpg`;
-
+  const path = `${id}/${roleName}-${index+1}.jpg`;
   const response = await fetch(
-    `${SUPABASE_URL}/storage/v1/object/${BUCKET}/` +
+    `${SUPABASE_URL}/storage/v1/object/${BUCKET}/`+
     path.split("/").map(encodeURIComponent).join("/"),
     {
       method:"POST",
       headers:{
         apikey:SUPABASE_KEY,
-        Authorization:"Bearer " + SUPABASE_KEY,
+        Authorization:"Bearer "+SUPABASE_KEY,
         "Content-Type":"image/jpeg",
         "x-upsert":"true"
       },
       body:blob
     }
   );
-
   if (!response.ok) {
-    throw new Error(
-      `Photo upload failed (${response.status}): ${await response.text()}`
-    );
+    throw new Error(`Photo upload failed (${response.status}): ${await response.text()}`);
   }
-
   return path;
 }
 
-/* =====================================================
-   CAMERA
-===================================================== */
-
+/* CAMERA */
 async function openCamera() {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error("Camera access is not supported in this browser.");
   }
-
-  if (role === "partner" && !creatorComplete) {
+  if (role==="partner"&&!creatorComplete) {
     throw new Error("Wait until the first person finishes all three photos.");
   }
-
   stream = await navigator.mediaDevices.getUserMedia({
-    video:{facingMode:"user"},
-    audio:false
+    video:{facingMode:"user"},audio:false
   });
-
   camera.srcObject = stream;
   await camera.play();
-
   camera.style.display = "block";
   canvas.style.display = "none";
   placeholder.style.display = "none";
-
   captureBtn.disabled = false;
 }
-
 function capturePhoto() {
-  if (busy || shotIndex >= 3) return;
-
-  if (!camera.videoWidth || !camera.videoHeight) {
+  if (busy||shotIndex>=3) return;
+  if (!camera.videoWidth||!camera.videoHeight) {
     status.textContent = "Camera is still starting. Try again in a moment.";
     return;
   }
-
-  const width = camera.videoWidth;
-  const height = camera.videoHeight;
-
-  const targetRatio = 4/5;
-  const sourceRatio = width/height;
-
-  let cropWidth = width;
-  let cropHeight = height;
-
-  if (sourceRatio > targetRatio) {
-    cropWidth = height * targetRatio;
-  } else {
-    cropHeight = width / targetRatio;
-  }
-
-  const zoom = 1.15;
-
-  cropWidth /= zoom;
-  cropHeight /= zoom;
-
-  const cropX = (width-cropWidth)/2;
-  const cropY = (height-cropHeight)/2;
-
-  canvas.width = 600;
-  canvas.height = 750;
-
+  const width=camera.videoWidth,height=camera.videoHeight;
+  const targetRatio=4/5,sourceRatio=width/height;
+  let cropWidth=width,cropHeight=height;
+  if (sourceRatio>targetRatio) cropWidth=height*targetRatio;
+  else cropHeight=width/targetRatio;
+  const zoom=1.15;
+  cropWidth/=zoom; cropHeight/=zoom;
+  const cropX=(width-cropWidth)/2,cropY=(height-cropHeight)/2;
+  canvas.width=600; canvas.height=750;
   ctx.save();
   ctx.translate(canvas.width,0);
   ctx.scale(-1,1);
-
-  ctx.drawImage(
-    camera,
-    cropX,cropY,cropWidth,cropHeight,
-    0,0,canvas.width,canvas.height
-  );
-
+  ctx.drawImage(camera,cropX,cropY,cropWidth,cropHeight,0,0,canvas.width,canvas.height);
   ctx.restore();
-
-  canvas.toBlob(blob => {
+  canvas.toBlob(blob=>{
     if (!blob) {
-      status.textContent = "Could not prepare this photo. Please try again.";
+      status.textContent="Could not prepare this photo. Please try again.";
       return;
     }
-
-    pendingBlob = blob;
-
-    camera.style.display = "none";
-    canvas.style.display = "block";
-
-    captureBtn.hidden = true;
-    useBtn.hidden = false;
-    retakeBtn.hidden = false;
-
-    status.textContent =
-      `Shot ${shotIndex+1} is ready. Use it or retake it.`;
-
+    pendingBlob=blob;
+    camera.style.display="none";
+    canvas.style.display="block";
+    captureBtn.hidden=true;
+    useBtn.hidden=false;
+    retakeBtn.hidden=false;
+    status.textContent=`Shot ${shotIndex+1} is ready. Use it or retake it.`;
   },"image/jpeg",0.9);
 }
-
 function retakePhoto() {
   if (busy) return;
-
-  pendingBlob = null;
-
-  canvas.style.display = "none";
-  camera.style.display = "block";
-
-  useBtn.hidden = true;
-  retakeBtn.hidden = true;
-
-  captureBtn.hidden = false;
-  captureBtn.disabled = false;
-
-  status.textContent = `Retake shot ${shotIndex+1}.`;
+  pendingBlob=null;
+  canvas.style.display="none";
+  camera.style.display="block";
+  useBtn.hidden=true;
+  retakeBtn.hidden=true;
+  captureBtn.hidden=false;
+  captureBtn.disabled=false;
+  status.textContent=`Retake shot ${shotIndex+1}.`;
 }
 
-/* =====================================================
-   PROGRESS
-===================================================== */
-
+/* PROGRESS */
 function updateProgress() {
-  countLabel.textContent = `${shotIndex} of 3 photos`;
-
-  progressFill.style.width =
-    `${shotIndex/3*100}%`;
-
-  roleLabel.textContent =
-    role === "creator" ? "Your turn" : "Partner's turn";
+  countLabel.textContent=`${shotIndex} of 3 photos`;
+  progressFill.style.width=`${shotIndex/3*100}%`;
+  roleLabel.textContent=role==="creator"?"Your turn":"Partner's turn";
 }
 
-/* =====================================================
-   LEFT PHOTO STRIP
-===================================================== */
-
+/* LEFT PHOTO STRIP */
 function setSlot(index,path,label) {
-  const slot = document.querySelector(`[data-slot="${index}"]`);
+  const slot=document.querySelector(`[data-slot="${index}"]`);
   if (!slot) return;
-
-  slot.innerHTML = "";
-
+  slot.innerHTML="";
   if (path) {
-    const img = document.createElement("img");
-    img.src = publicPhotoUrl(path);
-    img.alt = label;
+    const img=document.createElement("img");
+    img.src=publicPhotoUrl(path);
+    img.alt=label;
     slot.appendChild(img);
   } else {
-    slot.textContent = `Shot ${index+1}`;
+    slot.textContent=`Shot ${index+1}`;
   }
-
-  const tag = document.createElement("span");
-  tag.className = "slot-label";
-  tag.textContent = label;
-
+  const tag=document.createElement("span");
+  tag.className="slot-label";
+  tag.textContent=label;
   slot.appendChild(tag);
-
-  if (path) {
-    slot.classList.add("filled");
-  } else {
-    slot.classList.remove("filled");
-  }
+  slot.classList.toggle("filled",!!path);
 }
-
 function renderSlots() {
-  creatorPaths.forEach((path,i) => {
-    setSlot(i,path,`You · ${i+1}`);
-  });
-
-  partnerPaths.forEach((path,i) => {
-    setSlot(i+3,path,`Partner · ${i+1}`);
-  });
+  creatorPaths.forEach((path,i)=>setSlot(i,path,`You · ${i+1}`));
+  partnerPaths.forEach((path,i)=>setSlot(i+3,path,`Partner · ${i+1}`));
 }
 
-/* =====================================================
-   FINAL PREVIEW
-   ORDER:
-   1 | 4
-   2 | 5
-   3 | 6
-===================================================== */
-
+/* FINAL PREVIEW: 1 4 / 2 5 / 3 6 */
 function showFinalPhotos() {
-  finalPhotos.innerHTML = "";
-
-  const orderedPaths = [
+  finalPhotos.innerHTML="";
+  const orderedPaths=[
     creatorPaths[0],partnerPaths[0],
     creatorPaths[1],partnerPaths[1],
     creatorPaths[2],partnerPaths[2]
   ];
-
-  orderedPaths.forEach((path,index) => {
+  orderedPaths.forEach((path,index)=>{
     if (path) {
-      const img = document.createElement("img");
-      img.src = publicPhotoUrl(path);
-      img.alt = `Photo ${index+1}`;
+      const img=document.createElement("img");
+      img.src=publicPhotoUrl(path);
+      img.alt=`Photo ${index+1}`;
       finalPhotos.appendChild(img);
     } else {
-      const empty = document.createElement("div");
-      empty.className = "empty-photo";
-      empty.textContent = `Photo ${index+1}`;
+      const empty=document.createElement("div");
+      empty.className="empty-photo";
+      empty.textContent=`Photo ${index+1}`;
       finalPhotos.appendChild(empty);
     }
   });
-
-  finalPhotos.style.display = "grid";
+  finalPhotos.style.display="grid";
 }
 
-/* =====================================================
-   SAVE PHOTO
-===================================================== */
-
+/* SAVE PHOTO */
 async function usePhoto() {
-  if (!pendingBlob || busy || shotIndex >= 3) return;
-
-  busy = true;
-
-  useBtn.disabled = true;
-  captureBtn.disabled = true;
-  retakeBtn.disabled = true;
-
-  status.textContent = `Saving shot ${shotIndex+1}…`;
-
+  if (!pendingBlob||busy||shotIndex>=3) return;
+  busy=true;
+  useBtn.disabled=true;
+  captureBtn.disabled=true;
+  retakeBtn.disabled=true;
+  status.textContent=`Saving shot ${shotIndex+1}…`;
   try {
-    if (role === "creator" && !currentSessionId) {
-      const result = await rpc("create_photobooth_session");
-
-      currentSessionId = extractId(result);
-
+    if (role==="creator"&&!currentSessionId) {
+      const result=await rpc("create_photobooth_session");
+      currentSessionId=extractId(result);
       if (!currentSessionId) {
-        throw new Error(
-          "Session creation returned no ID. Check your create_photobooth_session SQL function."
-        );
+        throw new Error("Session creation returned no ID. Check your create_photobooth_session SQL function.");
       }
     }
-
-    if (!currentSessionId) {
-      throw new Error("Photobooth session ID is missing.");
-    }
-
-    const savingIndex = shotIndex;
-
-    const path = await uploadBlob(
-      currentSessionId,
-      role,
-      savingIndex,
-      pendingBlob
-    );
-
+    if (!currentSessionId) throw new Error("Photobooth session ID is missing.");
+    const savingIndex=shotIndex;
+    const path=await uploadBlob(currentSessionId,role,savingIndex,pendingBlob);
     let saved;
-
-    if (role === "creator") {
-      saved = await rpc("save_creator_shot",{
-        p_id:currentSessionId,
-        p_index:savingIndex+1,
-        p_path:path
+    if (role==="creator") {
+      saved=await rpc("save_creator_shot",{
+        p_id:currentSessionId,p_index:savingIndex+1,p_path:path
       });
     } else {
-      saved = await rpc("save_partner_shot",{
-        p_id:currentSessionId,
-        p_index:savingIndex+1,
-        p_path:path
+      saved=await rpc("save_partner_shot",{
+        p_id:currentSessionId,p_index:savingIndex+1,p_path:path
       });
     }
-
-    if (saved === false) {
-      throw new Error(
-        "The database rejected this shot. Check your save function."
-      );
-    }
-
-    if (role === "creator") {
-      creatorPaths[savingIndex] = path;
-    } else {
-      partnerPaths[savingIndex] = path;
-    }
-
-    setSlot(
-      role === "creator" ? savingIndex : savingIndex+3,
-      path,
-      `${role === "creator" ? "You" : "Partner"} · ${savingIndex+1}`
-    );
-
-    pendingBlob = null;
-    shotIndex = savingIndex+1;
-
+    if (saved===false) throw new Error("The database rejected this shot. Check your save function.");
+    if (role==="creator") creatorPaths[savingIndex]=path;
+    else partnerPaths[savingIndex]=path;
+    setSlot(role==="creator"?savingIndex:savingIndex+3,path,
+      `${role==="creator"?"You":"Partner"} · ${savingIndex+1}`);
+    pendingBlob=null;
+    shotIndex=savingIndex+1;
     updateProgress();
     showFinalPhotos();
-
-    canvas.style.display = "none";
-    camera.style.display = "block";
-
-    useBtn.hidden = true;
-    retakeBtn.hidden = true;
-    retakeBtn.disabled = false;
-
-    if (shotIndex < 3) {
-      captureBtn.hidden = false;
-      captureBtn.disabled = false;
-
-      status.textContent =
-        `Shot ${shotIndex} saved. Get ready for shot ${shotIndex+1}!`;
-
+    canvas.style.display="none";
+    camera.style.display="block";
+    useBtn.hidden=true;
+    retakeBtn.hidden=true;
+    retakeBtn.disabled=false;
+    if (shotIndex<3) {
+      captureBtn.hidden=false;
+      captureBtn.disabled=false;
+      status.textContent=`Shot ${shotIndex} saved. Get ready for shot ${shotIndex+1}!`;
     } else {
-      captureBtn.hidden = true;
-
-      if (role === "creator") {
-        creatorComplete = true;
-        createBtn.hidden = false;
-
-        status.textContent =
-          "All three of your photos are saved! Create a sharing link for your person.";
-
+      captureBtn.hidden=true;
+      if (role==="creator") {
+        creatorComplete=true;
+        createBtn.hidden=false;
+        status.textContent="All three of your photos are saved! Create a sharing link for your person.";
       } else {
-        partnerComplete = true;
-        downloadBtn.hidden = true;
-
-        status.textContent =
-          "All six photos are saved. Customize your photo strip below! ♡";
-
+        partnerComplete=true;
+        downloadBtn.hidden=true;
+        status.textContent="All six photos are saved. Customize your photo strip below! ♡";
         showFinalPhotos();
         showCustomizer();
       }
     }
-
   } catch(error) {
     console.error("Photo save error:",error);
-
-    status.textContent =
-      "Could not save this shot: " + error.message;
-
-    /*
-      Keep the captured photo and current shot number.
-      Press Use Photo again to retry.
-    */
-    useBtn.hidden = false;
-    useBtn.disabled = false;
-
-    retakeBtn.hidden = false;
-    retakeBtn.disabled = false;
-
-    captureBtn.hidden = true;
-
+    status.textContent="Could not save this shot: "+error.message;
+    useBtn.hidden=false;
+    useBtn.disabled=false;
+    retakeBtn.hidden=false;
+    retakeBtn.disabled=false;
+    captureBtn.hidden=true;
   } finally {
-    busy = false;
-    useBtn.disabled = false;
+    busy=false;
+    useBtn.disabled=false;
   }
 }
 
-/* =====================================================
-   CREATE SHARING LINK
-===================================================== */
-
+/* CREATE SHARING LINK */
 function createShareLink() {
-  if (!currentSessionId || !creatorComplete) {
-    status.textContent =
-      "Save all three photos before creating your sharing link.";
+  if (!currentSessionId||!creatorComplete) {
+    status.textContent="Save all three photos before creating your sharing link.";
     return;
   }
-
-  const link =
-    `${location.origin}${location.pathname}?id=${encodeURIComponent(currentSessionId)}`;
-
-  shareLink.textContent = link;
-  shareBox.style.display = "block";
-
-  createBtn.hidden = true;
-
-  status.textContent =
-    "Send this link to your person. They can take their matching three photos!";
+  const link=`${location.origin}${location.pathname}?id=${encodeURIComponent(currentSessionId)}`;
+  shareLink.textContent=link;
+  shareBox.style.display="block";
+  createBtn.hidden=true;
+  status.textContent="Send this link to your person. They can take their matching three photos!";
 }
 
-/* =====================================================
-   LOAD PARTNER SESSION
-===================================================== */
-
+/* LOAD PARTNER SESSION */
 async function refreshSession() {
-  if (!sessionId || role !== "partner") return;
-
-  const result = await rpc("get_photobooth_session",{
-    p_id:sessionId
-  });
-
-  const data = Array.isArray(result) ? result[0] : result;
-
-  if (!data || !data.creator_photo) {
+  if (!sessionId||role!=="partner") return;
+  const result=await rpc("get_photobooth_session",{p_id:sessionId});
+  const data=Array.isArray(result)?result[0]:result;
+  if (!data||!data.creator_photo) {
     throw new Error("This photobooth link is invalid or expired.");
   }
-
-  creatorPaths = [
-    data.creator_photo || null,
-    data.creator_photo_2 || null,
-    data.creator_photo_3 || null
+  creatorPaths=[
+    data.creator_photo||null,
+    data.creator_photo_2||null,
+    data.creator_photo_3||null
   ];
-
-  partnerPaths = [
-    data.partner_photo || null,
-    data.partner_photo_2 || null,
-    data.partner_photo_3 || null
+  partnerPaths=[
+    data.partner_photo||null,
+    data.partner_photo_2||null,
+    data.partner_photo_3||null
   ];
-
-  creatorComplete = creatorPaths.every(Boolean);
-  partnerComplete = partnerPaths.every(Boolean);
-
+  creatorComplete=creatorPaths.every(Boolean);
+  partnerComplete=partnerPaths.every(Boolean);
   renderSlots();
   showFinalPhotos();
-
   if (partnerComplete) {
-    shotIndex = 3;
+    shotIndex=3;
     updateProgress();
-
-    startBtn.hidden = true;
-    captureBtn.hidden = true;
-    useBtn.hidden = true;
-    retakeBtn.hidden = true;
-
-    downloadBtn.hidden = true;
-
-    status.textContent =
-      "All six photos are saved. Customize your photo strip below! ♡";
-
+    startBtn.hidden=true;
+    captureBtn.hidden=true;
+    useBtn.hidden=true;
+    retakeBtn.hidden=true;
+    downloadBtn.hidden=true;
+    status.textContent="All six photos are saved. Customize your photo strip below! ♡";
     showCustomizer();
     stopPolling();
     return;
   }
-
-  shotIndex = partnerPaths.filter(Boolean).length;
+  shotIndex=partnerPaths.filter(Boolean).length;
   updateProgress();
-
   if (!creatorComplete) {
-    startBtn.hidden = false;
-    startBtn.disabled = true;
-
-    status.textContent =
-      "Waiting for the first person to finish their three photos…";
-
+    startBtn.hidden=false;
+    startBtn.disabled=true;
+    status.textContent="Waiting for the first person to finish their three photos…";
   } else {
-    startBtn.disabled = false;
-
-    if (!stream && !busy) {
-      status.textContent =
-        "Your person has finished their three photos. Open the camera to take yours!";
+    startBtn.disabled=false;
+    if (!stream&&!busy) {
+      status.textContent="Your person has finished their three photos. Open the camera to take yours!";
     }
   }
 }
 
-/* =====================================================
-   AUTOMATIC PARTNER REFRESH
-===================================================== */
-
+/* AUTOMATIC PARTNER REFRESH */
 function startPolling() {
   if (pollTimer) return;
-
-  pollTimer = setInterval(async () => {
+  pollTimer=setInterval(async()=>{
     if (busy) return;
-
-    try {
-      await refreshSession();
-    } catch(error) {
-      console.error("Session refresh error:",error);
-    }
+    try { await refreshSession(); }
+    catch(error) { console.error("Session refresh error:",error); }
   },2500);
 }
-
 function stopPolling() {
   if (pollTimer) {
     clearInterval(pollTimer);
-    pollTimer = null;
+    pollTimer=null;
   }
 }
 
 /* =====================================================
-   DOWNLOAD: TWO COLUMNS, THREE ROWS
-   1 | 4
-   2 | 5
-   3 | 6
+   CUSTOM PHOTO STRIP GENERATOR
 ===================================================== */
 
-const defaultStripSettings = {
-  background:"#c3b1e1",
-  photoBorder:"#fffdfb",
-  headlineColor:"#493b35",
-  headline:"OnBooth ♡",
-  photoRadius:20,
-  stripRadius:30,
-  borderWidth:8,
-  spacing:12
+const defaultStripSettings={
+  background:"#c3b1e1",gradientColor:"#f0cfd2",
+  photoBorder:"#fffdfb",headlineColor:"#493b35",
+  subtitleColor:"#8a7770",headline:"OnBooth ♡",
+  subtitle:"A little moment, kept forever",
+  backgroundType:"solid",borderStyle:"solid",
+  photoEffect:"none",brightness:100,
+  photoRadius:20,stripRadius:30,borderWidth:8,
+  spacing:12,photoWidth:400,photoHeight:500,
+  fontStyle:"Georgia",titleSize:28,subtitleSize:14,
+  titlePosition:"top",subtitlePosition:"bottom",textAlign:"center"
 };
 
 function readStripSettings() {
   return {
     background:$("stripBg").value,
+    gradientColor:$("gradientColor").value,
     photoBorder:$("photoBorder").value,
     headlineColor:$("headlineColor").value,
-    headline:$("stripHeadline").value || " ",
+    subtitleColor:$("subtitleColor").value,
+    headline:$("stripHeadline").value,
+    subtitle:$("stripSubtitle").value,
+    backgroundType:$("backgroundType").value,
+    borderStyle:$("borderStyle").value,
+    photoEffect:$("photoEffect").value,
+    brightness:Number($("brightness").value),
     photoRadius:Number($("photoRadius").value),
     stripRadius:Number($("stripRadius").value),
     borderWidth:Number($("borderWidth").value),
-    spacing:Number($("photoSpacing").value)
+    spacing:Number($("photoSpacing").value),
+    photoWidth:Number($("photoWidth").value),
+    photoHeight:Number($("photoHeight").value),
+    fontStyle:$("fontStyle").value,
+    titleSize:Number($("titleSize").value),
+    subtitleSize:Number($("subtitleSize").value),
+    titlePosition:$("titlePosition").value,
+    subtitlePosition:$("subtitlePosition").value,
+    textAlign:$("textAlign").value
   };
 }
 
 function updateRangeLabels() {
-  $("photoRadiusValue").textContent = $("photoRadius").value + "px";
-  $("stripRadiusValue").textContent = $("stripRadius").value + "px";
-  $("borderWidthValue").textContent = $("borderWidth").value + "px";
-  $("photoSpacingValue").textContent = $("photoSpacing").value + "px";
+  const units={
+    photoRadius:"px",stripRadius:"px",borderWidth:"px",
+    photoSpacing:"px",photoWidth:"px",photoHeight:"px",
+    brightness:"%",titleSize:"px",subtitleSize:"px"
+  };
+  Object.entries(units).forEach(([id,unit])=>{
+    $(id+"Value").textContent=$(id).value+unit;
+  });
 }
 
-function drawRoundedRect(ctx,x,y,width,height,radius) {
-  const r = Math.max(0,Math.min(radius,width/2,height/2));
-  ctx.beginPath();
-  ctx.moveTo(x+r,y);
-  ctx.arcTo(x+width,y,x+width,y+height,r);
-  ctx.arcTo(x+width,y+height,x,y+height,r);
-  ctx.arcTo(x,y+height,x,y,r);
-  ctx.arcTo(x,y,x+width,y,r);
-  ctx.closePath();
+function drawRoundedRect(c,x,y,w,h,radius) {
+  const r=Math.max(0,Math.min(radius,w/2,h/2));
+  c.beginPath();
+  c.moveTo(x+r,y);
+  c.arcTo(x+w,y,x+w,y+h,r);
+  c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r);
+  c.arcTo(x,y,x+w,y,r);
+  c.closePath();
 }
 
-function drawPhotoStrip(targetCanvas,settings) {
-  if (customizerImages.length !== 6) return;
-
-  const w = 400;
-  const h = 500;
-  const gap = settings.spacing;
-  const border = settings.borderWidth;
-  const pad = Math.max(20,border+12);
-  const titleH = 76;
-  const outerW = w*2 + gap + pad*2 + border*2;
-  const outerH = h*3 + gap*2 + pad*2 + titleH + border*2;
-
-  targetCanvas.width = outerW;
-  targetCanvas.height = outerH;
-
-  const c = targetCanvas.getContext("2d");
-  c.clearRect(0,0,outerW,outerH);
-
-  // Clip the whole artwork so the outer corners stay transparent in PNG.
+function drawBackground(c,w,h,s) {
+  if (s.backgroundType==="gradient") {
+    const gradient=c.createLinearGradient(0,0,w,h);
+    gradient.addColorStop(0,s.background);
+    gradient.addColorStop(1,s.gradientColor);
+    c.fillStyle=gradient;
+    c.fillRect(0,0,w,h);
+    return;
+  }
+  c.fillStyle=s.background;
+  c.fillRect(0,0,w,h);
   c.save();
-  drawRoundedRect(c,0,0,outerW,outerH,settings.stripRadius);
+  if (s.backgroundType==="stripes") {
+    c.globalAlpha=.16;
+    c.fillStyle=s.gradientColor;
+    for (let x=-h;x<w;x+=35) {
+      c.save();
+      c.translate(x,0);
+      c.rotate(-Math.PI/4);
+      c.fillRect(0,0,12,h*2);
+      c.restore();
+    }
+  } else if (s.backgroundType==="dots") {
+    c.fillStyle=s.gradientColor;
+    c.globalAlpha=.35;
+    for (let x=15;x<w;x+=30) {
+      for (let y=15;y<h;y+=30) {
+        c.beginPath(); c.arc(x,y,3,0,Math.PI*2); c.fill();
+      }
+    }
+  } else if (s.backgroundType==="grid") {
+    c.strokeStyle=s.gradientColor;
+    c.globalAlpha=.35;
+    c.lineWidth=1;
+    for (let x=0;x<w;x+=24) {
+      c.beginPath(); c.moveTo(x,0); c.lineTo(x,h); c.stroke();
+    }
+    for (let y=0;y<h;y+=24) {
+      c.beginPath(); c.moveTo(0,y); c.lineTo(w,y); c.stroke();
+    }
+  }
+  c.restore();
+}
+
+function drawCustomBorder(c,x,y,w,h,s) {
+  const b=s.borderWidth;
+  if (!b) return;
+  c.save();
+  c.strokeStyle=s.photoBorder;
+  c.lineWidth=b;
+  if (s.borderStyle==="dashed") c.setLineDash([12,7]);
+  else if (s.borderStyle==="dotted") {
+    c.setLineDash([2,6]); c.lineCap="round";
+  }
+  if (s.borderStyle==="double") {
+    c.lineWidth=Math.max(1,b/3);
+    c.strokeRect(x-b,y-b,w+b*2,h+b*2);
+    c.strokeRect(x-b/2,y-b/2,w+b,h+b);
+  } else {
+    drawRoundedRect(c,x-b,y-b,w+b*2,h+b*2,s.photoRadius+b);
+    c.stroke();
+  }
+  if (s.borderStyle==="decorative") {
+    c.setLineDash([]);
+    c.lineWidth=Math.max(1,b/3);
+    for (const [cx,cy] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]]) {
+      c.beginPath(); c.arc(cx,cy,Math.max(4,b),0,Math.PI*2); c.stroke();
+    }
+  }
+  c.restore();
+}
+
+function effectFilter(s) {
+  let filter=`brightness(${s.brightness}%)`;
+  if (s.photoEffect==="grayscale") filter+=" grayscale(100%)";
+  if (s.photoEffect==="vintage") filter+=" sepia(75%) contrast(90%)";
+  if (s.photoEffect==="warm") filter+=" sepia(30%) saturate(120%)";
+  if (s.photoEffect==="cool") filter+=" hue-rotate(15deg) saturate(90%)";
+  return filter;
+}
+
+function drawPhotoStrip(target,s) {
+  if (customizerImages.length!==6) return;
+  const w=s.photoWidth,h=s.photoHeight,gap=s.spacing,b=s.borderWidth;
+  const pad=Math.max(24,b+14);
+  const headerH=Math.max(85,s.titleSize+30);
+  const footerH=Math.max(55,s.subtitleSize+25);
+  const outerW=w*2+gap+pad*2+b*2;
+  const outerH=h*3+gap*2+pad*2+headerH+footerH+b*2;
+
+  target.width=outerW;
+  target.height=outerH;
+  const c=target.getContext("2d");
+  c.clearRect(0,0,outerW,outerH);
+  c.save();
+  drawRoundedRect(c,0,0,outerW,outerH,s.stripRadius);
   c.clip();
-  c.fillStyle = settings.background;
-  c.fillRect(0,0,outerW,outerH);
+  drawBackground(c,outerW,outerH,s);
 
-  c.fillStyle = settings.headlineColor;
-  c.textAlign = "center";
-  c.textBaseline = "middle";
-  c.font = "bold 28px Georgia";
-  c.fillText(settings.headline,outerW/2,titleH/2,outerW-pad*2);
+  const textX=s.textAlign==="left"?pad:
+    s.textAlign==="right"?outerW-pad:outerW/2;
 
-  const orderedImages = [
+  c.textAlign=s.textAlign;
+  c.textBaseline="middle";
+  c.fillStyle=s.headlineColor;
+  c.font=`bold ${s.titleSize}px "${s.fontStyle}"`;
+
+  const titleY=s.titlePosition==="top"?headerH/2:
+    s.titlePosition==="middle"?outerH/2:outerH-footerH/2;
+
+  if (s.headline.trim()) c.fillText(s.headline,textX,titleY,outerW-pad*2);
+
+  c.fillStyle=s.subtitleColor;
+  c.font=`${s.subtitleSize}px "${s.fontStyle}"`;
+
+  const subtitleY=s.subtitlePosition==="top"?headerH/2:
+    s.subtitlePosition==="middle"?outerH/2:outerH-footerH/2;
+
+  if (s.subtitle.trim()) c.fillText(s.subtitle,textX,subtitleY,outerW-pad*2);
+
+  const ordered=[
     customizerImages[0],customizerImages[3],
     customizerImages[1],customizerImages[4],
     customizerImages[2],customizerImages[5]
   ];
 
-  orderedImages.forEach((img,index) => {
-    const col = index%2;
-    const row = Math.floor(index/2);
-    const x = pad + border + col*(w+gap);
-    const y = titleH + pad + border + row*(h+gap);
+  ordered.forEach((img,index)=>{
+    const col=index%2,row=Math.floor(index/2);
+    const x=pad+b+col*(w+gap);
+    const y=headerH+pad+b+row*(h+gap);
 
-    if (border > 0) {
-      c.fillStyle = settings.photoBorder;
-      drawRoundedRect(
-        c,x-border,y-border,w+border*2,h+border*2,
-        settings.photoRadius+border
-      );
-      c.fill();
-    }
-
+    drawCustomBorder(c,x,y,w,h,s);
     c.save();
-    drawRoundedRect(c,x,y,w,h,settings.photoRadius);
+    drawRoundedRect(c,x,y,w,h,s.photoRadius);
     c.clip();
+    c.filter=effectFilter(s);
     c.drawImage(img,x,y,w,h);
+    c.filter="none";
     c.restore();
   });
-
   c.restore();
 }
 
 async function loadStripImages() {
-  const paths = [...creatorPaths,...partnerPaths];
-  if (paths.some(path => !path)) {
+  const paths=[...creatorPaths,...partnerPaths];
+  if (paths.some(path=>!path)) {
     throw new Error("The strip is not complete yet. Wait until all six photos are saved.");
   }
-
-  const loaded = await Promise.all(paths.map(path => new Promise((resolve,reject) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(
-      "Could not load a photo. Check that your storage bucket is public."
-    ));
-    img.src = publicPhotoUrl(path);
+  const loaded=await Promise.all(paths.map(path=>new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.crossOrigin="anonymous";
+    img.onload=()=>resolve(img);
+    img.onerror=()=>reject(new Error("Could not load a photo. Check that your storage bucket is public."));
+    img.src=publicPhotoUrl(path);
   })));
-
   customizerImages.splice(0,customizerImages.length,...loaded);
 }
 
 function refreshStripPreview() {
   updateRangeLabels();
-  if (customizerImages.length === 6) {
+  if (customizerImages.length===6) {
     drawPhotoStrip(stripPreview,readStripSettings());
   }
 }
 
 function showCustomizer() {
-  customizer.style.display = "block";
-  loadStripImages()
-    .then(refreshStripPreview)
-    .catch(error => {
-      console.error("Customizer preview error:",error);
-      status.textContent = "Preview unavailable: " + error.message;
-    });
+  customizer.style.display="block";
+  loadStripImages().then(refreshStripPreview).catch(error=>{
+    console.error("Customizer preview error:",error);
+    status.textContent="Preview unavailable: "+error.message;
+  });
 }
 
 function applyStripTheme(theme) {
-  const themes = {
-    blush:{background:"#f0cfd2",photoBorder:"#fffaf8",headlineColor:"#704c55"},
-    lavender:{background:"#c3b1e1",photoBorder:"#fffdfb",headlineColor:"#493b6a"},
-    classic:{background:"#fff8f0",photoBorder:"#ffffff",headlineColor:"#493b35"}
+  const themes={
+    blush:{background:"#f0cfd2",gradientColor:"#fff0e9",photoBorder:"#fffaf8",headlineColor:"#704c55",subtitleColor:"#8b6670"},
+    lavender:{background:"#c3b1e1",gradientColor:"#eadcf5",photoBorder:"#fffdfb",headlineColor:"#493b6a",subtitleColor:"#786a8b"},
+    classic:{background:"#fff8f0",gradientColor:"#e9d9ca",photoBorder:"#ffffff",headlineColor:"#493b35",subtitleColor:"#8a7770"}
   };
-  const selected = themes[theme];
+  const selected=themes[theme];
   if (!selected) return;
-  $("stripBg").value = selected.background;
-  $("photoBorder").value = selected.photoBorder;
-  $("headlineColor").value = selected.headlineColor;
+  $("stripBg").value=selected.background;
+  $("gradientColor").value=selected.gradientColor;
+  $("photoBorder").value=selected.photoBorder;
+  $("headlineColor").value=selected.headlineColor;
+  $("subtitleColor").value=selected.subtitleColor;
   refreshStripPreview();
 }
 
 function resetStripCustomizer() {
-  $("stripBg").value = defaultStripSettings.background;
-  $("photoBorder").value = defaultStripSettings.photoBorder;
-  $("headlineColor").value = defaultStripSettings.headlineColor;
-  $("stripHeadline").value = defaultStripSettings.headline;
-  $("photoRadius").value = defaultStripSettings.photoRadius;
-  $("stripRadius").value = defaultStripSettings.stripRadius;
-  $("borderWidth").value = defaultStripSettings.borderWidth;
-  $("photoSpacing").value = defaultStripSettings.spacing;
+  Object.entries(defaultStripSettings).forEach(([key,value])=>{
+    const ids={
+      background:"stripBg",gradientColor:"gradientColor",
+      photoBorder:"photoBorder",headlineColor:"headlineColor",
+      subtitleColor:"subtitleColor",headline:"stripHeadline",
+      subtitle:"stripSubtitle",backgroundType:"backgroundType",
+      borderStyle:"borderStyle",photoEffect:"photoEffect",
+      brightness:"brightness",photoRadius:"photoRadius",
+      stripRadius:"stripRadius",borderWidth:"borderWidth",
+      spacing:"photoSpacing",photoWidth:"photoWidth",
+      photoHeight:"photoHeight",fontStyle:"fontStyle",
+      titleSize:"titleSize",subtitleSize:"subtitleSize",
+      titlePosition:"titlePosition",subtitlePosition:"subtitlePosition",
+      textAlign:"textAlign"
+    };
+    $(ids[key]).value=value;
+  });
   refreshStripPreview();
 }
 
 async function downloadPhotos() {
   try {
-    status.textContent = "Preparing your photo strip…";
-
-    if (role === "partner") {
-      await refreshSession();
-    }
-
+    status.textContent="Preparing your photo strip…";
+    if (role==="partner") await refreshSession();
     await loadStripImages();
-
-    const output = document.createElement("canvas");
+    const output=document.createElement("canvas");
     drawPhotoStrip(output,readStripSettings());
-
-    output.toBlob(blob => {
+    output.toBlob(blob=>{
       if (!blob) {
-        status.textContent = "Could not create the download.";
+        status.textContent="Could not create the download.";
         return;
       }
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "onbooth-photo-strip.png";
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;
+      a.download="onbooth-photo-strip.png";
       a.click();
-
-      setTimeout(() => URL.revokeObjectURL(url),1500);
-      status.textContent = "Your customized photo strip is downloaded! ♡";
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      status.textContent="Your customized photo strip is downloaded! ♡";
     },"image/png");
-
   } catch(error) {
     console.error("Download error:",error);
-    status.textContent = "Download failed: " + error.message;
+    status.textContent="Download failed: "+error.message;
   }
 }
 
-/* =====================================================
-   BUTTON EVENTS
-===================================================== */
-
-startBtn.onclick = async () => {
+/* BUTTON EVENTS */
+startBtn.onclick=async()=>{
   try {
-    startBtn.disabled = true;
-    status.textContent = "Opening camera…";
-
+    startBtn.disabled=true;
+    status.textContent="Opening camera…";
     await openCamera();
-
-    startBtn.hidden = true;
-    status.textContent = "Ready? Take your first photo!";
-
+    startBtn.hidden=true;
+    status.textContent="Ready? Take your first photo!";
   } catch(error) {
     console.error(error);
-
-    startBtn.disabled = false;
-    status.textContent = error.message;
+    startBtn.disabled=false;
+    status.textContent=error.message;
   }
 };
-
-captureBtn.onclick = capturePhoto;
-useBtn.onclick = usePhoto;
-retakeBtn.onclick = retakePhoto;
-createBtn.onclick = createShareLink;
-
-downloadBtn.onclick = downloadPhotos;
+captureBtn.onclick=capturePhoto;
+useBtn.onclick=usePhoto;
+retakeBtn.onclick=retakePhoto;
+createBtn.onclick=createShareLink;
+downloadBtn.onclick=downloadPhotos;
 
 [
-  "stripBg","photoBorder","headlineColor","stripHeadline",
-  "photoRadius","stripRadius","borderWidth","photoSpacing"
-].forEach(id => {
+  "stripBg","gradientColor","photoBorder","headlineColor","subtitleColor",
+  "stripHeadline","stripSubtitle","backgroundType","borderStyle",
+  "photoEffect","brightness","photoRadius","stripRadius","borderWidth",
+  "photoSpacing","photoWidth","photoHeight","fontStyle","titleSize",
+  "subtitleSize","titlePosition","subtitlePosition","textAlign"
+].forEach(id=>{
   $(id).addEventListener("input",refreshStripPreview);
+  $(id).addEventListener("change",refreshStripPreview);
 });
 
-document.querySelectorAll("[data-theme]").forEach(button => {
-  button.addEventListener("click",() => applyStripTheme(button.dataset.theme));
+document.querySelectorAll("[data-theme]").forEach(button=>{
+  button.addEventListener("click",()=>applyStripTheme(button.dataset.theme));
 });
 
-$("resetCustom").onclick = resetStripCustomizer;
-downloadCustomBtn.onclick = downloadPhotos;
+$("resetCustom").onclick=resetStripCustomizer;
+downloadCustomBtn.onclick=downloadPhotos;
 
-
-$("copy").onclick = async () => {
+$("copy").onclick=async()=>{
   try {
     await navigator.clipboard.writeText(shareLink.textContent);
-    status.textContent = "Link copied!";
+    status.textContent="Link copied!";
   } catch {
-    status.textContent =
-      "Copy failed. Select and copy the link above.";
+    status.textContent="Copy failed. Select and copy the link above.";
   }
 };
 
-/* =====================================================
-   INITIALIZE
-===================================================== */
-
+/* INITIALIZE */
 async function initialize() {
   updateProgress();
-
-  if (role === "partner") {
-    startBtn.disabled = true;
-    status.textContent = "Loading your photobooth…";
-
+  if (role==="partner") {
+    startBtn.disabled=true;
+    status.textContent="Loading your photobooth…";
     try {
       await refreshSession();
       startPolling();
-
     } catch(error) {
       console.error(error);
-      status.textContent = error.message;
-      startBtn.disabled = true;
+      status.textContent=error.message;
+      startBtn.disabled=true;
     }
-
   } else {
-    currentSessionId = null;
-    status.textContent =
-      "Ready to make a memory? Open the camera to begin.";
+    currentSessionId=null;
+    status.textContent="Ready to make a memory? Open the camera to begin.";
   }
 }
-
 initialize();
 </script>
 </body>
