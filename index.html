@@ -1,156 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Two of Us | Online Photobooth</title>
-
+<title>OnBooth | Online Photobooth</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #f9f4ee;
-  color: #493b35;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  padding: 30px 16px;
+:root{--ink:#493b35;--muted:#8a7770;--paper:#fffdfb;--cream:#f9f4ee;--pink:#e9c9c7;--line:#eadfd7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;padding:24px 16px 32px}
+main{max-width:1000px;margin:auto}
+header{text-align:center;margin:0 auto 22px}
+h1{font:clamp(32px,5vw,48px) Georgia,serif;margin:4px 0 8px}
+header p{color:var(--muted);line-height:1.5;margin:0}
+.booth{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:18px;align-items:start;background:var(--paper);padding:18px;border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 36px #493b3512}
+.strip-panel{min-width:0}
+.strip-title{font:20px Georgia,serif;margin:4px 0 6px}
+.strip-help{font-size:12px;color:var(--muted);line-height:1.4;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:1fr;gap:9px}
+.slot{position:relative;aspect-ratio:4/5;background:#f2e8e2;border:2px dashed #d9c8be;border-radius:9px;overflow:hidden;display:grid;place-items:center;color:#a28f84;font-size:12px;text-align:center}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .slot-label{position:absolute;left:5px;bottom:5px;background:#fffdf0df;border-radius:5px;padding:3px 5px;font-size:10px;color:var(--ink)}
+.slot.filled{border-style:solid;border-color:var(--pink)}
+.work-area{min-width:0}
+.camera-frame{background:#f7eae6;padding:12px;border:1px solid #e6cfca;border-radius:18px}
+.camera-window{position:relative;aspect-ratio:4/5;max-height:68vh;margin:auto;overflow:hidden;background:#e8ddd6;border:8px solid #fffdfb;border-radius:12px;box-shadow:0 2px 8px #493b3515}
+video,canvas{width:100%;height:100%;object-fit:cover;display:block}
+video{transform:scaleX(-1)}
+canvas{display:none}
+#placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);line-height:1.5}
+.frame-caption{text-align:center;font:italic 14px Georgia,serif;color:#9b7e77;margin:10px 0 0}
+.progress{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:14px 2px 8px;font-size:13px;color:var(--muted)}
+.progress strong{color:var(--ink)}
+.progress-track{height:5px;background:#f0e5df;border-radius:20px;overflow:hidden;margin:0 2px 12px}
+.progress-fill{height:100%;width:0;background:#c68f8c;transition:width .2s}
+#status{font-size:13px;line-height:1.45;min-height:20px;color:var(--muted);margin:10px 2px;text-align:center}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+button{border:0;border-radius:30px;padding:12px 17px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;transition:transform .12s,opacity .12s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.42;cursor:not-allowed}
+.primary{background:var(--ink);color:white}
+.secondary{background:#f1e8e1;color:var(--ink)}
+[hidden]{display:none!important}
+#shareBox{display:none;margin-top:16px;padding:14px;background:var(--cream);border-radius:12px;overflow-wrap:anywhere;text-align:center}
+#shareLink{font-size:12px}
+#finalPhotos{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+#finalPhotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border:5px solid white;border-radius:8px}
+footer{text-align:center;margin:20px 0 0;font-size:12px;color:#a08f85}
+@media(max-width:700px){
+ body{padding:16px 10px 24px}
+ .booth{grid-template-columns:1fr;gap:16px;padding:12px;border-radius:18px}
+ .work-area{grid-row:1}
+ .strip-panel{grid-row:2}
+ .strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ .slot{font-size:10px;border-radius:6px}
+ .slot .slot-label{font-size:8px;left:2px;bottom:2px;padding:2px 3px}
+ .strip-title{text-align:center}
+ .strip-help{text-align:center;margin-bottom:8px}
+ .camera-window{max-height:none}
 }
-
-main {
-  width: 100%;
-  max-width: 440px;
-  text-align: center;
-}
-
-h1 {
-  font-family: Georgia, serif;
-  font-size: 42px;
-  margin: 10px 0;
-}
-
-p { color: #8a7770; line-height: 1.5; }
-
-.booth {
-  background: white;
-  padding: 16px;
-  border-radius: 22px;
-  margin-top: 24px;
-  box-shadow: 0 8px 30px #493b3515;
-}
-
-.camera {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: #eee5df;
-  border-radius: 12px;
-}
-
-video, canvas {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-video { transform: scaleX(-1); }
-canvas { display: none; }
-
-#placeholder {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  color: #8a7770;
-}
-
-button {
-  border: 0;
-  border-radius: 30px;
-  padding: 14px 20px;
-  margin: 6px 3px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.primary { background: #493b35; color: white; }
-.secondary { background: #f1e8e1; color: #493b35; }
-button:disabled { opacity: .4; }
-
-#status { font-size: 13px; min-height: 20px; }
-
-#shareBox {
-  display: none;
-  margin-top: 18px;
-  padding: 14px;
-  background: #f9f4ee;
-  border-radius: 12px;
-  overflow-wrap: anywhere;
-}
-
-#shareLink { font-size: 13px; }
-
-#finalPhotos {
-  display: none;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-#finalPhotos img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-footer {
-  margin-top: 24px;
-  font-size: 12px;
-  color: #a08f85;
+@media(min-width:701px) and (max-width:900px){
+ .booth{grid-template-columns:minmax(145px,190px) minmax(0,1fr);gap:14px;padding:14px}
+ .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
-
 <body>
 <main>
-  <h1>Two of Us</h1>
+<header>
+  <h1>OnBooth</h1>
   <p>A little photobooth for two people,<br>even when you're far apart.</p>
+</header>
 
-  <section class="booth">
-    <div class="camera">
-      <video id="camera" autoplay playsinline></video>
-      <canvas id="canvas"></canvas>
-      <div id="placeholder">Your camera preview will appear here.</div>
+<section class="booth">
+  <aside class="strip-panel">
+    <h2 class="strip-title">Your photo strip ♡</h2>
+    <p class="strip-help">Three shots each. Your photos appear here as you take them.</p>
+    <div class="strip" id="strip" aria-live="polite">
+      <div class="slot" data-slot="0">Shot 1<div class="slot-label">You · 1</div></div>
+      <div class="slot" data-slot="1">Shot 2<div class="slot-label">You · 2</div></div>
+      <div class="slot" data-slot="2">Shot 3<div class="slot-label">You · 3</div></div>
+      <div class="slot" data-slot="3">Shot 4<div class="slot-label">Partner · 1</div></div>
+      <div class="slot" data-slot="4">Shot 5<div class="slot-label">Partner · 2</div></div>
+      <div class="slot" data-slot="5">Shot 6<div class="slot-label">Partner · 3</div></div>
     </div>
+  </aside>
 
+  <div class="work-area">
+    <div class="camera-frame">
+      <div class="camera-window">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+        <div id="placeholder">Open the camera to start your<br>three-photo photobooth.</div>
+      </div>
+      <p class="frame-caption">A little moment, kept forever</p>
+    </div>
+    <div class="progress"><span id="roleLabel">Your turn</span><strong id="countLabel">0 of 3 photos</strong></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <p id="status">Ready to make a memory?</p>
-
-    <button class="primary" id="start">Open Camera</button>
-    <button class="primary" id="capture" disabled>Take Photo</button>
-    <button class="primary" id="create" hidden>Create Sharing Link</button>
-    <button class="primary" id="partner" hidden>Save My Photo</button>
-    <button class="secondary" id="retake" hidden>Retake</button>
-    <button class="secondary" id="download" hidden>Download Photos</button>
-
+    <div class="controls">
+      <button class="primary" id="start">Open Camera</button>
+      <button class="primary" id="capture" disabled>Take Photo</button>
+      <button class="primary" id="usePhoto" hidden>Use Photo</button>
+      <button class="secondary" id="retake" hidden>Retake</button>
+      <button class="primary" id="create" hidden>Create Sharing Link</button>
+      <button class="primary" id="partner" hidden>Save My Photo</button>
+      <button class="secondary" id="download" hidden>Download Photo Strip</button>
+    </div>
     <div id="shareBox">
       <p>Send this link to your person ♡</p>
       <p id="shareLink"></p>
       <button class="secondary" id="copy">Copy Link</button>
     </div>
-
-    <div id="finalPhotos">
-      <img id="firstPhoto" alt="First photo">
-      <img id="secondPhoto" alt="Second photo">
-    </div>
-  </section>
-
-  <footer>Made for two, wherever you are ♡</footer>
+    <div id="finalPhotos"></div>
+  </div>
+</section>
+<footer>Made for two, wherever you are ♡</footer>
 </main>
 
 <script>
@@ -163,366 +127,257 @@ const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 const placeholder = document.getElementById("placeholder");
 const status = document.getElementById("status");
-
 const startBtn = document.getElementById("start");
 const captureBtn = document.getElementById("capture");
+const useBtn = document.getElementById("usePhoto");
 const createBtn = document.getElementById("create");
 const partnerBtn = document.getElementById("partner");
 const retakeBtn = document.getElementById("retake");
 const downloadBtn = document.getElementById("download");
-
 const shareBox = document.getElementById("shareBox");
 const shareLink = document.getElementById("shareLink");
 const finalPhotos = document.getElementById("finalPhotos");
-const firstPhoto = document.getElementById("firstPhoto");
-const secondPhoto = document.getElementById("secondPhoto");
-
+const countLabel = document.getElementById("countLabel");
+const roleLabel = document.getElementById("roleLabel");
+const progressFill = document.getElementById("progressFill");
 const sessionId = new URLSearchParams(location.search).get("id");
 
 let stream = null;
-let photoBlob = null;
-let firstPhotoUrl = null;
-let secondPhotoUrl = null;
+let pendingBlob = null;
+let role = sessionId ? "partner" : "creator";
+let shotIndex = 0;
+let creatorPaths = [null, null, null];
+let partnerPaths = [null, null, null];
+let busy = false;
 
+function photoPath(roleName, index) {
+  return `${sessionId || "new"}/${roleName}-${index + 1}.jpg`;
+}
+function publicPhotoUrl(path) {
+  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
 async function api(path, options = {}) {
   const response = await fetch(SUPABASE_URL + path, {
     ...options,
-    headers: {
-      apikey: SUPABASE_KEY,
-      Authorization: "Bearer " + SUPABASE_KEY,
-      ...options.headers
-    }
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, ...options.headers }
   });
-
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(error);
-  }
-
+  if (!response.ok) throw new Error(await response.text());
   return response.status === 204 ? null : response.json();
 }
-
 async function rpc(name, body = {}) {
   return api("/rest/v1/rpc/" + name, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
   });
 }
-
-function publicPhotoUrl(path) {
-  const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${encodedPath}`;
-}
-
-async function uploadPhoto(id, name) {
-  const path = `${id}/${name}.jpg`;
-
-  const response = await fetch(
-    `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`,
-    {
-      method: "POST",
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: "Bearer " + SUPABASE_KEY,
-        "Content-Type": "image/jpeg"
-      },
-      body: photoBlob
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error(await response.text());
-  }
-
+async function uploadBlob(id, roleName, index, blob) {
+  const path = `${id}/${roleName}-${index + 1}.jpg`;
+  const response = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "image/jpeg" },
+    body: blob
+  });
+  if (!response.ok) throw new Error(await response.text());
   return path;
 }
-
 async function openCamera() {
-  stream = await navigator.mediaDevices.getUserMedia({
-    video: { facingMode: "user" },
-    audio: false
-  });
-
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera access is not supported in this browser.");
+  stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
   camera.srcObject = stream;
   camera.style.display = "block";
+  canvas.style.display = "none";
   placeholder.style.display = "none";
   captureBtn.disabled = false;
 }
-
 function capturePhoto() {
-  const width = camera.videoWidth;
-  const height = camera.videoHeight;
-
-  const targetRatio = 4 / 5;
-  const sourceRatio = width / height;
-
-  let cropWidth = width;
-  let cropHeight = height;
-  let cropX = 0;
-  let cropY = 0;
-
-  if (sourceRatio > targetRatio) {
-    cropWidth = height * targetRatio;
-    cropX = (width - cropWidth) / 2;
-  } else {
-    cropHeight = width / targetRatio;
-    cropY = (height - cropHeight) / 2;
-  }
-
-  // Zoom in slightly while keeping the crop centered.
-  const zoom = 1.15;
-  cropWidth /= zoom;
-  cropHeight /= zoom;
-  cropX = (width - cropWidth) / 2;
-  cropY = (height - cropHeight) / 2;
-
-  canvas.width = 600;
-  canvas.height = 750;
-
-  ctx.save();
-  ctx.translate(canvas.width, 0);
-  ctx.scale(-1, 1);
-
-  ctx.drawImage(
-    camera,
-    cropX,
-    cropY,
-    cropWidth,
-    cropHeight,
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
-
-  ctx.restore();
-
-  canvas.toBlob(blob => {
-    photoBlob = blob;
-
-    camera.style.display = "none";
-    canvas.style.display = "block";
-
-    captureBtn.hidden = true;
-    retakeBtn.hidden = false;
-
-    if (sessionId) {
-      partnerBtn.hidden = false;
-    } else {
-      createBtn.hidden = false;
-    }
-
-    status.textContent = "Your cropped photo is ready!";
-  }, "image/jpeg", 0.9);
-}
-
-function retakePhoto() {
-  canvas.style.display = "none";
-  camera.style.display = "block";
-
-  captureBtn.hidden = false;
-  retakeBtn.hidden = true;
-  createBtn.hidden = true;
-  partnerBtn.hidden = true;
-
-  status.textContent = "Try again!";
-}
-
-async function createSession() {
-  createBtn.disabled = true;
-  status.textContent = "Creating your sharing link...";
-
-  const id = await rpc("create_photobooth_session");
-  const path = await uploadPhoto(id, "first");
-
-  await rpc("save_first_photo", {
-    p_id: id,
-    p_path: path
-  });
-
-  const link = `${location.origin}${location.pathname}?id=${id}`;
-
-  shareLink.textContent = link;
-  shareBox.style.display = "block";
-
-  firstPhotoUrl = publicPhotoUrl(path);
-  firstPhoto.src = firstPhotoUrl;
-  finalPhotos.style.display = "grid";
-
-  status.textContent = "Your photo is saved! Send the link to your person.";
-  downloadBtn.hidden = false;
-  createBtn.hidden = true;
-}
-
-async function loadSession() {
-  status.textContent = "Loading your photobooth...";
-
-  const data = await rpc("get_photobooth_session", {
-    p_id: sessionId
-  });
-
-  if (!data || !data.creator_photo) {
-    throw new Error("This photobooth link is invalid or has expired.");
-  }
-
-  firstPhotoUrl = publicPhotoUrl(data.creator_photo);
-  firstPhoto.src = firstPhotoUrl;
-  finalPhotos.style.display = "grid";
-
-  if (data.partner_photo) {
-    secondPhotoUrl = publicPhotoUrl(data.partner_photo);
-    secondPhoto.src = secondPhotoUrl;
-    status.textContent = "Your photobooth is complete! ♡";
-    downloadBtn.hidden = false;
-    startBtn.hidden = true;
+  if (!camera.videoWidth || !camera.videoHeight) {
+    status.textContent = "Camera is still starting. Try again in a moment.";
     return;
   }
-
-  status.textContent = "Your person is waiting for you! Take your photo.";
-  partnerBtn.textContent = "Save My Photo";
+  const width = camera.videoWidth, height = camera.videoHeight;
+  const targetRatio = 4 / 5, sourceRatio = width / height;
+  let cropWidth = width, cropHeight = height, cropX = 0, cropY = 0;
+  if (sourceRatio > targetRatio) {
+    cropWidth = height * targetRatio;
+  } else {
+    cropHeight = width / targetRatio;
+  }
+  const zoom = 1.15;
+  cropWidth /= zoom; cropHeight /= zoom;
+  cropX = (width - cropWidth) / 2; cropY = (height - cropHeight) / 2;
+  canvas.width = 600; canvas.height = 750;
+  ctx.save(); ctx.translate(canvas.width, 0); ctx.scale(-1, 1);
+  ctx.drawImage(camera, cropX, cropY, cropWidth, cropHeight, 0, 0, canvas.width, canvas.height);
+  ctx.restore();
+  canvas.toBlob(blob => {
+    if (!blob) { status.textContent = "Could not prepare this photo. Please try again."; return; }
+    pendingBlob = blob;
+    camera.style.display = "none"; canvas.style.display = "block";
+    captureBtn.hidden = true; useBtn.hidden = false; retakeBtn.hidden = false;
+    status.textContent = `Shot ${shotIndex + 1} is ready. Use it or retake it.`;
+  }, "image/jpeg", 0.9);
 }
-
-async function savePartnerPhoto() {
-  partnerBtn.disabled = true;
-  status.textContent = "Saving your photo...";
-
-  const path = await uploadPhoto(sessionId, "second");
-
-  await rpc("save_partner_photo", {
-    p_id: sessionId,
-    p_path: path
+function retakePhoto() {
+  pendingBlob = null;
+  canvas.style.display = "none"; camera.style.display = "block";
+  useBtn.hidden = true; retakeBtn.hidden = true; captureBtn.hidden = false;
+  status.textContent = `Retake shot ${shotIndex + 1}.`;
+}
+function updateProgress() {
+  countLabel.textContent = `${shotIndex} of 3 photos`;
+  progressFill.style.width = `${shotIndex / 3 * 100}%`;
+  roleLabel.textContent = role === "creator" ? "Your turn" : "Partner's turn";
+}
+function setSlot(index, url, label) {
+  const slot = document.querySelector(`[data-slot="${index}"]`);
+  slot.innerHTML = "";
+  const img = document.createElement("img");
+  img.src = url; img.alt = label;
+  const tag = document.createElement("span");
+  tag.className = "slot-label"; tag.textContent = label;
+  slot.append(img, tag); slot.classList.add("filled");
+}
+function renderSlots() {
+  creatorPaths.forEach((path, i) => { if (path) setSlot(i, publicPhotoUrl(path), `You · ${i + 1}`); });
+  partnerPaths.forEach((path, i) => { if (path) setSlot(i + 3, publicPhotoUrl(path), `Partner · ${i + 1}`); });
+}
+async function usePhoto() {
+  if (!pendingBlob || busy) return;
+  busy = true; useBtn.disabled = true; captureBtn.disabled = true;
+  status.textContent = "Saving this shot…";
+  try {
+    let id = sessionId || window.currentSessionId;
+    if (role === "creator" && !id) {
+      id = await rpc("create_photobooth_session");
+      // The session ID is retained locally for the remaining shots and link.
+      window.currentSessionId = id;
+    }
+    const path = await uploadBlob(id, role, shotIndex, pendingBlob);
+    if (role === "creator") {
+      const saved = await rpc("save_creator_shot", { p_id: id, p_index: shotIndex + 1, p_path: path });
+      creatorPaths[shotIndex] = path;
+    } else {
+      const saved = await rpc("save_partner_shot", { p_id: id, p_index: shotIndex + 1, p_path: path });
+      partnerPaths[shotIndex] = path;
+    }
+    if (saved === false) throw new Error("This shot was not accepted. Refresh the page and check the session.");
+    setSlot(role === "creator" ? shotIndex : shotIndex + 3, publicPhotoUrl(path), `${role === "creator" ? "You" : "Partner"} · ${shotIndex + 1}`);
+    pendingBlob = null; shotIndex++;
+    updateProgress();
+    canvas.style.display = "none"; camera.style.display = "block";
+    useBtn.hidden = true; retakeBtn.hidden = true;
+    if (shotIndex < 3) {
+      captureBtn.hidden = false; captureBtn.disabled = false;
+      status.textContent = `Shot ${shotIndex} saved. Get ready for shot ${shotIndex + 1}!`;
+    } else {
+      captureBtn.hidden = true;
+      if (role === "creator") {
+        createBtn.hidden = false;
+        status.textContent = "Your three shots are saved. Create a link for your person.";
+      } else {
+        partnerBtn.hidden = true;
+        downloadBtn.hidden = false;
+        status.textContent = "All six photos are saved. Your photobooth is complete! ♡";
+        showFinalPhotos();
+      }
+    }
+  } catch (error) {
+    console.error(error); status.textContent = "Could not save this shot: " + error.message;
+    captureBtn.disabled = false; useBtn.disabled = false;
+  } finally {
+    busy = false; useBtn.disabled = false;
+  }
+}
+async function createShareLink() {
+  const id = window.currentSessionId;
+  if (!id) { status.textContent = "Your session is missing. Please start a new photobooth."; return; }
+  const link = `${location.origin}${location.pathname}?id=${id}`;
+  shareLink.textContent = link; shareBox.style.display = "block";
+  createBtn.hidden = true; downloadBtn.hidden = false;
+  status.textContent = "Send the link to your person. They can match your three poses!";
+}
+async function loadSession() {
+  status.textContent = "Loading your photobooth…";
+  const data = await rpc("get_photobooth_session", { p_id: sessionId });
+  if (!data || !data.creator_photo) throw new Error("This photobooth link is invalid or expired.");
+  creatorPaths = [data.creator_photo, data.creator_photo_2, data.creator_photo_3];
+  partnerPaths = [data.partner_photo, data.partner_photo_2, data.partner_photo_3];
+  renderSlots();
+  if (partnerPaths[2]) {
+    shotIndex = 3; updateProgress();
+    status.textContent = "All six photos are saved. Your photobooth is complete! ♡";
+    startBtn.hidden = true; downloadBtn.hidden = false; showFinalPhotos();
+    return;
+  }
+  shotIndex = partnerPaths.filter(Boolean).length;
+  updateProgress();
+  status.textContent = "Your person has finished their three poses. Take your matching shots!";
+}
+function showFinalPhotos() {
+  finalPhotos.innerHTML = "";
+  [...creatorPaths, ...partnerPaths].filter(Boolean).forEach((path, i) => {
+    const img = document.createElement("img");
+    img.src = publicPhotoUrl(path); img.alt = `Photobooth shot ${i + 1}`;
+    finalPhotos.appendChild(img);
   });
-
-  secondPhotoUrl = publicPhotoUrl(path);
-  secondPhoto.src = secondPhotoUrl;
-
-  status.textContent = "You completed the photobooth! ♡";
   finalPhotos.style.display = "grid";
-  downloadBtn.hidden = false;
-  partnerBtn.hidden = true;
 }
-
 async function downloadPhotos() {
   try {
-    status.textContent = "Loading your photos...";
-
-    // Get the latest session data from Supabase.
-    const data = await rpc("get_photobooth_session", {
-      p_id: sessionId
-    });
-
-    if (!data || !data.creator_photo || !data.partner_photo) {
-      status.textContent =
-        "Your photobooth isn't complete yet. Wait for the other person to take their photo.";
+    const paths = [...creatorPaths, ...partnerPaths];
+    if (paths.some(path => !path)) {
+      status.textContent = "The strip is not complete yet. Wait until all six photos are saved.";
       return;
     }
-
-    // Load both images with permission to use them in a canvas.
-    function loadImage(path) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("Could not load a photo."));
-
-        img.src = publicPhotoUrl(path);
-      });
-    }
-
-    const [photo1, photo2] = await Promise.all([
-      loadImage(data.creator_photo),
-      loadImage(data.partner_photo)
-    ]);
-
-    // Create the final combined photobooth image.
-    const output = document.createElement("canvas");
-    const width = 600;
-    const height = 750;
-
-    output.width = width * 2;
-    output.height = height;
-
-    const context = output.getContext("2d");
-
-    context.fillStyle = "#ffffff";
-    context.fillRect(0, 0, output.width, output.height);
-
-    context.drawImage(photo1, 0, 0, width, height);
-    context.drawImage(photo2, width, 0, width, height);
-
-    output.toBlob(blob => {
-      if (!blob) {
-        status.textContent = "Could not create the image.";
-        return;
-      }
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.download = "two-of-us-photobooth.jpg";
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
+    const images = await Promise.all(paths.map(path => new Promise((resolve, reject) => {
+      const img = new Image(); img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img); img.onerror = () => reject(new Error("Could not load a photo."));
+      img.src = publicPhotoUrl(path);
+    })));
+    const out = document.createElement("canvas");
+    const w = 600, h = 750, gap = 14, pad = 22, titleH = 72;
+    out.width = w + pad * 2; out.height = h * 3 + gap * 2 + pad * 2 + titleH;
+    const c = out.getContext("2d");
+    c.fillStyle = "#fffaf7"; c.fillRect(0, 0, out.width, out.height);
+    c.fillStyle = "#493b35"; c.textAlign = "center"; c.font = "bold 28px Georgia";
+    c.fillText("Two of Us ♡", out.width / 2, 48);
+    images.forEach((img, i) => c.drawImage(img, pad, titleH + pad + i * (h + gap), w, h));
+    out.toBlob(blob => {
+      if (!blob) { status.textContent = "Could not create the download."; return; }
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = "two-of-us-photo-strip.jpg"; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-      status.textContent = "Your photobooth is downloaded!";
-    }, "image/jpeg", 0.95);
-
-  } catch (error) {
-    console.error(error);
-    status.textContent =
-      "Download failed. Please check that both photos are saved and try again.";
-  }
+      status.textContent = "Your photo strip is downloaded!";
+    }, "image/jpeg", .95);
+  } catch (error) { status.textContent = "Download failed: " + error.message; }
 }
-
 startBtn.onclick = async () => {
   try {
-    await openCamera();
-    startBtn.hidden = true;
-    status.textContent = "Ready? Take your photo!";
-  } catch (error) {
-    status.textContent = "Please allow camera access and try again.";
-  }
+    await openCamera(); startBtn.hidden = true;
+    status.textContent = "Ready? Take your first photo!";
+  } catch (error) { status.textContent = "Please allow camera access and try again."; }
 };
-
 captureBtn.onclick = capturePhoto;
+useBtn.onclick = usePhoto;
 retakeBtn.onclick = retakePhoto;
-createBtn.onclick = async () => {
-  try {
-    await createSession();
-  } catch (error) {
-    status.textContent = "Could not create link: " + error.message;
-    createBtn.disabled = false;
-  }
-};
-
-partnerBtn.onclick = async () => {
-  try {
-    await savePartnerPhoto();
-  } catch (error) {
-    status.textContent = "Could not save photo: " + error.message;
-    partnerBtn.disabled = false;
-  }
-};
-
+createBtn.onclick = createShareLink;
+partnerBtn.onclick = usePhoto;
 downloadBtn.onclick = downloadPhotos;
-
 document.getElementById("copy").onclick = async () => {
-  await navigator.clipboard.writeText(shareLink.textContent);
-  status.textContent = "Link copied!";
+  try { await navigator.clipboard.writeText(shareLink.textContent); status.textContent = "Link copied!"; }
+  catch { status.textContent = "Copy failed. Select and copy the link above."; }
 };
-
 if (sessionId) {
+  role = "partner";
   startBtn.textContent = "Open Camera";
-  loadSession().catch(error => {
-    status.textContent = error.message;
-  });
+  // Use the session ID for uploads on this partner page.
+  window.currentSessionId = sessionId;
+  loadSession().catch(error => { status.textContent = error.message; });
+} else {
+  role = "creator";
+  window.currentSessionId = null;
+  // Creator starts a new session automatically when the first photo is accepted.
 }
+updateProgress();
 </script>
 </body>
 </html>
