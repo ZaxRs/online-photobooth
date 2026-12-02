@@ -254,7 +254,6 @@ function capturePhoto() {
   const width = camera.videoWidth;
   const height = camera.videoHeight;
 
-  // Crop the camera image to a 4:5 portrait ratio.
   const targetRatio = 4 / 5;
   const sourceRatio = width / height;
 
@@ -264,16 +263,20 @@ function capturePhoto() {
   let cropY = 0;
 
   if (sourceRatio > targetRatio) {
-    // Image is too wide: crop the sides.
     cropWidth = height * targetRatio;
     cropX = (width - cropWidth) / 2;
   } else {
-    // Image is too tall: crop the top and bottom.
     cropHeight = width / targetRatio;
     cropY = (height - cropHeight) / 2;
   }
 
-  // Create the cropped photo.
+  // Zoom in slightly while keeping the crop centered.
+  const zoom = 1.15;
+  cropWidth /= zoom;
+  cropHeight /= zoom;
+  cropX = (width - cropWidth) / 2;
+  cropY = (height - cropHeight) / 2;
+
   canvas.width = 600;
   canvas.height = 750;
 
