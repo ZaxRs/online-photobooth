@@ -310,6 +310,137 @@ footer {
 
   .strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* PHOTO STRIP CUSTOMIZER */
+.customizer {
+  display:none;
+  margin-top:18px;
+  padding:18px;
+  background:#fffaf7;
+  border:1px solid #eadfd7;
+  border-radius:20px;
+  box-shadow:0 8px 24px #493b350d;
+}
+.customizer-heading { margin-bottom:14px; }
+.customizer-heading h3 {
+  margin:0 0 5px;
+  font:22px Georgia,serif;
+  color:var(--ink);
+}
+.customizer-heading p {
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+.customizer-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);
+  gap:18px;
+  align-items:start;
+}
+.customizer-controls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.custom-control {
+  min-width:0;
+  padding:11px;
+  background:#fff;
+  border:1px solid #eee3dc;
+  border-radius:13px;
+}
+.custom-control.full { grid-column:1/-1; }
+.custom-control label {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+  color:#65534b;
+  font-size:12px;
+  font-weight:700;
+}
+.custom-control input[type="color"] {
+  display:block;
+  width:100%;
+  height:34px;
+  padding:3px;
+  border:1px solid #e8ddd6;
+  border-radius:8px;
+  background:#fff;
+  cursor:pointer;
+}
+.custom-control input[type="text"] {
+  width:100%;
+  min-width:0;
+  padding:9px 10px;
+  border:1px solid #e8ddd6;
+  border-radius:8px;
+  color:var(--ink);
+  background:#fffdfb;
+  font:14px Arial,sans-serif;
+  outline:none;
+}
+.custom-control input[type="range"] {
+  width:100%;
+  accent-color:#b77e83;
+  cursor:pointer;
+}
+.range-value {
+  color:#9b7e77;
+  font-variant-numeric:tabular-nums;
+  font-weight:400;
+}
+.theme-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.theme-btn {
+  min-height:34px;
+  padding:8px 11px;
+  border:1px solid #eadfd7;
+  background:#fff;
+  color:#65534b;
+  font-size:11px;
+  border-radius:20px;
+}
+.theme-btn:hover { background:#f8eee9; }
+.preview-wrap {
+  padding:12px;
+  background:#f4ece7;
+  border:1px solid #eadfd7;
+  border-radius:15px;
+}
+.preview-label {
+  margin:0 0 9px;
+  color:#8a7770;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+#stripPreview {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:8px;
+}
+.customizer-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:13px;
+}
+.customizer-actions button { flex:1; }
+@media(max-width:700px) {
+  .customizer { padding:14px; }
+  .customizer-layout { grid-template-columns:1fr; }
+  .customizer-controls { gap:8px; }
+  .preview-wrap { max-width:360px; margin:auto; width:100%; }
+}
+
 </style>
 </head>
 
@@ -378,6 +509,71 @@ footer {
 
     <div id="finalPhotos"></div>
 
+    <section class="customizer" id="customizer" aria-label="Photo strip customizer">
+      <div class="customizer-heading">
+        <h3>Make it yours ♡</h3>
+        <p>Choose your colors and corner styles. Your preview updates as you customize.</p>
+      </div>
+
+      <div class="customizer-layout">
+        <div>
+          <div class="customizer-controls">
+            <div class="custom-control full">
+              <label>Quick styles</label>
+              <div class="theme-row">
+                <button type="button" class="theme-btn" data-theme="blush">Blush</button>
+                <button type="button" class="theme-btn" data-theme="lavender">Lavender</button>
+                <button type="button" class="theme-btn" data-theme="classic">Classic</button>
+              </div>
+            </div>
+
+            <div class="custom-control">
+              <label for="stripBg">Strip background</label>
+              <input type="color" id="stripBg" value="#c3b1e1">
+            </div>
+            <div class="custom-control">
+              <label for="photoBorder">Photo border</label>
+              <input type="color" id="photoBorder" value="#fffdfb">
+            </div>
+            <div class="custom-control">
+              <label for="headlineColor">Headline color</label>
+              <input type="color" id="headlineColor" value="#493b35">
+            </div>
+            <div class="custom-control">
+              <label for="photoRadius">Photo corners <span class="range-value" id="photoRadiusValue">20px</span></label>
+              <input type="range" id="photoRadius" min="0" max="70" value="20">
+            </div>
+            <div class="custom-control">
+              <label for="stripRadius">Strip corners <span class="range-value" id="stripRadiusValue">30px</span></label>
+              <input type="range" id="stripRadius" min="0" max="90" value="30">
+            </div>
+            <div class="custom-control">
+              <label for="borderWidth">Border thickness <span class="range-value" id="borderWidthValue">8px</span></label>
+              <input type="range" id="borderWidth" min="0" max="24" value="8">
+            </div>
+            <div class="custom-control">
+              <label for="photoSpacing">Photo spacing <span class="range-value" id="photoSpacingValue">12px</span></label>
+              <input type="range" id="photoSpacing" min="2" max="30" value="12">
+            </div>
+            <div class="custom-control full">
+              <label for="stripHeadline">Headline</label>
+              <input type="text" id="stripHeadline" maxlength="32" value="OnBooth ♡" placeholder="Write your headline">
+            </div>
+          </div>
+          <div class="customizer-actions">
+            <button type="button" class="primary" id="downloadCustom">Download Photo Strip</button>
+            <button type="button" class="secondary" id="resetCustom">Reset</button>
+          </div>
+        </div>
+
+        <div class="preview-wrap">
+          <p class="preview-label">Live preview</p>
+          <canvas id="stripPreview" aria-label="Preview of your customized photo strip"></canvas>
+        </div>
+      </div>
+    </section>
+
+
   </div>
 </section>
 
@@ -415,6 +611,12 @@ const downloadBtn = $("download");
 const shareBox = $("shareBox");
 const shareLink = $("shareLink");
 const finalPhotos = $("finalPhotos");
+
+const customizer = $("customizer");
+const stripPreview = $("stripPreview");
+const downloadCustomBtn = $("downloadCustom");
+const customizerImages = [];
+
 
 const countLabel = $("countLabel");
 const roleLabel = $("roleLabel");
@@ -842,12 +1044,13 @@ async function usePhoto() {
 
       } else {
         partnerComplete = true;
-        downloadBtn.hidden = false;
+        downloadBtn.hidden = true;
 
         status.textContent =
-          "All six photos are saved. Your photobooth is complete! ♡";
+          "All six photos are saved. Customize your photo strip below! ♡";
 
         showFinalPhotos();
+        showCustomizer();
       }
     }
 
@@ -942,11 +1145,12 @@ async function refreshSession() {
     useBtn.hidden = true;
     retakeBtn.hidden = true;
 
-    downloadBtn.hidden = false;
+    downloadBtn.hidden = true;
 
     status.textContent =
-      "All six photos are saved. Your photobooth is complete! ♡";
+      "All six photos are saved. Customize your photo strip below! ♡";
 
+    showCustomizer();
     stopPolling();
     return;
   }
@@ -1003,6 +1207,172 @@ function stopPolling() {
    3 | 6
 ===================================================== */
 
+const defaultStripSettings = {
+  background:"#c3b1e1",
+  photoBorder:"#fffdfb",
+  headlineColor:"#493b35",
+  headline:"OnBooth ♡",
+  photoRadius:20,
+  stripRadius:30,
+  borderWidth:8,
+  spacing:12
+};
+
+function readStripSettings() {
+  return {
+    background:$("stripBg").value,
+    photoBorder:$("photoBorder").value,
+    headlineColor:$("headlineColor").value,
+    headline:$("stripHeadline").value || " ",
+    photoRadius:Number($("photoRadius").value),
+    stripRadius:Number($("stripRadius").value),
+    borderWidth:Number($("borderWidth").value),
+    spacing:Number($("photoSpacing").value)
+  };
+}
+
+function updateRangeLabels() {
+  $("photoRadiusValue").textContent = $("photoRadius").value + "px";
+  $("stripRadiusValue").textContent = $("stripRadius").value + "px";
+  $("borderWidthValue").textContent = $("borderWidth").value + "px";
+  $("photoSpacingValue").textContent = $("photoSpacing").value + "px";
+}
+
+function drawRoundedRect(ctx,x,y,width,height,radius) {
+  const r = Math.max(0,Math.min(radius,width/2,height/2));
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+width,y,x+width,y+height,r);
+  ctx.arcTo(x+width,y+height,x,y+height,r);
+  ctx.arcTo(x,y+height,x,y,r);
+  ctx.arcTo(x,y,x+width,y,r);
+  ctx.closePath();
+}
+
+function drawPhotoStrip(targetCanvas,settings) {
+  if (customizerImages.length !== 6) return;
+
+  const w = 400;
+  const h = 500;
+  const gap = settings.spacing;
+  const border = settings.borderWidth;
+  const pad = Math.max(20,border+12);
+  const titleH = 76;
+  const outerW = w*2 + gap + pad*2 + border*2;
+  const outerH = h*3 + gap*2 + pad*2 + titleH + border*2;
+
+  targetCanvas.width = outerW;
+  targetCanvas.height = outerH;
+
+  const c = targetCanvas.getContext("2d");
+  c.clearRect(0,0,outerW,outerH);
+
+  // Clip the whole artwork so the outer corners stay transparent in PNG.
+  c.save();
+  drawRoundedRect(c,0,0,outerW,outerH,settings.stripRadius);
+  c.clip();
+  c.fillStyle = settings.background;
+  c.fillRect(0,0,outerW,outerH);
+
+  c.fillStyle = settings.headlineColor;
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.font = "bold 28px Georgia";
+  c.fillText(settings.headline,outerW/2,titleH/2,outerW-pad*2);
+
+  const orderedImages = [
+    customizerImages[0],customizerImages[3],
+    customizerImages[1],customizerImages[4],
+    customizerImages[2],customizerImages[5]
+  ];
+
+  orderedImages.forEach((img,index) => {
+    const col = index%2;
+    const row = Math.floor(index/2);
+    const x = pad + border + col*(w+gap);
+    const y = titleH + pad + border + row*(h+gap);
+
+    if (border > 0) {
+      c.fillStyle = settings.photoBorder;
+      drawRoundedRect(
+        c,x-border,y-border,w+border*2,h+border*2,
+        settings.photoRadius+border
+      );
+      c.fill();
+    }
+
+    c.save();
+    drawRoundedRect(c,x,y,w,h,settings.photoRadius);
+    c.clip();
+    c.drawImage(img,x,y,w,h);
+    c.restore();
+  });
+
+  c.restore();
+}
+
+async function loadStripImages() {
+  const paths = [...creatorPaths,...partnerPaths];
+  if (paths.some(path => !path)) {
+    throw new Error("The strip is not complete yet. Wait until all six photos are saved.");
+  }
+
+  const loaded = await Promise.all(paths.map(path => new Promise((resolve,reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(
+      "Could not load a photo. Check that your storage bucket is public."
+    ));
+    img.src = publicPhotoUrl(path);
+  })));
+
+  customizerImages.splice(0,customizerImages.length,...loaded);
+}
+
+function refreshStripPreview() {
+  updateRangeLabels();
+  if (customizerImages.length === 6) {
+    drawPhotoStrip(stripPreview,readStripSettings());
+  }
+}
+
+function showCustomizer() {
+  customizer.style.display = "block";
+  loadStripImages()
+    .then(refreshStripPreview)
+    .catch(error => {
+      console.error("Customizer preview error:",error);
+      status.textContent = "Preview unavailable: " + error.message;
+    });
+}
+
+function applyStripTheme(theme) {
+  const themes = {
+    blush:{background:"#f0cfd2",photoBorder:"#fffaf8",headlineColor:"#704c55"},
+    lavender:{background:"#c3b1e1",photoBorder:"#fffdfb",headlineColor:"#493b6a"},
+    classic:{background:"#fff8f0",photoBorder:"#ffffff",headlineColor:"#493b35"}
+  };
+  const selected = themes[theme];
+  if (!selected) return;
+  $("stripBg").value = selected.background;
+  $("photoBorder").value = selected.photoBorder;
+  $("headlineColor").value = selected.headlineColor;
+  refreshStripPreview();
+}
+
+function resetStripCustomizer() {
+  $("stripBg").value = defaultStripSettings.background;
+  $("photoBorder").value = defaultStripSettings.photoBorder;
+  $("headlineColor").value = defaultStripSettings.headlineColor;
+  $("stripHeadline").value = defaultStripSettings.headline;
+  $("photoRadius").value = defaultStripSettings.photoRadius;
+  $("stripRadius").value = defaultStripSettings.stripRadius;
+  $("borderWidth").value = defaultStripSettings.borderWidth;
+  $("photoSpacing").value = defaultStripSettings.spacing;
+  refreshStripPreview();
+}
+
 async function downloadPhotos() {
   try {
     status.textContent = "Preparing your photo strip…";
@@ -1011,86 +1381,12 @@ async function downloadPhotos() {
       await refreshSession();
     }
 
-    const paths = [
-      ...creatorPaths,
-      ...partnerPaths
-    ];
+    await loadStripImages();
 
-    if (paths.some(path => !path)) {
-      status.textContent =
-        "The strip is not complete yet. Wait until all six photos are saved.";
-      return;
-    }
+    const output = document.createElement("canvas");
+    drawPhotoStrip(output,readStripSettings());
 
-    const images = await Promise.all(
-      paths.map(path => new Promise((resolve,reject) => {
-        const img = new Image();
-
-        img.crossOrigin = "anonymous";
-
-        img.onload = () => resolve(img);
-
-        img.onerror = () => reject(
-          new Error(
-            "Could not load a photo. Check that your storage bucket is public."
-          )
-        );
-
-        img.src = publicPhotoUrl(path);
-      }))
-    );
-
-    /*
-      Original order:
-      images[0] = creator 1
-      images[1] = creator 2
-      images[2] = creator 3
-      images[3] = partner 1
-      images[4] = partner 2
-      images[5] = partner 3
-
-      Display order:
-      1, 4, 2, 5, 3, 6
-    */
-
-    const orderedImages = [
-      images[0],images[3],
-      images[1],images[4],
-      images[2],images[5]
-    ];
-
-    const out = document.createElement("canvas");
-
-    const w = 400;
-    const h = 500;
-    const gap = 12;
-    const pad = 20;
-    const titleH = 72;
-
-    out.width = w*2 + gap + pad*2;
-    out.height = h*3 + gap*2 + pad*2 + titleH;
-
-    const c = out.getContext("2d");
-
-    c.fillStyle = "#C3B1E1";
-    c.fillRect(0,0,out.width,out.height);
-
-    c.fillStyle = "#493b35";
-    c.textAlign = "center";
-    c.font = "bold 28px Georgia";
-    c.fillText("OnBooth ♡",out.width/2,48);
-
-    orderedImages.forEach((img,index) => {
-      const col = index%2;
-      const row = Math.floor(index/2);
-
-      const x = pad + col*(w+gap);
-      const y = titleH + pad + row*(h+gap);
-
-      c.drawImage(img,x,y,w,h);
-    });
-
-    out.toBlob(blob => {
+    output.toBlob(blob => {
       if (!blob) {
         status.textContent = "Could not create the download.";
         return;
@@ -1098,16 +1394,13 @@ async function downloadPhotos() {
 
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-
       a.href = url;
-      a.download = "two-of-us-photo-strip.jpg";
+      a.download = "onbooth-photo-strip.png";
       a.click();
 
       setTimeout(() => URL.revokeObjectURL(url),1500);
-
-      status.textContent = "Your photo strip is downloaded!";
-
-    },"image/jpeg",0.95);
+      status.textContent = "Your customized photo strip is downloaded! ♡";
+    },"image/png");
 
   } catch(error) {
     console.error("Download error:",error);
@@ -1141,7 +1434,23 @@ captureBtn.onclick = capturePhoto;
 useBtn.onclick = usePhoto;
 retakeBtn.onclick = retakePhoto;
 createBtn.onclick = createShareLink;
+
 downloadBtn.onclick = downloadPhotos;
+
+[
+  "stripBg","photoBorder","headlineColor","stripHeadline",
+  "photoRadius","stripRadius","borderWidth","photoSpacing"
+].forEach(id => {
+  $(id).addEventListener("input",refreshStripPreview);
+});
+
+document.querySelectorAll("[data-theme]").forEach(button => {
+  button.addEventListener("click",() => applyStripTheme(button.dataset.theme));
+});
+
+$("resetCustom").onclick = resetStripCustomizer;
+downloadCustomBtn.onclick = downloadPhotos;
+
 
 $("copy").onclick = async () => {
   try {
