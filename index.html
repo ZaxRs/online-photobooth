@@ -143,6 +143,10 @@ footer { text-align:center; margin:20px 0 0; font-size:12px; color:#a08f85; }
   font-weight:700; letter-spacing:.08em; text-transform:uppercase;
 }
 #stripPreview { display:block; width:100%; height:auto; border-radius:8px; }
+.custom-control input[type="checkbox"] { width:auto; accent-color:#777; }
+.custom-control .hint { display:block; margin-top:5px; color:#9b8b84; font-size:10px; line-height:1.35; }
+.custom-control input[type="number"] { width:100%; min-width:0; padding:9px 10px; border:1px solid #e8ddd6; border-radius:8px; color:var(--ink); background:#fffdfb; font:13px Arial,sans-serif; }
+.film-options { border-top:1px solid #eadfd7; padding-top:12px; margin-top:4px; }
 .customizer-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:13px; }
 .customizer-actions button { flex:1; }
 
@@ -287,6 +291,42 @@ footer { text-align:center; margin:20px 0 0; font-size:12px; color:#a08f85; }
             <input type="range" id="stripRadius" min="0" max="90" value="30">
           </div>
           <div class="custom-control">
+            <label for="stripStyle">Strip design</label>
+            <select id="stripStyle">
+              <option value="film">Classic film negative</option>
+              <option value="classic">Classic photo strip</option>
+              <option value="minimal">Minimal</option>
+            </select>
+          </div>
+          <div class="custom-control">
+            <label for="filmColor">Film border color</label>
+            <input type="color" id="filmColor" value="#17151a">
+          </div>
+          <div class="custom-control">
+            <label for="sprocketColor">Sprocket color</label>
+            <input type="color" id="sprocketColor" value="#dedede">
+          </div>
+          <div class="custom-control">
+            <label for="filmRailWidth">Side border width <span class="range-value" id="filmRailWidthValue">64px</span></label>
+            <input type="range" id="filmRailWidth" min="36" max="110" value="64">
+          </div>
+          <div class="custom-control">
+            <label for="sprocketSize">Sprocket size <span class="range-value" id="sprocketSizeValue">16px</span></label>
+            <input type="range" id="sprocketSize" min="8" max="28" value="16">
+          </div>
+          <div class="custom-control">
+            <label for="sprocketSpacing">Sprocket spacing <span class="range-value" id="sprocketSpacingValue">42px</span></label>
+            <input type="range" id="sprocketSpacing" min="24" max="70" value="42">
+          </div>
+          <div class="custom-control full">
+            <label for="filmLabel">Side text</label>
+            <input type="text" id="filmLabel" maxlength="24" value="W:999-1126">
+          </div>
+          <div class="custom-control full">
+            <label><span>Film markings</span><input type="checkbox" id="filmMarkings" checked></label>
+            <span class="hint">Show the small frame numbers and vertical side text.</span>
+          </div>
+          <div class="custom-control">
             <label for="photoSpacing">Photo spacing <span class="range-value" id="photoSpacingValue">12px</span></label>
             <input type="range" id="photoSpacing" min="2" max="30" value="12">
           </div>
@@ -423,6 +463,18 @@ footer { text-align:center; margin:20px 0 0; font-size:12px; color:#a08f85; }
               <option value="left">Left</option>
               <option value="right">Right</option>
             </select>
+          </div>
+          <div class="custom-control">
+            <label for="titleLetterSpacing">Title letter spacing <span class="range-value" id="titleLetterSpacingValue">0px</span></label>
+            <input type="range" id="titleLetterSpacing" min="0" max="8" value="0">
+          </div>
+          <div class="custom-control">
+            <label for="subtitleLetterSpacing">Subtitle letter spacing <span class="range-value" id="subtitleLetterSpacingValue">0px</span></label>
+            <input type="range" id="subtitleLetterSpacing" min="0" max="6" value="0">
+          </div>
+          <div class="custom-control">
+            <label for="textTopBottom">Text spacing <span class="range-value" id="textTopBottomValue">24px</span></label>
+            <input type="range" id="textTopBottom" min="8" max="70" value="24">
           </div>
         </div>
 
@@ -831,6 +883,9 @@ const defaultStripSettings={
   subtitleColor:"#8a7770",headline:"OnBooth ♡",
   subtitle:"A little moment, kept forever",
   backgroundType:"solid",borderStyle:"solid",
+  stripStyle:"film",filmColor:"#17151a",sprocketColor:"#dedede",
+  filmRailWidth:64,sprocketSize:16,sprocketSpacing:42,
+  filmLabel:"W:999-1126",filmMarkings:true,
   photoEffect:"none",brightness:100,
   photoRadius:20,stripRadius:30,borderWidth:8,
   spacing:12,photoWidth:400,photoHeight:500,
@@ -838,7 +893,8 @@ const defaultStripSettings={
   titleStyle:"bold",subtitleStyle:"normal",
   titleSize:28,subtitleSize:14,
   titlePosition:"top",subtitlePosition:"bottom",
-  textAlign:"center"
+  textAlign:"center",titleLetterSpacing:0,subtitleLetterSpacing:0,
+  textTopBottom:24
 };
 
 function readStripSettings() {
@@ -852,6 +908,14 @@ function readStripSettings() {
     subtitle:$("stripSubtitle").value,
     backgroundType:$("backgroundType").value,
     borderStyle:$("borderStyle").value,
+    stripStyle:$("stripStyle").value,
+    filmColor:$("filmColor").value,
+    sprocketColor:$("sprocketColor").value,
+    filmRailWidth:Number($("filmRailWidth").value),
+    sprocketSize:Number($("sprocketSize").value),
+    sprocketSpacing:Number($("sprocketSpacing").value),
+    filmLabel:$("filmLabel").value,
+    filmMarkings:$("filmMarkings").checked,
     photoEffect:$("photoEffect").value,
     brightness:Number($("brightness").value),
     photoRadius:Number($("photoRadius").value),
@@ -868,7 +932,10 @@ function readStripSettings() {
     subtitleSize:Number($("subtitleSize").value),
     titlePosition:$("titlePosition").value,
     subtitlePosition:$("subtitlePosition").value,
-    textAlign:$("textAlign").value
+    textAlign:$("textAlign").value,
+    titleLetterSpacing:Number($("titleLetterSpacing").value),
+    subtitleLetterSpacing:Number($("subtitleLetterSpacing").value),
+    textTopBottom:Number($("textTopBottom").value)
   };
 }
 
@@ -876,7 +943,9 @@ function updateRangeLabels() {
   const units={
     photoRadius:"px",stripRadius:"px",borderWidth:"px",
     photoSpacing:"px",photoWidth:"px",photoHeight:"px",
-    brightness:"%",titleSize:"px",subtitleSize:"px"
+    brightness:"%",titleSize:"px",subtitleSize:"px",
+    filmRailWidth:"px",sprocketSize:"px",sprocketSpacing:"px",
+    titleLetterSpacing:"px",subtitleLetterSpacing:"px",textTopBottom:"px"
   };
   Object.entries(units).forEach(([id,unit])=>{
     $(id+"Value").textContent=$(id).value+unit;
@@ -975,42 +1044,65 @@ function effectFilter(s) {
   return filter;
 }
 
-/* NEW: SEPARATE TEXT POSITIONING */
-function getTextPositions(s,outerH,headerH,footerH) {
-  const titlePos=s.titlePosition;
-  const subtitlePos=s.subtitlePosition;
-
-  const lineGap=Math.max(s.titleSize,s.subtitleSize)+12;
-  const samePosition=titlePos===subtitlePos;
-
-  const anchors={
-    top:headerH/2,
-    middle:outerH/2,
-    bottom:outerH-footerH/2
-  };
-
-  let titleY=anchors[titlePos];
-  let subtitleY=anchors[subtitlePos];
-
-  /*
-    When both texts use the same placement,
-    automatically separate them into two lines.
-  */
-  if (samePosition) {
-    titleY-=lineGap/2;
-    subtitleY+=lineGap/2;
+/* TEXT LAYOUT: keep title and subtitle inside their own clear areas. */
+function fitCanvasFont(c,text,fontFamily,fontStyle,maxSize,minSize,maxWidth) {
+  let size=maxSize;
+  while (size>minSize) {
+    c.font=`${fontStyle} ${size}px "${fontFamily}"`;
+    if (c.measureText(text).width<=maxWidth) break;
+    size-=1;
   }
-
-  return {titleY,subtitleY};
+  return size;
 }
 
-function drawCustomText(c,text,x,y,maxWidth,s) {
-  if (!text.trim()) return;
-
+function drawCustomText(c,text,x,y,maxWidth,s,fontFamily,fontStyle,fontSize,color,letterSpacing) {
+  if (!text || !text.trim()) return;
   c.save();
+  c.fillStyle=color;
   c.textAlign=s.textAlign;
   c.textBaseline="middle";
-  c.fillText(text,x,y,maxWidth);
+  const safeWidth=Math.max(40,maxWidth);
+  const size=fitCanvasFont(c,text,fontFamily,fontStyle,fontSize,10,safeWidth);
+  c.font=`${fontStyle} ${size}px "${fontFamily}"`;
+  c.letterSpacing=`${letterSpacing || 0}px`;
+  c.fillText(text,x,y,safeWidth);
+  c.restore();
+}
+
+function getTextY(position,outerH,topArea,bottomArea,offset) {
+  if (position==="middle") return outerH/2;
+  if (position==="bottom") return outerH-bottomArea/2;
+  return topArea/2;
+}
+
+function drawFilmSprockets(c,outerW,outerH,s,rail,topArea,pad) {
+  const size=s.sprocketSize, step=s.sprocketSpacing;
+  const inset=Math.max(8,(rail-size)/2);
+  c.save();
+  c.fillStyle=s.sprocketColor;
+  for (let y=4;y<outerH-size/2;y+=step) {
+    c.fillRect(inset,y,size,size);
+    c.fillRect(outerW-inset-size,y,size,size);
+  }
+  if (s.filmMarkings) {
+    c.fillStyle="#e8e5e5";
+    c.font='12px Arial';
+    c.textAlign="center";
+    c.textBaseline="middle";
+    const label=(s.filmLabel || "").slice(0,24);
+    for (const x of [rail/2,outerW-rail/2]) {
+      c.save();
+      c.translate(x,outerH/2);
+      c.rotate(-Math.PI/2);
+      c.fillText(label,0,0,outerH*.55);
+      c.restore();
+    }
+    c.font='bold 10px Arial';
+    for (let row=0;row<3;row++) {
+      const y=topArea+pad+row*(s.photoHeight+s.spacing)+s.photoHeight/2;
+      c.fillText(String(21+row),outerW-rail/2,y);
+    }
+  }
   c.restore();
 }
 
@@ -1018,58 +1110,76 @@ function drawPhotoStrip(target,s) {
   if (customizerImages.length!==6) return;
 
   const w=s.photoWidth,h=s.photoHeight,gap=s.spacing,b=s.borderWidth;
-  const pad=Math.max(24,b+14);
-  const headerH=Math.max(100,s.titleSize+s.subtitleSize+40);
-  const footerH=Math.max(80,s.titleSize+s.subtitleSize+30);
-  const outerW=w*2+gap+pad*2+b*2;
-  const outerH=h*3+gap*2+pad*2+headerH+footerH+b*2;
+  const film=s.stripStyle==="film";
+  const rail=film?s.filmRailWidth:(s.stripStyle==="minimal"?12:Math.max(24,b+14));
+  const pad=film?Math.max(12,b+8):Math.max(24,b+14);
+  const topArea=Math.max(76,s.titleSize+s.subtitleSize+s.textTopBottom);
+  const bottomArea=Math.max(62,s.subtitleSize+s.textTopBottom);
+  const outerW=w*2+gap+pad*2+rail*2;
+  const outerH=topArea+bottomArea+h*3+gap*2+pad*2;
 
   target.width=outerW;
   target.height=outerH;
 
   const c=target.getContext("2d");
   c.clearRect(0,0,outerW,outerH);
-
   c.save();
-  drawRoundedRect(c,0,0,outerW,outerH,s.stripRadius);
+  drawRoundedRect(c,0,0,outerW,outerH,film?Math.min(s.stripRadius,12):s.stripRadius);
   c.clip();
-  drawBackground(c,outerW,outerH,s);
 
-  const textX=s.textAlign==="left"?pad:
-    s.textAlign==="right"?outerW-pad:outerW/2;
+  if (film) {
+    c.fillStyle=s.filmColor;
+    c.fillRect(0,0,outerW,outerH);
+    drawFilmSprockets(c,outerW,outerH,s,rail,topArea,pad);
+  } else {
+    drawBackground(c,outerW,outerH,s);
+    if (s.stripStyle==="classic") {
+      c.strokeStyle=s.photoBorder;
+      c.lineWidth=Math.max(1,b);
+      c.strokeRect(rail/2,rail/2,outerW-rail,outerH-rail);
+    }
+  }
 
-  const maxTextWidth=outerW-pad*2;
+  const textX=s.textAlign==="left"?rail+pad:
+    s.textAlign==="right"?outerW-rail-pad:outerW/2;
+  const maxTextWidth=outerW-rail*2-pad*2;
+  const titleY=s.titlePosition==="middle"?outerH/2:
+    s.titlePosition==="bottom"?outerH-bottomArea/2:topArea/2;
+  const subtitleY=s.subtitlePosition==="middle"?outerH/2:
+    s.subtitlePosition==="bottom"?outerH-bottomArea/2:topArea/2;
 
-  /* Calculate separate title and subtitle coordinates */
-  const positions=getTextPositions(s,outerH,headerH,footerH);
+  // Keep two text lines separated when they share the same placement.
+  const samePosition=s.titlePosition===s.subtitlePosition;
+  const lineGap=Math.max(s.titleSize,s.subtitleSize)+8;
+  const titleDrawY=samePosition?titleY-lineGap/2:titleY;
+  const subtitleDrawY=samePosition?subtitleY+lineGap/2:subtitleY;
 
-  /* TITLE */
-  c.fillStyle=s.headlineColor;
-  c.font=`${s.titleStyle} ${s.titleSize}px "${s.titleFont}"`;
-  drawCustomText(
-    c,s.headline,textX,positions.titleY,maxTextWidth,s
-  );
+  drawCustomText(c,s.headline,textX,titleDrawY,maxTextWidth,s,
+    s.titleFont,s.titleStyle,s.titleSize,s.headlineColor,s.titleLetterSpacing);
+  drawCustomText(c,s.subtitle,textX,subtitleDrawY,maxTextWidth,s,
+    s.subtitleFont,s.subtitleStyle,s.subtitleSize,s.subtitleColor,s.subtitleLetterSpacing);
 
-  /* SUBTITLE */
-  c.fillStyle=s.subtitleColor;
-  c.font=`${s.subtitleStyle} ${s.subtitleSize}px "${s.subtitleFont}"`;
-  drawCustomText(
-    c,s.subtitle,textX,positions.subtitleY,maxTextWidth,s
-  );
-
-  /* PHOTO ORDER: 1 4 / 2 5 / 3 6 */
+  /* Preserve the established six-photo order: 1 4 / 2 5 / 3 6. */
   const ordered=[
     customizerImages[0],customizerImages[3],
     customizerImages[1],customizerImages[4],
     customizerImages[2],customizerImages[5]
   ];
-
+  const photoTop=topArea+pad;
   ordered.forEach((img,index)=>{
     const col=index%2,row=Math.floor(index/2);
-    const x=pad+b+col*(w+gap);
-    const y=headerH+pad+b+row*(h+gap);
+    const x=rail+pad+col*(w+gap);
+    const y=photoTop+row*(h+gap);
 
-    drawCustomBorder(c,x,y,w,h,s);
+    if (film) {
+      c.fillStyle=s.photoBorder;
+      c.fillRect(x-1,y-1,w+2,h+2);
+    } else if (s.stripStyle==="classic") {
+      c.fillStyle=s.photoBorder;
+      c.fillRect(x-b,y-b,w+b*2,h+b*2);
+    } else {
+      drawCustomBorder(c,x,y,w,h,s);
+    }
 
     c.save();
     drawRoundedRect(c,x,y,w,h,s.photoRadius);
@@ -1079,7 +1189,6 @@ function drawPhotoStrip(target,s) {
     c.filter="none";
     c.restore();
   });
-
   c.restore();
 }
 
@@ -1155,6 +1264,10 @@ function resetStripCustomizer() {
     subtitle:"stripSubtitle",
     backgroundType:"backgroundType",
     borderStyle:"borderStyle",
+    stripStyle:"stripStyle",filmColor:"filmColor",
+    sprocketColor:"sprocketColor",filmRailWidth:"filmRailWidth",
+    sprocketSize:"sprocketSize",sprocketSpacing:"sprocketSpacing",
+    filmLabel:"filmLabel",filmMarkings:"filmMarkings",
     photoEffect:"photoEffect",
     brightness:"brightness",
     photoRadius:"photoRadius",
@@ -1171,11 +1284,15 @@ function resetStripCustomizer() {
     subtitleSize:"subtitleSize",
     titlePosition:"titlePosition",
     subtitlePosition:"subtitlePosition",
-    textAlign:"textAlign"
+    textAlign:"textAlign",
+    titleLetterSpacing:"titleLetterSpacing",
+    subtitleLetterSpacing:"subtitleLetterSpacing",
+    textTopBottom:"textTopBottom"
   };
 
   Object.entries(defaultStripSettings).forEach(([key,value])=>{
-    $(ids[key]).value=value;
+    if (key==="filmMarkings") $(ids[key]).checked=value;
+    else $(ids[key]).value=value;
   });
 
   refreshStripPreview();
@@ -1237,10 +1354,13 @@ downloadBtn.onclick=downloadPhotos;
 [
   "stripBg","gradientColor","photoBorder","headlineColor","subtitleColor",
   "stripHeadline","stripSubtitle","backgroundType","borderStyle",
+  "stripStyle","filmColor","sprocketColor","filmRailWidth","sprocketSize",
+  "sprocketSpacing","filmLabel","filmMarkings",
   "photoEffect","brightness","photoRadius","stripRadius","borderWidth",
   "photoSpacing","photoWidth","photoHeight",
   "titleFont","subtitleFont","titleStyle","subtitleStyle",
-  "titleSize","subtitleSize","titlePosition","subtitlePosition","textAlign"
+  "titleSize","subtitleSize","titlePosition","subtitlePosition","textAlign",
+  "titleLetterSpacing","subtitleLetterSpacing","textTopBottom"
 ].forEach(id=>{
   $(id).addEventListener("input",refreshStripPreview);
   $(id).addEventListener("change",refreshStripPreview);
