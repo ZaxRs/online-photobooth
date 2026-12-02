@@ -365,18 +365,38 @@ async function savePartnerPhoto() {
 
 async function downloadPhotos() {
   try {
-    status.textContent = "Preparing your photobooth...";
+    status.textContent = "Loading your photos...";
 
-    // Make sure both photos have finished loading.
-    await Promise.all([
-      firstPhoto.decode(),
-      secondPhoto.decode()
-    ]);
+    // Get the latest session data from Supabase.
+    const data = await rpc("get_photobooth_session", {
+      p_id: sessionId
+    });
 
-    if (!firstPhoto.naturalWidth || !secondPhoto.naturalWidth) {
-      throw new Error("Both photos must be loaded first.");
+    if (!data || !data.creator_photo || !data.partner_photo) {
+      status.textContent =
+        "Your photobooth isn't complete yet. Wait for the other person to take their photo.";
+      return;
     }
 
+    // Load both images with permission to use them in a canvas.
+    function loadImage(path) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("Could not load a photo."));
+
+        img.src = publicPhotoUrl(path);
+      });
+    }
+
+    const [photo1, photo2] = await Promise.all([
+      loadImage(data.creator_photo),
+      loadImage(data.partner_photo)
+    ]);
+
+    // Create the final combined photobooth image.
     const output = document.createElement("canvas");
     const width = 600;
     const height = 750;
@@ -386,21 +406,12 @@ async function downloadPhotos() {
 
     const context = output.getContext("2d");
 
-    // White background.
     context.fillStyle = "#ffffff";
     context.fillRect(0, 0, output.width, output.height);
 
-    // Draw both photos.
-    context.drawImage(firstPhoto, 0, 0, width, height);
-    context.drawImage(
-      secondPhoto,
-      width,
-      0,
-      width,
-      height
-    );
+    context.drawImage(photo1, 0, 0, width, height);
+    context.drawImage(photo2, width, 0, width, height);
 
-    // Export the combined image.
     output.toBlob(blob => {
       if (!blob) {
         status.textContent = "Could not create the image.";
@@ -417,15 +428,15 @@ async function downloadPhotos() {
       link.click();
       link.remove();
 
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
 
       status.textContent = "Your photobooth is downloaded!";
     }, "image/jpeg", 0.95);
 
   } catch (error) {
-    status.textContent =
-      "Download failed. Make sure both photos are loaded.";
     console.error(error);
+    status.textContent =
+      "Download failed. Please check that both photos are saved and try again.";
   }
 }
 
