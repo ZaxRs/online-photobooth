@@ -363,29 +363,70 @@ async function savePartnerPhoto() {
   partnerBtn.hidden = true;
 }
 
-function downloadPhotos() {
-  const output = document.createElement("canvas");
-  const images = [firstPhoto, secondPhoto];
-  const width = 600;
-  const height = 750;
+async function downloadPhotos() {
+  try {
+    status.textContent = "Preparing your photobooth...";
 
-  output.width = width * 2;
-  output.height = height;
+    // Make sure both photos have finished loading.
+    await Promise.all([
+      firstPhoto.decode(),
+      secondPhoto.decode()
+    ]);
 
-  const context = output.getContext("2d");
-  context.fillStyle = "#ffffff";
-  context.fillRect(0, 0, output.width, output.height);
-
-  images.forEach((img, i) => {
-    if (img.complete && img.naturalWidth) {
-      context.drawImage(img, i * width, 0, width, height);
+    if (!firstPhoto.naturalWidth || !secondPhoto.naturalWidth) {
+      throw new Error("Both photos must be loaded first.");
     }
-  });
 
-  const link = document.createElement("a");
-  link.download = "two-of-us.jpg";
-  link.href = output.toDataURL("image/jpeg", 0.9);
-  link.click();
+    const output = document.createElement("canvas");
+    const width = 600;
+    const height = 750;
+
+    output.width = width * 2;
+    output.height = height;
+
+    const context = output.getContext("2d");
+
+    // White background.
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, output.width, output.height);
+
+    // Draw both photos.
+    context.drawImage(firstPhoto, 0, 0, width, height);
+    context.drawImage(
+      secondPhoto,
+      width,
+      0,
+      width,
+      height
+    );
+
+    // Export the combined image.
+    output.toBlob(blob => {
+      if (!blob) {
+        status.textContent = "Could not create the image.";
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "two-of-us-photobooth.jpg";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      URL.revokeObjectURL(url);
+
+      status.textContent = "Your photobooth is downloaded!";
+    }, "image/jpeg", 0.95);
+
+  } catch (error) {
+    status.textContent =
+      "Download failed. Make sure both photos are loaded.";
+    console.error(error);
+  }
 }
 
 startBtn.onclick = async () => {
