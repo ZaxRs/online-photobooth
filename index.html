@@ -1254,11 +1254,43 @@ $("resetCustom").onclick=resetStripCustomizer;
 downloadCustomBtn.onclick=downloadPhotos;
 
 $("copy").onclick=async()=>{
+  const link=shareLink.textContent.trim();
+
+  if (!link) {
+    status.textContent="No sharing link is available to copy yet.";
+    return;
+  }
+
   try {
-    await navigator.clipboard.writeText(shareLink.textContent);
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(link);
+    } else {
+      throw new Error("Clipboard API unavailable");
+    }
     status.textContent="Link copied!";
   } catch {
-    status.textContent="Copy failed. Select and copy the link above.";
+    let copySucceeded=false;
+    const fallback=document.createElement("textarea");
+    fallback.value=link;
+    fallback.setAttribute("readonly","");
+    fallback.style.position="fixed";
+    fallback.style.left="-9999px";
+    fallback.style.top="0";
+    document.body.appendChild(fallback);
+    fallback.focus();
+    fallback.select();
+    fallback.setSelectionRange(0,fallback.value.length);
+
+    try {
+      copySucceeded=document.execCommand("copy");
+    } catch {
+      copySucceeded=false;
+    }
+
+    fallback.remove();
+    status.textContent=copySucceeded
+      ?"Link copied!"
+      :"Copy failed. Please select and copy the link above.";
   }
 };
 
