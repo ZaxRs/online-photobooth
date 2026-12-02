@@ -5,77 +5,328 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OnBooth | Online Photobooth</title>
+
 <style>
-:root{--ink:#493b35;--muted:#8a7770;--paper:#fffdfb;--cream:#f9f4ee;--pink:#e9c9c7;--line:#eadfd7}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;padding:24px 16px 32px}
-main{max-width:1000px;margin:auto}
-header{text-align:center;margin:0 auto 22px}
-h1{font:clamp(32px,5vw,48px) Georgia,serif;margin:4px 0 8px}
-header p{color:var(--muted);line-height:1.5;margin:0}
-.booth{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:18px;align-items:start;background:var(--paper);padding:18px;border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 36px #493b3512}
-.strip-panel{min-width:0}
-.strip-title{font:20px Georgia,serif;margin:4px 0 6px}
-.strip-help{font-size:12px;color:var(--muted);line-height:1.4;margin:0 0 12px}
-.strip{display:grid;grid-template-columns:1fr;gap:9px}
-.slot{position:relative;aspect-ratio:4/5;background:#f2e8e2;border:2px dashed #d9c8be;border-radius:9px;overflow:hidden;display:grid;place-items:center;color:#a28f84;font-size:12px;text-align:center}
-.slot img{width:100%;height:100%;object-fit:cover;display:block}
-.slot .slot-label{position:absolute;left:5px;bottom:5px;background:#fffdf0df;border-radius:5px;padding:3px 5px;font-size:10px;color:var(--ink)}
-.slot.filled{border-style:solid;border-color:var(--pink)}
-.work-area{min-width:0}
-.camera-frame{background:#f7eae6;padding:12px;border:1px solid #e6cfca;border-radius:18px}
-.camera-window{position:relative;aspect-ratio:4/5;max-height:68vh;margin:auto;overflow:hidden;background:#e8ddd6;border:8px solid #fffdfb;border-radius:12px;box-shadow:0 2px 8px #493b3515}
-video,canvas{width:100%;height:100%;object-fit:cover;display:block}
-video{transform:scaleX(-1)}
-canvas{display:none}
-#placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);line-height:1.5}
-.frame-caption{text-align:center;font:italic 14px Georgia,serif;color:#9b7e77;margin:10px 0 0}
-.progress{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:14px 2px 8px;font-size:13px;color:var(--muted)}
-.progress strong{color:var(--ink)}
-.progress-track{height:5px;background:#f0e5df;border-radius:20px;overflow:hidden;margin:0 2px 12px}
-.progress-fill{height:100%;width:0;background:#c68f8c;transition:width .2s}
-#status{font-size:13px;line-height:1.45;min-height:20px;color:var(--muted);margin:10px 2px;text-align:center}
-.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
-button{border:0;border-radius:30px;padding:12px 17px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;transition:transform .12s,opacity .12s}
-button:active{transform:scale(.98)}
-button:disabled{opacity:.42;cursor:not-allowed}
-.primary{background:var(--ink);color:white}
-.secondary{background:#f1e8e1;color:var(--ink)}
-[hidden]{display:none!important}
-#shareBox{display:none;margin-top:16px;padding:14px;background:var(--cream);border-radius:12px;overflow-wrap:anywhere;text-align:center}
-#shareLink{font-size:12px}
-#finalPhotos{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
-#finalPhotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border:5px solid white;border-radius:8px}
-footer{text-align:center;margin:20px 0 0;font-size:12px;color:#a08f85}
-@media(max-width:700px){
- body{padding:16px 10px 24px}
- .booth{grid-template-columns:1fr;gap:16px;padding:12px;border-radius:18px}
- .work-area{grid-row:1}
- .strip-panel{grid-row:2}
- .strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
- .slot{font-size:10px;border-radius:6px}
- .slot .slot-label{font-size:8px;left:2px;bottom:2px;padding:2px 3px}
- .strip-title{text-align:center}
- .strip-help{text-align:center;margin-bottom:8px}
- .camera-window{max-height:none}
+:root {
+  --ink:#493b35;
+  --muted:#8a7770;
+  --paper:#fffdfb;
+  --cream:#f9f4ee;
+  --pink:#e9c9c7;
+  --line:#eadfd7;
 }
-@media(min-width:701px) and (max-width:900px){
- .booth{grid-template-columns:minmax(145px,190px) minmax(0,1fr);gap:14px;padding:14px}
- .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+  padding:24px 16px 32px;
+}
+
+main { max-width:1000px; margin:auto; }
+
+header {
+  text-align:center;
+  margin:0 auto 22px;
+}
+
+h1 {
+  font:clamp(32px,5vw,48px) Georgia,serif;
+  margin:4px 0 8px;
+}
+
+header p {
+  color:var(--muted);
+  line-height:1.5;
+  margin:0;
+}
+
+.booth {
+  display:grid;
+  grid-template-columns:minmax(150px,220px) minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+  background:var(--paper);
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:0 12px 36px #493b3512;
+}
+
+.strip-panel { min-width:0; }
+
+.strip-title {
+  font:20px Georgia,serif;
+  margin:4px 0 6px;
+}
+
+.strip-help {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.4;
+  margin:0 0 12px;
+}
+
+.strip {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:9px;
+}
+
+.slot {
+  position:relative;
+  aspect-ratio:4/5;
+  background:#f2e8e2;
+  border:2px dashed #d9c8be;
+  border-radius:9px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  color:#a28f84;
+  font-size:12px;
+  text-align:center;
+}
+
+.slot img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.slot .slot-label {
+  position:absolute;
+  left:5px;
+  bottom:5px;
+  background:#fffdf0df;
+  border-radius:5px;
+  padding:3px 5px;
+  font-size:10px;
+  color:var(--ink);
+}
+
+.slot.filled {
+  border-style:solid;
+  border-color:var(--pink);
+}
+
+.work-area { min-width:0; }
+
+.camera-frame {
+  background:#f7eae6;
+  padding:12px;
+  border:1px solid #e6cfca;
+  border-radius:18px;
+}
+
+.camera-window {
+  position:relative;
+  aspect-ratio:4/5;
+  max-height:68vh;
+  margin:auto;
+  overflow:hidden;
+  background:#e8ddd6;
+  border:8px solid #fffdfb;
+  border-radius:12px;
+  box-shadow:0 2px 8px #493b3515;
+}
+
+video,canvas {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+video { transform:scaleX(-1); }
+canvas { display:none; }
+
+#placeholder {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:24px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.frame-caption {
+  text-align:center;
+  font:italic 14px Georgia,serif;
+  color:#9b7e77;
+  margin:10px 0 0;
+}
+
+.progress {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+  margin:14px 2px 8px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.progress strong { color:var(--ink); }
+
+.progress-track {
+  height:5px;
+  background:#f0e5df;
+  border-radius:20px;
+  overflow:hidden;
+  margin:0 2px 12px;
+}
+
+.progress-fill {
+  height:100%;
+  width:0;
+  background:#c68f8c;
+  transition:width .2s;
+}
+
+#status {
+  font-size:13px;
+  line-height:1.45;
+  min-height:20px;
+  color:var(--muted);
+  margin:10px 2px;
+  text-align:center;
+}
+
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+}
+
+button {
+  border:0;
+  border-radius:30px;
+  padding:12px 17px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  min-height:42px;
+  transition:transform .12s,opacity .12s;
+}
+
+button:active { transform:scale(.98); }
+button:disabled { opacity:.42; cursor:not-allowed; }
+
+.primary { background:var(--ink); color:white; }
+.secondary { background:#f1e8e1; color:var(--ink); }
+
+[hidden] { display:none!important; }
+
+#shareBox {
+  display:none;
+  margin-top:16px;
+  padding:14px;
+  background:var(--cream);
+  border-radius:12px;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+
+#shareLink { font-size:12px; }
+
+/* FINAL PREVIEW: TWO COLUMNS, THREE ROWS */
+#finalPhotos {
+  display:none;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:16px;
+}
+
+#finalPhotos img,
+#finalPhotos .empty-photo {
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border:5px solid white;
+  border-radius:8px;
+}
+
+#finalPhotos .empty-photo {
+  background:#f2e8e2;
+  display:grid;
+  place-items:center;
+  color:#a28f84;
+  font-size:13px;
+}
+
+footer {
+  text-align:center;
+  margin:20px 0 0;
+  font-size:12px;
+  color:#a08f85;
+}
+
+@media(max-width:700px) {
+  body { padding:16px 10px 24px; }
+
+  .booth {
+    grid-template-columns:1fr;
+    gap:16px;
+    padding:12px;
+    border-radius:18px;
+  }
+
+  .work-area { grid-row:1; }
+  .strip-panel { grid-row:2; }
+
+  .strip {
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:6px;
+  }
+
+  .slot { font-size:10px; border-radius:6px; }
+
+  .slot .slot-label {
+    font-size:8px;
+    left:2px;
+    bottom:2px;
+    padding:2px 3px;
+  }
+
+  .strip-title,.strip-help { text-align:center; }
+  .strip-help { margin-bottom:8px; }
+  .camera-window { max-height:none; }
+}
+
+@media(min-width:701px) and (max-width:900px) {
+  .booth {
+    grid-template-columns:minmax(145px,190px) minmax(0,1fr);
+    gap:14px;
+    padding:14px;
+  }
+
+  .strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
   <h1>OnBooth</h1>
   <p>A little photobooth for two people,<br>even when you're far apart.</p>
 </header>
 
 <section class="booth">
+
   <aside class="strip-panel">
     <h2 class="strip-title">Your photo strip ♡</h2>
     <p class="strip-help">Three shots each. Your photos appear here as you take them.</p>
+
     <div class="strip" id="strip" aria-live="polite">
       <div class="slot" data-slot="0">Shot 1<div class="slot-label">You · 1</div></div>
       <div class="slot" data-slot="1">Shot 2<div class="slot-label">You · 2</div></div>
@@ -87,11 +338,14 @@ footer{text-align:center;margin:20px 0 0;font-size:12px;color:#a08f85}
   </aside>
 
   <div class="work-area">
+
     <div class="camera-frame">
       <div class="camera-window">
         <video id="camera" autoplay playsinline muted></video>
         <canvas id="canvas"></canvas>
-        <div id="placeholder">Open the camera to start your<br>three-photo photobooth.</div>
+        <div id="placeholder">
+          Open the camera to start your<br>three-photo photobooth.
+        </div>
       </div>
       <p class="frame-caption">A little moment, kept forever</p>
     </div>
@@ -100,7 +354,11 @@ footer{text-align:center;margin:20px 0 0;font-size:12px;color:#a08f85}
       <span id="roleLabel">Your turn</span>
       <strong id="countLabel">0 of 3 photos</strong>
     </div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
     <p id="status">Ready to make a memory?</p>
 
     <div class="controls">
@@ -117,25 +375,28 @@ footer{text-align:center;margin:20px 0 0;font-size:12px;color:#a08f85}
       <p id="shareLink"></p>
       <button class="secondary" id="copy">Copy Link</button>
     </div>
+
     <div id="finalPhotos"></div>
+
   </div>
 </section>
+
 <footer>Made for two, wherever you are ♡</footer>
 </main>
 
 <script>
-/* =========================================================
-   SUPABASE SETTINGS
-   Paste your existing publishable key below.
-   Do not use a service-role key here.
-========================================================= */
+/* =====================================================
+   SUPABASE CONFIGURATION
+===================================================== */
+
 const SUPABASE_URL = "https://ecalcvfgzkqlhoprtvmm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_1GUTucQ728BY3ZhL2N-Cyw_JEu6_Mna";
 const BUCKET = "photobooth-photos";
 
-/* =========================================================
-   ELEMENTS AND SESSION STATE
-========================================================= */
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
 const $ = id => document.getElementById(id);
 
 const camera = $("camera");
@@ -162,21 +423,30 @@ const progressFill = $("progressFill");
 const sessionId = new URLSearchParams(location.search).get("id");
 const role = sessionId ? "partner" : "creator";
 
+/* =====================================================
+   STATE
+===================================================== */
+
 let stream = null;
 let pendingBlob = null;
+
 let shotIndex = 0;
-let creatorPaths = [null, null, null];
-let partnerPaths = [null, null, null];
+
+let creatorPaths = [null,null,null];
+let partnerPaths = [null,null,null];
 
 let currentSessionId = sessionId || null;
+
 let busy = false;
 let creatorComplete = false;
 let partnerComplete = false;
+
 let pollTimer = null;
 
-/* =========================================================
-   API HELPERS
-========================================================= */
+/* =====================================================
+   SUPABASE API
+===================================================== */
+
 async function api(path, options = {}) {
   const response = await fetch(SUPABASE_URL + path, {
     ...options,
@@ -188,8 +458,9 @@ async function api(path, options = {}) {
   });
 
   if (!response.ok) {
-    const message = await response.text();
-    throw new Error(`Supabase error (${response.status}): ${message}`);
+    throw new Error(
+      `Supabase error (${response.status}): ${await response.text()}`
+    );
   }
 
   if (response.status === 204) return null;
@@ -200,13 +471,12 @@ async function api(path, options = {}) {
 
 async function rpc(name, body = {}) {
   return api("/rest/v1/rpc/" + name, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(body)
   });
 }
 
-/* Handles common Supabase RPC return formats. */
 function extractId(result) {
   if (typeof result === "string") return result;
 
@@ -225,15 +495,13 @@ function extractId(result) {
   return null;
 }
 
-/* =========================================================
-   PHOTO STORAGE
-   x-upsert prevents 409 duplicate-path errors on retries.
-========================================================= */
+/* =====================================================
+   STORAGE UPLOAD
+===================================================== */
+
 function publicPhotoUrl(path) {
-  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path
-    .split("/")
-    .map(encodeURIComponent)
-    .join("/")}`;
+  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/` +
+    path.split("/").map(encodeURIComponent).join("/");
 }
 
 async function uploadBlob(id, roleName, index, blob) {
@@ -242,19 +510,17 @@ async function uploadBlob(id, roleName, index, blob) {
   const path = `${id}/${roleName}-${index + 1}.jpg`;
 
   const response = await fetch(
-    `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path
-      .split("/")
-      .map(encodeURIComponent)
-      .join("/")}`,
+    `${SUPABASE_URL}/storage/v1/object/${BUCKET}/` +
+    path.split("/").map(encodeURIComponent).join("/"),
     {
-      method: "POST",
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: "Bearer " + SUPABASE_KEY,
-        "Content-Type": "image/jpeg",
-        "x-upsert": "true"
+      method:"POST",
+      headers:{
+        apikey:SUPABASE_KEY,
+        Authorization:"Bearer " + SUPABASE_KEY,
+        "Content-Type":"image/jpeg",
+        "x-upsert":"true"
       },
-      body: blob
+      body:blob
     }
   );
 
@@ -267,21 +533,22 @@ async function uploadBlob(id, roleName, index, blob) {
   return path;
 }
 
-/* =========================================================
+/* =====================================================
    CAMERA
-========================================================= */
+===================================================== */
+
 async function openCamera() {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error("Camera access is not supported in this browser.");
   }
 
   if (role === "partner" && !creatorComplete) {
-    throw new Error("Wait until the first person has saved all three photos.");
+    throw new Error("Wait until the first person finishes all three photos.");
   }
 
   stream = await navigator.mediaDevices.getUserMedia({
-    video: { facingMode: "user" },
-    audio: false
+    video:{facingMode:"user"},
+    audio:false
   });
 
   camera.srcObject = stream;
@@ -304,8 +571,9 @@ function capturePhoto() {
 
   const width = camera.videoWidth;
   const height = camera.videoHeight;
-  const targetRatio = 4 / 5;
-  const sourceRatio = width / height;
+
+  const targetRatio = 4/5;
+  const sourceRatio = width/height;
 
   let cropWidth = width;
   let cropHeight = height;
@@ -317,23 +585,26 @@ function capturePhoto() {
   }
 
   const zoom = 1.15;
+
   cropWidth /= zoom;
   cropHeight /= zoom;
 
-  const cropX = (width - cropWidth) / 2;
-  const cropY = (height - cropHeight) / 2;
+  const cropX = (width-cropWidth)/2;
+  const cropY = (height-cropHeight)/2;
 
   canvas.width = 600;
   canvas.height = 750;
 
   ctx.save();
-  ctx.translate(canvas.width, 0);
-  ctx.scale(-1, 1);
+  ctx.translate(canvas.width,0);
+  ctx.scale(-1,1);
+
   ctx.drawImage(
     camera,
-    cropX, cropY, cropWidth, cropHeight,
-    0, 0, canvas.width, canvas.height
+    cropX,cropY,cropWidth,cropHeight,
+    0,0,canvas.width,canvas.height
   );
+
   ctx.restore();
 
   canvas.toBlob(blob => {
@@ -343,6 +614,7 @@ function capturePhoto() {
     }
 
     pendingBlob = blob;
+
     camera.style.display = "none";
     canvas.style.display = "block";
 
@@ -351,98 +623,142 @@ function capturePhoto() {
     retakeBtn.hidden = false;
 
     status.textContent =
-      `Shot ${shotIndex + 1} is ready. Use it or retake it.`;
-  }, "image/jpeg", 0.9);
+      `Shot ${shotIndex+1} is ready. Use it or retake it.`;
+
+  },"image/jpeg",0.9);
 }
 
 function retakePhoto() {
   if (busy) return;
 
   pendingBlob = null;
+
   canvas.style.display = "none";
   camera.style.display = "block";
 
   useBtn.hidden = true;
   retakeBtn.hidden = true;
+
   captureBtn.hidden = false;
   captureBtn.disabled = false;
 
-  status.textContent = `Retake shot ${shotIndex + 1}.`;
+  status.textContent = `Retake shot ${shotIndex+1}.`;
 }
 
-/* =========================================================
-   PHOTO STRIP AND PROGRESS
-========================================================= */
+/* =====================================================
+   PROGRESS
+===================================================== */
+
 function updateProgress() {
   countLabel.textContent = `${shotIndex} of 3 photos`;
-  progressFill.style.width = `${(shotIndex / 3) * 100}%`;
+
+  progressFill.style.width =
+    `${shotIndex/3*100}%`;
+
   roleLabel.textContent =
     role === "creator" ? "Your turn" : "Partner's turn";
 }
 
-function setSlot(index, url, label) {
+/* =====================================================
+   LEFT PHOTO STRIP
+===================================================== */
+
+function setSlot(index,path,label) {
   const slot = document.querySelector(`[data-slot="${index}"]`);
   if (!slot) return;
 
   slot.innerHTML = "";
 
-  const img = document.createElement("img");
-  img.src = url;
-  img.alt = label;
+  if (path) {
+    const img = document.createElement("img");
+    img.src = publicPhotoUrl(path);
+    img.alt = label;
+    slot.appendChild(img);
+  } else {
+    slot.textContent = `Shot ${index+1}`;
+  }
 
   const tag = document.createElement("span");
   tag.className = "slot-label";
   tag.textContent = label;
 
-  slot.append(img, tag);
-  slot.classList.add("filled");
+  slot.appendChild(tag);
+
+  if (path) {
+    slot.classList.add("filled");
+  } else {
+    slot.classList.remove("filled");
+  }
 }
 
 function renderSlots() {
-  creatorPaths.forEach((path, i) => {
-    if (path) setSlot(i, publicPhotoUrl(path), `You · ${i + 1}`);
+  creatorPaths.forEach((path,i) => {
+    setSlot(i,path,`You · ${i+1}`);
   });
 
-  partnerPaths.forEach((path, i) => {
-    if (path) setSlot(i + 3, publicPhotoUrl(path), `Partner · ${i + 1}`);
+  partnerPaths.forEach((path,i) => {
+    setSlot(i+3,path,`Partner · ${i+1}`);
   });
 }
+
+/* =====================================================
+   FINAL PREVIEW
+   ORDER:
+   1 | 4
+   2 | 5
+   3 | 6
+===================================================== */
 
 function showFinalPhotos() {
   finalPhotos.innerHTML = "";
 
-  [...creatorPaths, ...partnerPaths].filter(Boolean).forEach((path, i) => {
-    const img = document.createElement("img");
-    img.src = publicPhotoUrl(path);
-    img.alt = `Photobooth shot ${i + 1}`;
-    finalPhotos.appendChild(img);
+  const orderedPaths = [
+    creatorPaths[0],partnerPaths[0],
+    creatorPaths[1],partnerPaths[1],
+    creatorPaths[2],partnerPaths[2]
+  ];
+
+  orderedPaths.forEach((path,index) => {
+    if (path) {
+      const img = document.createElement("img");
+      img.src = publicPhotoUrl(path);
+      img.alt = `Photo ${index+1}`;
+      finalPhotos.appendChild(img);
+    } else {
+      const empty = document.createElement("div");
+      empty.className = "empty-photo";
+      empty.textContent = `Photo ${index+1}`;
+      finalPhotos.appendChild(empty);
+    }
   });
 
   finalPhotos.style.display = "grid";
 }
 
-/* =========================================================
+/* =====================================================
    SAVE PHOTO
-========================================================= */
+===================================================== */
+
 async function usePhoto() {
   if (!pendingBlob || busy || shotIndex >= 3) return;
 
   busy = true;
+
   useBtn.disabled = true;
   captureBtn.disabled = true;
   retakeBtn.disabled = true;
 
-  status.textContent = `Saving shot ${shotIndex + 1}…`;
+  status.textContent = `Saving shot ${shotIndex+1}…`;
 
   try {
-    /* Create the session only once, on the creator's first save. */
     if (role === "creator" && !currentSessionId) {
       const result = await rpc("create_photobooth_session");
+
       currentSessionId = extractId(result);
 
       if (!currentSessionId) {
         throw new Error(
-          "Session creation returned no ID. Check create_photobooth_session."
+          "Session creation returned no ID. Check your create_photobooth_session SQL function."
         );
       }
     }
@@ -452,6 +768,7 @@ async function usePhoto() {
     }
 
     const savingIndex = shotIndex;
+
     const path = await uploadBlob(
       currentSessionId,
       role,
@@ -462,26 +779,25 @@ async function usePhoto() {
     let saved;
 
     if (role === "creator") {
-      saved = await rpc("save_creator_shot", {
-        p_id: currentSessionId,
-        p_index: savingIndex + 1,
-        p_path: path
+      saved = await rpc("save_creator_shot",{
+        p_id:currentSessionId,
+        p_index:savingIndex+1,
+        p_path:path
       });
     } else {
-      saved = await rpc("save_partner_shot", {
-        p_id: currentSessionId,
-        p_index: savingIndex + 1,
-        p_path: path
+      saved = await rpc("save_partner_shot",{
+        p_id:currentSessionId,
+        p_index:savingIndex+1,
+        p_path:path
       });
     }
 
     if (saved === false) {
       throw new Error(
-        "The database rejected this shot. Check the save function and try again."
+        "The database rejected this shot. Check your save function."
       );
     }
 
-    /* Update local state only after the database accepts the shot. */
     if (role === "creator") {
       creatorPaths[savingIndex] = path;
     } else {
@@ -489,14 +805,16 @@ async function usePhoto() {
     }
 
     setSlot(
-      role === "creator" ? savingIndex : savingIndex + 3,
-      publicPhotoUrl(path),
-      `${role === "creator" ? "You" : "Partner"} · ${savingIndex + 1}`
+      role === "creator" ? savingIndex : savingIndex+3,
+      path,
+      `${role === "creator" ? "You" : "Partner"} · ${savingIndex+1}`
     );
 
     pendingBlob = null;
-    shotIndex = savingIndex + 1;
+    shotIndex = savingIndex+1;
+
     updateProgress();
+    showFinalPhotos();
 
     canvas.style.display = "none";
     camera.style.display = "block";
@@ -510,7 +828,8 @@ async function usePhoto() {
       captureBtn.disabled = false;
 
       status.textContent =
-        `Shot ${shotIndex} saved. Get ready for shot ${shotIndex + 1}!`;
+        `Shot ${shotIndex} saved. Get ready for shot ${shotIndex+1}!`;
+
     } else {
       captureBtn.hidden = true;
 
@@ -520,6 +839,7 @@ async function usePhoto() {
 
         status.textContent =
           "All three of your photos are saved! Create a sharing link for your person.";
+
       } else {
         partnerComplete = true;
         downloadBtn.hidden = false;
@@ -530,31 +850,35 @@ async function usePhoto() {
         showFinalPhotos();
       }
     }
-  } catch (error) {
-    console.error("Photo save error:", error);
+
+  } catch(error) {
+    console.error("Photo save error:",error);
 
     status.textContent =
       "Could not save this shot: " + error.message;
 
     /*
-      Keep pendingBlob and shotIndex unchanged.
-      The user can retry without taking the photo again.
-      x-upsert allows the existing storage path to be overwritten.
+      Keep the captured photo and current shot number.
+      Press Use Photo again to retry.
     */
     useBtn.hidden = false;
     useBtn.disabled = false;
+
     retakeBtn.hidden = false;
     retakeBtn.disabled = false;
+
     captureBtn.hidden = true;
+
   } finally {
     busy = false;
     useBtn.disabled = false;
   }
 }
 
-/* =========================================================
-   SHARE LINK
-========================================================= */
+/* =====================================================
+   CREATE SHARING LINK
+===================================================== */
+
 function createShareLink() {
   if (!currentSessionId || !creatorComplete) {
     status.textContent =
@@ -569,31 +893,27 @@ function createShareLink() {
   shareBox.style.display = "block";
 
   createBtn.hidden = true;
-  downloadBtn.hidden = true;
 
   status.textContent =
     "Send this link to your person. They can take their matching three photos!";
 }
 
-/* =========================================================
-   LOAD AND REFRESH PARTNER SESSION
-========================================================= */
+/* =====================================================
+   LOAD PARTNER SESSION
+===================================================== */
+
 async function refreshSession() {
   if (!sessionId || role !== "partner") return;
 
-  const result = await rpc("get_photobooth_session", {
-    p_id: sessionId
+  const result = await rpc("get_photobooth_session",{
+    p_id:sessionId
   });
 
-  /* Some table-returning RPCs return an array with one row. */
   const data = Array.isArray(result) ? result[0] : result;
 
   if (!data || !data.creator_photo) {
     throw new Error("This photobooth link is invalid or expired.");
   }
-
-  const oldCreatorPaths = creatorPaths.join("|");
-  const oldPartnerPaths = partnerPaths.join("|");
 
   creatorPaths = [
     data.creator_photo || null,
@@ -610,12 +930,8 @@ async function refreshSession() {
   creatorComplete = creatorPaths.every(Boolean);
   partnerComplete = partnerPaths.every(Boolean);
 
-  if (
-    oldCreatorPaths !== creatorPaths.join("|") ||
-    oldPartnerPaths !== partnerPaths.join("|")
-  ) {
-    renderSlots();
-  }
+  renderSlots();
+  showFinalPhotos();
 
   if (partnerComplete) {
     shotIndex = 3;
@@ -625,12 +941,12 @@ async function refreshSession() {
     captureBtn.hidden = true;
     useBtn.hidden = true;
     retakeBtn.hidden = true;
+
     downloadBtn.hidden = false;
 
     status.textContent =
       "All six photos are saved. Your photobooth is complete! ♡";
 
-    showFinalPhotos();
     stopPolling();
     return;
   }
@@ -639,23 +955,25 @@ async function refreshSession() {
   updateProgress();
 
   if (!creatorComplete) {
-    startBtn.disabled = true;
     startBtn.hidden = false;
+    startBtn.disabled = true;
 
     status.textContent =
       "Waiting for the first person to finish their three photos…";
+
   } else {
     startBtn.disabled = false;
 
     if (!stream && !busy) {
       status.textContent =
-        "Your person has finished their three photos. Open the camera to take your matching shots!";
-    } else if (shotIndex < 3 && !busy) {
-      status.textContent =
-        `Your person has finished. Take your matching shot ${shotIndex + 1}!`;
+        "Your person has finished their three photos. Open the camera to take yours!";
     }
   }
 }
+
+/* =====================================================
+   AUTOMATIC PARTNER REFRESH
+===================================================== */
 
 function startPolling() {
   if (pollTimer) return;
@@ -665,10 +983,10 @@ function startPolling() {
 
     try {
       await refreshSession();
-    } catch (error) {
-      console.error("Session refresh error:", error);
+    } catch(error) {
+      console.error("Session refresh error:",error);
     }
-  }, 2500);
+  },2500);
 }
 
 function stopPolling() {
@@ -678,19 +996,25 @@ function stopPolling() {
   }
 }
 
-/* =========================================================
-   DOWNLOAD PHOTO STRIP
-========================================================= */
+/* =====================================================
+   DOWNLOAD: TWO COLUMNS, THREE ROWS
+   1 | 4
+   2 | 5
+   3 | 6
+===================================================== */
+
 async function downloadPhotos() {
   try {
     status.textContent = "Preparing your photo strip…";
 
-    /* Refresh first so the partner has the latest saved photos. */
     if (role === "partner") {
       await refreshSession();
     }
 
-    const paths = [...creatorPaths, ...partnerPaths];
+    const paths = [
+      ...creatorPaths,
+      ...partnerPaths
+    ];
 
     if (paths.some(path => !path)) {
       status.textContent =
@@ -699,47 +1023,71 @@ async function downloadPhotos() {
     }
 
     const images = await Promise.all(
-      paths.map(path => new Promise((resolve, reject) => {
+      paths.map(path => new Promise((resolve,reject) => {
         const img = new Image();
+
         img.crossOrigin = "anonymous";
 
         img.onload = () => resolve(img);
+
         img.onerror = () => reject(
-          new Error("Could not load a photo. Check that the storage bucket is public.")
+          new Error(
+            "Could not load a photo. Check that your storage bucket is public."
+          )
         );
 
         img.src = publicPhotoUrl(path);
       }))
     );
 
+    /*
+      Original order:
+      images[0] = creator 1
+      images[1] = creator 2
+      images[2] = creator 3
+      images[3] = partner 1
+      images[4] = partner 2
+      images[5] = partner 3
+
+      Display order:
+      1, 4, 2, 5, 3, 6
+    */
+
+    const orderedImages = [
+      images[0],images[3],
+      images[1],images[4],
+      images[2],images[5]
+    ];
+
     const out = document.createElement("canvas");
-    const w = 600;
-    const h = 750;
-    const gap = 14;
+
+    const w = 400;
+    const h = 500;
+    const gap = 12;
     const pad = 22;
     const titleH = 72;
 
-    out.width = w + pad * 2;
-    out.height = h * 3 + gap * 2 + pad * 2 + titleH;
+    out.width = w*2 + gap + pad*2;
+    out.height = h*3 + gap*2 + pad*2 + titleH;
 
     const c = out.getContext("2d");
 
     c.fillStyle = "#fffaf7";
-    c.fillRect(0, 0, out.width, out.height);
+    c.fillRect(0,0,out.width,out.height);
 
     c.fillStyle = "#493b35";
     c.textAlign = "center";
     c.font = "bold 28px Georgia";
-    c.fillText("Two of Us ♡", out.width / 2, 48);
+    c.fillText("Two of Us ♡",out.width/2,48);
 
-    images.forEach((img, i) => {
-      c.drawImage(
-        img,
-        pad,
-        titleH + pad + i * (h + gap),
-        w,
-        h
-      );
+    orderedImages.forEach((img,index) => {
+      const col = index%2;
+      const row = Math.floor(index/2);
+
+      const x = pad + col*(w+gap);
+      const y = titleH + pad + row*(h+gap);
+
+      c.drawImage(img,x,y,w,h);
     });
 
     out.toBlob(blob => {
@@ -755,20 +1103,22 @@ async function downloadPhotos() {
       a.download = "two-of-us-photo-strip.jpg";
       a.click();
 
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      setTimeout(() => URL.revokeObjectURL(url),1500);
 
       status.textContent = "Your photo strip is downloaded!";
-    }, "image/jpeg", 0.95);
 
-  } catch (error) {
-    console.error("Download error:", error);
+    },"image/jpeg",0.95);
+
+  } catch(error) {
+    console.error("Download error:",error);
     status.textContent = "Download failed: " + error.message;
   }
 }
 
-/* =========================================================
+/* =====================================================
    BUTTON EVENTS
-========================================================= */
+===================================================== */
+
 startBtn.onclick = async () => {
   try {
     startBtn.disabled = true;
@@ -777,9 +1127,11 @@ startBtn.onclick = async () => {
     await openCamera();
 
     startBtn.hidden = true;
-    status.textContent = `Ready? Take your first photo!`;
-  } catch (error) {
+    status.textContent = "Ready? Take your first photo!";
+
+  } catch(error) {
     console.error(error);
+
     startBtn.disabled = false;
     status.textContent = error.message;
   }
@@ -796,13 +1148,15 @@ $("copy").onclick = async () => {
     await navigator.clipboard.writeText(shareLink.textContent);
     status.textContent = "Link copied!";
   } catch {
-    status.textContent = "Copy failed. Select and copy the link above.";
+    status.textContent =
+      "Copy failed. Select and copy the link above.";
   }
 };
 
-/* =========================================================
+/* =====================================================
    INITIALIZE
-========================================================= */
+===================================================== */
+
 async function initialize() {
   updateProgress();
 
@@ -813,14 +1167,17 @@ async function initialize() {
     try {
       await refreshSession();
       startPolling();
-    } catch (error) {
+
+    } catch(error) {
       console.error(error);
       status.textContent = error.message;
       startBtn.disabled = true;
     }
+
   } else {
     currentSessionId = null;
-    status.textContent = "Ready to make a memory? Open the camera to begin.";
+    status.textContent =
+      "Ready to make a memory? Open the camera to begin.";
   }
 }
 
