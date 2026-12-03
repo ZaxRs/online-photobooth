@@ -429,7 +429,7 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
       </div>
     </section>
 
-<footer>Made for two, wherever you are ♡ Follow me on Instagram: @munday.rick</footer>
+<footer>Made for two, wherever you are ♡</footer>
 
 </main>
 
@@ -1292,7 +1292,7 @@ async function downloadPhotos() {
     output.height=printMargin*2+mainStrip.height;
     const printContext=output.getContext("2d");
     if (!printContext) throw new Error("Could not prepare the landscape printout.");
-    printContext.fillStyle="#f5eee5";
+    printContext.fillStyle="#000000";
     printContext.fillRect(0,0,output.width,output.height);
 
     // Main strip: full size on the left.
