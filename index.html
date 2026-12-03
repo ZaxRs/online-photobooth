@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OnBooth | Online Photobooth</title>
+<title>FarBooth | Online Photobooth</title>
 
 <style>
 :root{--ink:#493b35;--muted:#8a7770;--paper:#fffdfb;--cream:#f9f4ee;--pink:#e9c9c7;--line:#eadfd7;--accent:#c68f8c}
@@ -111,7 +111,7 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
 <body>
 <main>
 <header>
-  <h1>OnBooth</h1>
+  <h1>FarBooth</h1>
   <p>A little photobooth for two people,<br>even when you're far apart.</p>
 </header>
 
@@ -138,6 +138,7 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
         <div id="placeholder">Open the camera to start your<br>three-photo photobooth.</div>
       </div>
       <p class="frame-caption">A little moment, kept forever</p>
+      <pclass="frame-caption">Made by JZ</p>
     </div>
 
     <div class="progress">
@@ -294,7 +295,7 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
 
           <div class="custom-control full">
             <label for="stripHeadline">Title</label>
-            <input type="text" id="stripHeadline" maxlength="40" value="OnBooth ♡">
+            <input type="text" id="stripHeadline" maxlength="40" value="Farbooth ♡">
           </div>
           <div class="custom-control full">
             <label for="stripSubtitle">Subtitle</label>
@@ -832,7 +833,7 @@ function stopPolling() {
 const defaultStripSettings={
   background:"#c3b1e1",gradientColor:"#f0cfd2",
   photoBorder:"#fffdfb",headlineColor:"#493b35",
-  subtitleColor:"#8a7770",headline:"OnBooth ♡",
+  subtitleColor:"#8a7770",headline:"FarBooth ♡",
   subtitle:"A little moment, kept forever",
   backgroundType:"solid",borderStyle:"solid",
   stripStyle:"film",filmColor:"#17151a",sprocketColor:"#dedede",
@@ -1268,7 +1269,7 @@ async function downloadPhotos() {
       const url=URL.createObjectURL(blob);
       const a=document.createElement("a");
       a.href=url;
-      a.download="onbooth-photo-strip.png";
+      a.download="FarBooth-photo-strip.png";
       a.click();
 
       setTimeout(()=>URL.revokeObjectURL(url),1500);
