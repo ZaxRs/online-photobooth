@@ -14,17 +14,18 @@ header{text-align:left;margin:0 auto 22px;padding:0 4px}
 h1{font:clamp(38px,5vw,64px) Georgia,serif;letter-spacing:-1.5px;margin:0 0 8px}
 header p{color:var(--muted);line-height:1.55;margin:0;font-size:15px}
 .booth{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px);grid-template-areas:"work strip";gap:30px;align-items:start;background:#e8d8b7;padding:28px;border:2px solid #d8c39a;border-radius:4px;box-shadow:0 12px 34px #493b3510;min-height:620px}
-.strip-panel{grid-area:strip;min-width:0;padding:6px 4px}
+.strip-panel{grid-area:strip;min-width:0;padding:6px 4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.strip-title,.strip-help{grid-column:1/-1}
 .work-area{grid-area:work;min-width:0}
 .strip-title{font:25px Georgia,serif;margin:4px 0 8px;color:#76684f}
 .strip-help{font-size:13px;color:#82765f;line-height:1.5;margin:0 0 16px}
-.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:360px;margin:0 auto}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:10px;max-width:360px;margin:0 auto}
 .slot{position:relative;aspect-ratio:4/5;background:#f2e8e2;border:5px solid #fff8eb;border-radius:2px;overflow:hidden;display:grid;place-items:center;color:#a28f84;font-size:12px;text-align:center;box-shadow:0 2px 7px #493b3512}
 .slot img{width:100%;height:100%;object-fit:cover;display:block}
 .slot .slot-label{position:absolute;left:4px;bottom:4px;background:#fffdf0df;border-radius:3px;padding:3px 5px;font-size:10px;color:var(--ink)}
 .slot.filled{border-style:solid;border-color:#fff8eb}
-.camera-frame{background:#f7eae6;padding:16px;border:1px solid #e6cfca;border-radius:18px;width:min(100%,430px);margin:0 auto 0 0}
-.camera-window{position:relative;aspect-ratio:4/5;width:100%;max-height:68vh;margin:auto;overflow:hidden;background:#e8ddd6;border:8px solid #fffdfb;border-radius:8px;box-shadow:0 2px 8px #493b3515}
+.camera-frame{background:#f7eae6;padding:12px;border:1px solid #e6cfca;border-radius:18px;width:100%;max-width:320px;margin:0 auto}
+.camera-window{position:relative;aspect-ratio:4/5;width:100%;max-height:58vh;margin:auto;overflow:hidden;background:#e8ddd6;border:8px solid #fffdfb;border-radius:8px;box-shadow:0 2px 8px #493b3515}
 video,canvas{width:100%;height:100%;object-fit:cover;display:block}
 video{transform:scaleX(-1)}
 #canvas{display:none}
@@ -47,7 +48,7 @@ button:disabled{opacity:.42;cursor:not-allowed}
 #shareBox{display:none;margin-top:16px;padding:16px;background:#fffaf5;border:1px solid #eadfd7;border-radius:12px;overflow-wrap:anywhere;text-align:left;max-width:520px}
 #shareBox p:first-child{margin-top:0}
 #shareLink{font-size:12px}
-#finalPhotos{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;max-width:520px}
+#finalPhotos{display:none!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;max-width:520px}
 #finalPhotos img,#finalPhotos .empty-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border:5px solid white;border-radius:8px}
 #finalPhotos .empty-photo{background:#f2e8e2;display:grid;place-items:center;color:#a28f84;font-size:13px}
 footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
@@ -80,9 +81,10 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
 @media(max-width:800px){
  body{padding:22px 14px 30px}
  .booth{grid-template-columns:1fr;grid-template-areas:"work" "strip";gap:22px;padding:18px;min-height:0}
- .camera-frame{width:min(100%,430px);margin:0 auto}
+ .camera-frame{width:min(100%,320px);margin:0 auto}
  .strip-panel{padding:4px 0}
- .strip{max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .strip-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip{max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column}
  .strip-title,.strip-help{text-align:center}
  .strip-help{margin-bottom:12px}
  .progress,.progress-track,#status,.controls,#shareBox,#finalPhotos{max-width:100%}
@@ -96,6 +98,7 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
  body{padding:16px 10px 24px}
  header{margin-bottom:16px}
  .booth{padding:12px;gap:18px}
+ .strip-panel{grid-template-columns:1fr}
  .customizer-controls{grid-template-columns:1fr}
  .custom-control.full{grid-column:auto}
  .customizer-actions{flex-direction:column}
@@ -116,6 +119,14 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
   <aside class="strip-panel">
     <h2 class="strip-title">Your photo strip ♡</h2>
     <p class="strip-help">Three shots each. Your photos appear here as you take them.</p>
+    <div class="camera-frame">
+      <div class="camera-window">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+        <div id="placeholder">Open the camera to start your<br>three-photo photobooth.</div>
+      </div>
+      <p class="frame-caption">A little moment, kept forever</p>
+    </div>
     <div class="strip" id="strip" aria-live="polite">
       <div class="slot" data-slot="0">Shot 1<div class="slot-label">You · 1</div></div>
       <div class="slot" data-slot="1">Shot 2<div class="slot-label">You · 2</div></div>
@@ -127,14 +138,7 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
   </aside>
 
   <div class="work-area">
-    <div class="camera-frame">
-      <div class="camera-window">
-        <video id="camera" autoplay playsinline muted></video>
-        <canvas id="canvas"></canvas>
-        <div id="placeholder">Open the camera to start your<br>three-photo photobooth.</div>
-      </div>
-      <p class="frame-caption">A little moment, kept forever</p>
-    </div>
+
 
     <div class="progress">
       <span id="roleLabel">Your turn</span>
