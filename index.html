@@ -14,18 +14,19 @@ header{text-align:left;margin:0 auto 22px;padding:0 4px}
 h1{font:clamp(38px,5vw,64px) Georgia,serif;letter-spacing:-1.5px;margin:0 0 8px}
 header p{color:var(--muted);line-height:1.55;margin:0;font-size:15px}
 .booth{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px);grid-template-areas:"work strip";gap:30px;align-items:start;background:#e8d8b7;padding:28px;border:2px solid #d8c39a;border-radius:4px;box-shadow:0 12px 34px #493b3510;min-height:620px}
-.strip-panel{grid-area:strip;min-width:0;padding:6px 4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.strip-title,.strip-help{grid-column:1/-1}
+.strip-panel{grid-area:strip;min-width:0;padding:6px 4px}
 .work-area{grid-area:work;min-width:0}
 .strip-title{font:25px Georgia,serif;margin:4px 0 8px;color:#76684f}
 .strip-help{font-size:13px;color:#82765f;line-height:1.5;margin:0 0 16px}
+.strip-person-headings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:360px;margin:0 auto 7px;text-align:center;color:#76684f;font:15px Georgia,serif}
 .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:10px;max-width:360px;margin:0 auto}
 .slot{position:relative;aspect-ratio:4/5;background:#f2e8e2;border:5px solid #fff8eb;border-radius:2px;overflow:hidden;display:grid;place-items:center;color:#a28f84;font-size:12px;text-align:center;box-shadow:0 2px 7px #493b3512}
 .slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .slot-live-preview{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
 .slot .slot-label{position:absolute;left:4px;bottom:4px;background:#fffdf0df;border-radius:3px;padding:3px 5px;font-size:10px;color:var(--ink)}
 .slot.filled{border-style:solid;border-color:#fff8eb}
-.camera-frame{background:#f7eae6;padding:12px;border:1px solid #e6cfca;border-radius:18px;width:100%;max-width:320px;margin:0 auto}
-.camera-window{position:relative;aspect-ratio:4/5;width:100%;max-height:58vh;margin:auto;overflow:hidden;background:#e8ddd6;border:8px solid #fffdfb;border-radius:8px;box-shadow:0 2px 8px #493b3515}
+.camera-frame{background:#f7eae6;padding:16px;border:1px solid #e6cfca;border-radius:18px;width:min(100%,430px);margin:0 auto 0 0}
+.camera-window{position:relative;aspect-ratio:4/5;width:100%;max-height:68vh;margin:auto;overflow:hidden;background:#e8ddd6;border:8px solid #fffdfb;border-radius:8px;box-shadow:0 2px 8px #493b3515}
 video,canvas{width:100%;height:100%;object-fit:cover;display:block}
 video{transform:scaleX(-1)}
 #canvas{display:none}
@@ -48,7 +49,7 @@ button:disabled{opacity:.42;cursor:not-allowed}
 #shareBox{display:none;margin-top:16px;padding:16px;background:#fffaf5;border:1px solid #eadfd7;border-radius:12px;overflow-wrap:anywhere;text-align:left;max-width:520px}
 #shareBox p:first-child{margin-top:0}
 #shareLink{font-size:12px}
-#finalPhotos{display:none!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;max-width:520px}
+#finalPhotos{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;max-width:520px}
 #finalPhotos img,#finalPhotos .empty-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border:5px solid white;border-radius:8px}
 #finalPhotos .empty-photo{background:#f2e8e2;display:grid;place-items:center;color:#a28f84;font-size:13px}
 footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
@@ -81,9 +82,9 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
 @media(max-width:800px){
  body{padding:22px 14px 30px}
  .booth{grid-template-columns:1fr;grid-template-areas:"work" "strip";gap:22px;padding:18px;min-height:0}
- .camera-frame{width:min(100%,320px);margin:0 auto}
+ .camera-frame{width:min(100%,430px);margin:0 auto}
  .strip-panel{padding:4px 0}
- .strip-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .strip-person-headings{max-width:520px}
  .strip{max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column}
  .strip-title,.strip-help{text-align:center}
  .strip-help{margin-bottom:12px}
@@ -98,7 +99,6 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
  body{padding:16px 10px 24px}
  header{margin-bottom:16px}
  .booth{padding:12px;gap:18px}
- .strip-panel{grid-template-columns:1fr}
  .customizer-controls{grid-template-columns:1fr}
  .custom-control.full{grid-column:auto}
  .customizer-actions{flex-direction:column}
@@ -111,7 +111,7 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
 <body>
 <main>
 <header>
-  <h1>OnBooth1111</h1>
+  <h1>OnBooth</h1>
   <p>A little photobooth for two people,<br>even when you're far apart.</p>
 </header>
 
@@ -119,14 +119,7 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
   <aside class="strip-panel">
     <h2 class="strip-title">Your photo strip ♡</h2>
     <p class="strip-help">Three shots each. Your photos appear here as you take them.</p>
-    <div class="camera-frame">
-      <div class="camera-window">
-        <video id="camera" autoplay playsinline muted></video>
-        <canvas id="canvas"></canvas>
-        <div id="placeholder">Open the camera to start your<br>three-photo photobooth.</div>
-      </div>
-      <p class="frame-caption">A little moment, kept forever</p>
-    </div>
+    <div class="strip-person-headings"><span>Person 1</span><span>Person 2</span></div>
     <div class="strip" id="strip" aria-live="polite">
       <div class="slot" data-slot="0">Shot 1<div class="slot-label">You · 1</div></div>
       <div class="slot" data-slot="1">Shot 2<div class="slot-label">You · 2</div></div>
@@ -138,7 +131,14 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
   </aside>
 
   <div class="work-area">
-
+    <div class="camera-frame">
+      <div class="camera-window">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+        <div id="placeholder">Open the camera to start your<br>three-photo photobooth.</div>
+      </div>
+      <p class="frame-caption">A little moment, kept forever</p>
+    </div>
 
     <div class="progress">
       <span id="roleLabel">Your turn</span>
@@ -551,6 +551,7 @@ async function openCamera() {
   });
   camera.srcObject = stream;
   await camera.play();
+  renderSlots();
   camera.style.display = "block";
   canvas.style.display = "none";
   placeholder.style.display = "none";
@@ -610,7 +611,7 @@ function updateProgress() {
 }
 
 /* LEFT PHOTO STRIP */
-function setSlot(index,path,label) {
+function setSlot(index,path,label,showLivePreview=false) {
   const slot=document.querySelector(`[data-slot="${index}"]`);
   if (!slot) return;
   slot.innerHTML="";
@@ -619,6 +620,15 @@ function setSlot(index,path,label) {
     img.src=publicPhotoUrl(path);
     img.alt=label;
     slot.appendChild(img);
+  } else if (showLivePreview && stream) {
+    const live=document.createElement("video");
+    live.className="slot-live-preview";
+    live.autoplay=true;
+    live.playsInline=true;
+    live.muted=true;
+    live.srcObject=stream;
+    live.play().catch(()=>{});
+    slot.appendChild(live);
   } else {
     slot.textContent=`Shot ${index+1}`;
   }
@@ -629,8 +639,12 @@ function setSlot(index,path,label) {
   slot.classList.toggle("filled",!!path);
 }
 function renderSlots() {
-  creatorPaths.forEach((path,i)=>setSlot(i,path,`You · ${i+1}`));
-  partnerPaths.forEach((path,i)=>setSlot(i+3,path,`Partner · ${i+1}`));
+  creatorPaths.forEach((path,i)=>setSlot(
+    i,path,`You · ${i+1}`,role==="creator"&&i===shotIndex
+  ));
+  partnerPaths.forEach((path,i)=>setSlot(
+    i+3,path,`Partner · ${i+1}`,role==="partner"&&i===shotIndex
+  ));
 }
 
 /* FINAL PREVIEW: 1 4 / 2 5 / 3 6 */
@@ -693,6 +707,7 @@ async function usePhoto() {
       `${role==="creator"?"You":"Partner"} · ${savingIndex+1}`);
     pendingBlob=null;
     shotIndex=savingIndex+1;
+    renderSlots();
     updateProgress();
     showFinalPhotos();
     canvas.style.display="none";
