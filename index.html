@@ -1060,7 +1060,9 @@ function drawFilmSprockets(c,outerW,outerH,s,rail,topArea,pad) {
 }
 
 function drawPhotoStrip(target,s) {
-  if (customizerImages.length!==6) return;
+  if (customizerImages.length!==6) {
+    throw new Error("The photo strip needs all six photos before it can be generated.");
+  }
 
   const w=s.photoWidth,h=s.photoHeight,gap=s.spacing,b=s.borderWidth;
   const film=s.stripStyle==="film";
@@ -1252,31 +1254,87 @@ function resetStripCustomizer() {
 }
 
 async function downloadPhotos() {
+  let downloadUrl=null;
   try {
     status.textContent="Preparing your photo strip…";
-    if (role==="partner") await refreshSession();
+
+    // Always refresh the partner's saved photo paths before exporting.
+    if (role==="partner") {
+      await refreshSession();
+      if (!creatorPaths.every(Boolean) || !partnerPaths.every(Boolean)) {
+        throw new Error("All six photos must be saved before downloading.");
+      }
+    }
+
+    // Load all six originals before drawing so the export cannot be blank.
     await loadStripImages();
+    if (customizerImages.length!==6 || customizerImages.some(img=>!img.complete || !img.naturalWidth)) {
+      throw new Error("One or more photos could not be loaded. Please try again.");
+    }
+
+    // Render the customized strip once. Export one full-size strip on the
+    // left, with two identical reduced copies stacked in the right column.
+    // The live preview remains a single strip.
+    const settings=readStripSettings();
+    const mainStrip=document.createElement("canvas");
+    drawPhotoStrip(mainStrip,settings);
+    if (!mainStrip.width || !mainStrip.height) {
+      throw new Error("The photo strip canvas was not generated.");
+    }
 
     const output=document.createElement("canvas");
-    drawPhotoStrip(output,readStripSettings());
+    const printMargin=36;
+    const stripGap=28;
+    const smallScale=Math.min(0.5,(mainStrip.height-stripGap)/(2*mainStrip.height));
+    const smallWidth=Math.round(mainStrip.width*smallScale);
+    const smallHeight=Math.round(mainStrip.height*smallScale);
+    output.width=printMargin*2+mainStrip.width+stripGap+smallWidth;
+    output.height=printMargin*2+mainStrip.height;
+    const printContext=output.getContext("2d");
+    if (!printContext) throw new Error("Could not prepare the landscape printout.");
+    printContext.fillStyle="#f5eee5";
+    printContext.fillRect(0,0,output.width,output.height);
 
-    output.toBlob(blob=>{
-      if (!blob) {
-        status.textContent="Could not create the download.";
-        return;
+    // Main strip: full size on the left.
+    printContext.drawImage(mainStrip,printMargin,printMargin);
+
+    // Duplicate strips: half-size, stacked vertically on the right.
+    const smallX=printMargin+mainStrip.width+stripGap;
+    const totalSmallHeight=smallHeight*2+stripGap;
+    const smallTop=printMargin+(mainStrip.height-totalSmallHeight)/2;
+    printContext.drawImage(mainStrip,smallX,smallTop,smallWidth,smallHeight);
+    printContext.drawImage(mainStrip,smallX,smallTop+smallHeight+stripGap,smallWidth,smallHeight);
+
+    // Wait for the PNG blob to finish before starting the browser download.
+    const blob=await new Promise((resolve,reject)=>{
+      try {
+        output.toBlob(result=>{
+          if (result && result.size>0) resolve(result);
+          else reject(new Error("The browser could not create the PNG file."));
+        },"image/png");
+      } catch(error) {
+        reject(error);
       }
+    });
 
-      const url=URL.createObjectURL(blob);
-      const a=document.createElement("a");
-      a.href=url;
-      a.download="FarBooth-photo-strip.png";
-      a.click();
+    downloadUrl=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=downloadUrl;
+    a.download="FarBooth-three-photo-strips.png";
+    a.style.display="none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
 
-      setTimeout(()=>URL.revokeObjectURL(url),1500);
-      status.textContent="Your customized photo strip is downloaded! ♡";
-    },"image/png");
+    status.textContent="Your three-strip landscape printout is ready. Check your Downloads folder! ♡";
+    // Keep the object URL alive long enough for the browser to start saving it.
+    setTimeout(()=>{
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    },10000);
+    downloadUrl=null;
 
   } catch(error) {
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     console.error("Download error:",error);
     status.textContent="Download failed: "+error.message;
   }
