@@ -17,8 +17,6 @@ One person starts a session, takes three photos, and shares a unique link with a
 
 ### Built With
 - HTML
-- CSS
-- JavaScript
 - Supabase
 - GitHub Pages
 
