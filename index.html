@@ -285,6 +285,13 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
               <option value="vintage">Vintage</option>
               <option value="warm">Warm</option>
               <option value="cool">Cool</option>
+              <option value="noir">Film Noir</option>
+              <option value="cyberpunk">Cyberpunk / Neon</option>
+              <option value="faded">Faded Film</option>
+              <option value="golden">Golden Hour</option>
+              <option value="invert">X-Ray / Invert</option>
+              <option value="dramatic">Dramatic High-Contrast</option>
+               <option value="dreamy">Dreamy Soft Glow</option>
             </select>
           </div>
           <div class="custom-control">
@@ -294,7 +301,7 @@ footer{text-align:center;margin:22px 0 0;font-size:12px;color:#a08f85}
 
           <div class="custom-control full">
             <label for="stripHeadline">Title</label>
-            <input type="text" id="stripHeadline" maxlength="40" value="@Farbooth♡">
+            <input type="text" id="stripHeadline" maxlength="40" value="@Farbooth ♡">
           </div>
           <div class="custom-control full">
             <label for="stripSubtitle">Subtitle</label>
@@ -994,6 +1001,15 @@ function effectFilter(s) {
   if (s.photoEffect==="vintage") filter+=" sepia(75%) contrast(90%)";
   if (s.photoEffect==="warm") filter+=" sepia(30%) saturate(120%)";
   if (s.photoEffect==="cool") filter+=" hue-rotate(15deg) saturate(90%)";
+  if (s.photoEffect === "noir")      filter += " grayscale(100%) contrast(155%)";
+  if (s.photoEffect === "dramatic")  filter += " contrast(140%) saturate(125%)";
+  if (s.photoEffect === "faded")     filter += " contrast(75%) saturate(75%) sepia(15%)";
+  if (s.photoEffect === "cyberpunk") filter += " contrast(125%) saturate(170%) hue-rotate(285deg)";
+  if (s.photoEffect === "golden")    filter += " sepia(35%) saturate(150%) contrast(105%)";
+  if (s.photoEffect === "vivid")     filter += " saturate(160%) contrast(115%)";
+  if (s.photoEffect === "muted")     filter += " saturate(45%) contrast(95%)";
+  if (s.photoEffect === "invert")    filter += " invert(100%)";
+  if (s.photoEffect === "dreamy")    filter += " contrast(88%) saturate(115%) blur(0.8px)";
   return filter;
 }
 
